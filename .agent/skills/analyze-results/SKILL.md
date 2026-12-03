@@ -17,5 +17,5 @@ python analysis/wrapper.py --sweep1 sweeps/a/manifest.yaml --sweep2 sweeps/b/man
     --variables AKt temp --save-dir figures
 ```
 
-- `plot_sweep.py` plots one variable across all runs in a sweep.
-- Background/theory notes are in `notes/`.
+- `analysis/plot_sweep.py` plots one variable across all runs in a sweep.
+- Background/theory notes are in `notes/` (start with `notes/README_index.md`).

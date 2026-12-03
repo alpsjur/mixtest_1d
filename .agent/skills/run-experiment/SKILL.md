@@ -15,11 +15,13 @@ python tools/run_experiment.py runs/<name>/resolved_config.yaml
 Outputs: `runs/<name>/output/mixtest_1d_his.nc`, `logs/simulation.log`, `logs/status.yaml`.
 
 ## Sweep
-1. Copy a template (`templates/k-e_sweep.yaml`, `gen_sweep.yaml`) to `sweeps/<name>.yaml`; set `parameters` (dotted keys, e.g. `structure.c4: [0.6, 1.4]`), `run_name_template`, `output_dir`.
+1. Copy a template (`templates/k-e_sweep.yaml`, `templates/gen_sweep.yaml`) to `sweeps/<name>.yaml`; set `parameters` (dotted keys, e.g. `structure.c4: [0.6, 1.4]`), `run_name_template`, `output_dir`.
 2. `python tools/prep_sweep.py sweeps/<name>.yaml`
 3. `python tools/run_sweep.py sweeps/<name>/manifest.yaml` (skips runs marked `done`).
 
+Specialized sweep generators also live in `tools/prep_*_sweep.py`.
+
 ## Notes
 - Never hand-edit generated `.in` files; change config or `templates/mixtest_1d.in.j2`.
-- ROMS executable lives in `roms-related/` — don't modify it.
-- Activate the conda env from `environment.yml` first.
+- ROMS executable lives at `roms-related/romsS` — don't modify it unless rebuilding.
+- Activate the `roms` conda environment from `environment.yml` first (`conda activate roms`).
