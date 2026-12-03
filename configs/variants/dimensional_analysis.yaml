@@ -1,0 +1,34 @@
+# Variant for the independent dimensional-analysis & mixing-timescale sweeps.
+#
+# Uses the current UV_BODYFORCE velocity-target formulation
+# (bodyforce.mode: uniform, U0, BFRC_CD) and realistic 1-turbine
+# semisubmersible parameters from ../structure-mixing-norkyst-analysis/docs/farm_str_a.csv
+# (CD=0.63, c4=0.45, str_a ~ 7.5e-5 m^-1 realistic or 7.5e-3 m^-1 scaled 100x).
+#
+# NTIMES (and NHIS for long runs) are overwritten per-run by
+# tools/prep_pycnocline_zt_sweep.py using analytic_mixing_timescale().
+
+run:
+  name: dimensional_analysis
+
+structure:
+  str_a: 7.5e-3             # 100x realistic 1-turb semisub (overridden in sweeps)
+  depth_zero_below: 1.0e+9  # full water column
+  CD: 0.63
+  c4: 0.45
+
+bodyforce:
+  mode: uniform
+  U0: 0.2                   # m/s, representative Norwegian Coastal Current
+  V0: 0.0
+  BFRC_CD: 0.005            # 1/s linear damping rate
+
+time_stepping:
+  DT: 40.0
+  NHIS: 90                  # minimum 1 hr; scaled up automatically for long runs
+  NTIMES: 30240             # placeholder; overwritten per-run
+
+initial:
+  mode: uniform
+  U0: 0.2                   # start at target velocity to minimize spin-up transient
+  V0: 0.0

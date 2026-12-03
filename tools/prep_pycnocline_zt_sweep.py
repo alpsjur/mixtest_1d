@@ -44,19 +44,30 @@ from prep_sweep import (
 )
 
 
-def derive_ntimes(cfg: dict, margin: float) -> dict:
-    """Same as prep_mixing_timescale_sweep.derive_ntimes."""
+def derive_ntimes(cfg: dict, margin: float, target_frames: int = 240) -> dict:
+    """
+    Compute tau_mix_theory for a resolved cfg and set NHIS / NTIMES so that
+    NTIMES ~= margin * tau_mix_theory / DT and the total number of history
+    frames stays <= ~target_frames (while never making NHIS smaller than the
+    configured base NHIS).
+    """
     result = analytic_mixing_timescale(cfg)
     result = {k: float(v) for k, v in result.items()}
 
     DT = float(cfg["time_stepping"]["DT"])
-    NHIS = int(cfg["time_stepping"]["NHIS"])
+    base_NHIS = int(cfg["time_stepping"]["NHIS"])
 
     ntimes_raw = margin * result["tau_mix"] / DT
+    n_frames_at_base = ntimes_raw / base_NHIS
+    nhis_mult = max(1, int(np.ceil(n_frames_at_base / target_frames)))
+    NHIS = base_NHIS * nhis_mult
+
     n_hist_records = max(1, int(np.ceil(ntimes_raw / NHIS)))
     ntimes = n_hist_records * NHIS
 
+    cfg["time_stepping"]["NHIS"] = int(NHIS)
     cfg["time_stepping"]["NTIMES"] = int(ntimes)
+    result["NHIS"] = int(NHIS)
     result["NTIMES"] = int(ntimes)
     result["duration_days"] = ntimes * DT / 86400.0
     return result
@@ -117,12 +128,16 @@ def main():
                     d = d.setdefault(p, {})
                 d[parts[-1]] = v
             cfg = deep_merge(base, over)
+            if sdef.get("sync_initial_U0", False) and "bodyforce.U0" in combo:
+                cfg.setdefault("initial", {})
+                cfg["initial"]["U0"] = float(cfg["bodyforce"]["U0"])
 
             run_name = format_run_name(run_name_template, cfg, combo, index)
             cfg.setdefault("run", {})
             cfg["run"]["name"] = run_name
 
-            tau_info = derive_ntimes(cfg, ntimes_margin)
+            target_frames = int(sdef.get("target_frames", 240))
+            tau_info = derive_ntimes(cfg, ntimes_margin, target_frames=target_frames)
 
             result = prepare_run_from_resolved(cfg)
 

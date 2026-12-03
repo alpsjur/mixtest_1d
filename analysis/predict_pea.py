@@ -78,22 +78,20 @@ from mixing_timescale import (
 )
 
 # ---------------------------------------------------------------------------
-# Fitted defaults (from the 74-run sweep set regenerated for this analysis:
-# mixing_timescale, pycnocline_zt, c4_fine, c4_near_c1 -- see
-# notes/mixing_timescale_analysis.md section 4.9). Re-derive with --fit.
+# Fitted defaults (from the 152-run sweep set: pilot_str_a,
+# dimensional_scaling, c4_scaling -- see notes/mixing_timescale_analysis.md).
+# Re-derive with --fit.
 # ---------------------------------------------------------------------------
-DEFAULT_A_C4_PARAMS = dict(a0=2.16959109, a1=0.07336219, a2=0.11181842, a3=1.01193866, n=16.41007755)
-DEFAULT_SHAPE_PARAMS = dict(a=0.95238207, b=0.86847507)
+DEFAULT_A_C4_PARAMS = dict(a0=2.209444, a1=0.042438, a2=0.184260, a3=1.010145, n=16.076154)
+DEFAULT_SHAPE_PARAMS = dict(a=0.954657, b=0.894275)
 
 C4_SWEEP_MANIFESTS = [
-    "sweeps/c4_fine/manifest.yaml",
-    "sweeps/c4_near_c1/manifest.yaml",
+    "sweeps/c4_scaling/manifest.yaml",
 ]
 ALL_SWEEP_MANIFESTS = [
-    "sweeps/mixing_timescale/manifest.yaml",
-    "sweeps/pycnocline_zt/manifest.yaml",
-    "sweeps/c4_fine/manifest.yaml",
-    "sweeps/c4_near_c1/manifest.yaml",
+    "sweeps/pilot_str_a/manifest.yaml",
+    "sweeps/dimensional_scaling/manifest.yaml",
+    "sweeps/c4_scaling/manifest.yaml",
 ]
 
 

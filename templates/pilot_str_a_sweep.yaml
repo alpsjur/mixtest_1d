@@ -1,0 +1,22 @@
+sweep:
+  id: pilot realistic vs scaled str_a comparison (2 runs)
+  base_config: configs/baseline.yaml
+  apply_config: configs/variants/dimensional_analysis.yaml
+
+  pairs:
+    - {H0: 150.0, temp_zt: 45.0}
+
+  parameters:
+    structure.str_a: [7.5e-5, 7.5e-3]
+
+  fixed:
+    structure.CD: 0.63
+    structure.c4: 0.45
+    initial.temp_dT: 10.0
+    bodyforce.U0: 0.2
+
+  sync_initial_U0: true
+  run_name_template: "pilot_stra{structure.str_a}"
+  output_dir: "sweeps/pilot_str_a"
+  ntimes_margin: 1.5
+  target_frames: 240

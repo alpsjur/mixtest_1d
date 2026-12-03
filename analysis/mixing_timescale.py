@@ -299,8 +299,10 @@ def plot_collapse(manifest_path: str, ax=None, plateau_frac: float = 0.5, length
     ax.axhline(0.0, color="k", linestyle=":", linewidth=1)
     if length_scale == "H0":
         ax.set_xlabel(r"$t^* = t\,P_{str}/(g\,\Delta\rho\,H_0^2)$")
+        ax.set_xlim(0.0, 1.5)
     else:
         ax.set_xlabel(r"$t^* = t\,P_{str}/(g\,\Delta\rho\,L^2)$, $L=\sqrt{z_t(H_0-z_t)}$")
+        ax.set_xlim(0.0, 5.0)
     ax.set_ylabel(r"$\phi(t)/\phi(0)$")
     ax.set_title(f"Mixing timescale collapse (L={length_scale})")
     ax.grid(True, alpha=0.3)
