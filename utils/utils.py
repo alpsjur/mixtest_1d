@@ -551,18 +551,49 @@ def compute_epsilon(ds, params):
     return epsilon
 
 
+def resolve_str_a_field(ds, params):
+    """
+    Resolve the 3D structure area density field str_a (dims s_rho, eta_rho,
+    xi_rho, units m-1) matching ROMS' grid input:
+      1. If 'str_a' is already present on ds, return it directly.
+      2. If the run's grid NetCDF file exists on disk (params['io']['input_dir']
+         / params['files']['grd']), read 'str_a' from it so partial-depth or
+         horizontally masked structures match ROMS' discrete field exactly.
+      3. Otherwise construct str_a from params['structure'] ({str_a,
+         depth_zero_below}) using ds['z_rho'].
+    """
+    if "str_a" in ds:
+        return ds["str_a"]
+
+    io_cfg = params.get("io", {}) or {}
+    files_cfg = params.get("files", {}) or {}
+    input_dir = io_cfg.get("input_dir")
+    grd_name = files_cfg.get("grd")
+    if input_dir and grd_name:
+        grd_path = os.path.join(input_dir, grd_name)
+        if os.path.isfile(grd_path):
+            with xr.open_dataset(grd_path) as gds:
+                if "str_a" in gds:
+                    return xr.DataArray(
+                        gds["str_a"].values,
+                        dims=("s_rho", "eta_rho", "xi_rho"),
+                    )
+
+    str_a_val = float(params["structure"]["str_a"])
+    depth_zero_below = float(params["structure"].get("depth_zero_below", 1.0e9))
+    return xr.where((-ds["z_rho"]) <= depth_zero_below, str_a_val, 0.0)
+
+
 def compute_Pd(ds, grid, params):
     """
     Structure-drag turbulence production rate P_d(z,t), following the
     STRUCTURE_MIXING parametrization (Rennau, Schimmels & Burchard 2012):
 
-        P_d = 0.5 * CD * str_a * (u^2 + v^2)^(3/2)     [m2 s-3]
+        P_d = 0.5 * CD * str_a(z,y,x) * (u^2 + v^2)^(3/2)     [m2 s-3]
 
-    str_a and CD are taken from the resolved config (params["structure"]),
-    i.e. this assumes str_a is spatially uniform over the water column, as
-    is the case for the baseline/sensitivity-sweep configs (depth_zero_below
-    set far below H0). If a depth-varying str_a is used, this needs to be
-    read from the grid file instead.
+    str_a is resolved from the run's grid NetCDF file (via
+    resolve_str_a_field) so both full-depth and partial-depth (floating)
+    structures are handled accurately.
 
     Returns
     -------
@@ -570,7 +601,7 @@ def compute_Pd(ds, grid, params):
         P_d(z,t) at rho-points, dims (ocean_time, s_rho, eta_rho, xi_rho).
     """
     CD = float(params["structure"]["CD"])
-    str_a = float(params["structure"]["str_a"])
+    str_a = resolve_str_a_field(ds, params)
 
     u_r = grid.interp(ds["u"], "X")
     v_r = grid.interp(ds["v"], "Y")
@@ -740,6 +771,111 @@ def analytic_mixing_timescale(cfg: dict) -> dict:
         "Pstr": Pstr,
         "delta_rho": delta_rho,
         "tau_mix": tau_mix,
+    }
+
+
+def partial_depth_power_estimate(cfg: dict) -> dict:
+    """
+    Pre-run discrete layer-by-layer estimate of structure power extraction and
+    dimensional mixing timescales for partial-depth (floating) structures and
+    uniform or depth-varying (profile) body-force currents.
+
+    Uses the exact ROMS vertical grid (compute_depths) and discrete str_a
+    mask (-z_r <= depth_zero_below), solving the local steady 1D balance
+    between UV_BODYFORCE and quadratic structure drag in each layer (neglecting
+    vertical viscous momentum redistribution across the draft base):
+
+        BFRC_CD * (s_target(z) - s_inf(z)) = 0.5 * CD * str_a(z) * s_inf(z)^2
+
+    Returns
+    -------
+    dict with keys:
+        z_r             1D array of rho-point depths (negative downward) [m]
+        dz              1D array of layer thicknesses [m]
+        str_a_z         1D array of discrete str_a(z) [m-1]
+        draft_eff       discrete effective structure thickness [m]
+        s_target        1D target speed profile [m/s]
+        s_inf           1D steady inviscid speed profile [m/s]
+        Pd_z            1D structure TKE production profile [m2/s3]
+        Pstr            depth-integrated power extraction [W/m2]
+        delta_rho       top-to-bottom density jump R0*TCOEF*temp_dT [kg/m3]
+        L_pyc           pycnocline length scale sqrt(zt*(H0-zt)) [m]
+        phi0_twolayer   ideal sharp two-layer initial PEA [J/m2]
+        tau_mix_H0      g * delta_rho * H0^2 / Pstr [s] (inf if Pstr == 0)
+        tau_mix_pyc     g * delta_rho * L_pyc^2 / Pstr [s] (inf if Pstr == 0)
+    """
+    H0 = float(cfg["grid"]["H0"])
+    N = int(cfg["grid"]["N"])
+    HC = float(cfg["vertical"]["HC"])
+    THETA_S = float(cfg["vertical"]["THETA_S"])
+    THETA_B = float(cfg["vertical"]["THETA_B"])
+
+    z_r_3d, z_w_3d = compute_depths(np.array([[H0]]), HC, THETA_S, THETA_B, N)
+    z_r = z_r_3d[:, 0, 0]
+    z_w = z_w_3d[:, 0, 0]
+    dz = np.diff(z_w)
+
+    CD = float(cfg["structure"]["CD"])
+    str_a_val = float(cfg["structure"]["str_a"])
+    depth_zero_below = float(cfg["structure"].get("depth_zero_below", 1.0e9))
+    str_a_z = np.where((-z_r) <= depth_zero_below, str_a_val, 0.0)
+    draft_eff = float(dz[(-z_r) <= depth_zero_below].sum()) if str_a_val > 0 else 0.0
+
+    bf = cfg["bodyforce"]
+    mode = bf.get("mode", "uniform")
+    BFRC_CD = float(bf.get("BFRC_CD", 0.0))
+    a_z = 0.5 * CD * str_a_z
+
+    if mode in ("uniform", "profile"):
+        z_col = z_r[:, np.newaxis, np.newaxis]
+        u_t, v_t = resolve_velocity_profile(bf, z_col, z_col, repo_root=repo_root_from_cfg(cfg))
+        s_target = np.hypot(u_t[:, 0, 0], v_t[:, 0, 0])
+        if BFRC_CD > 0.0:
+            s_inf = np.where(
+                a_z > 0.0,
+                (2.0 * BFRC_CD * s_target)
+                / (BFRC_CD + np.sqrt(BFRC_CD ** 2 + 4.0 * a_z * BFRC_CD * s_target)),
+                s_target,
+            )
+        else:
+            s_inf = np.where(a_z > 0.0, 0.0, s_target)
+    elif mode == "force":
+        F_mag = float(np.hypot(float(bf.get("F_U", 0.0)), float(bf.get("F_V", 0.0))))
+        s_target = np.full_like(z_r, F_mag / BFRC_CD if BFRC_CD > 0 else np.nan)
+        s_inf = (2.0 * F_mag) / (BFRC_CD + np.sqrt(BFRC_CD ** 2 + 4.0 * a_z * F_mag))
+    else:
+        raise ValueError(f"Unsupported bodyforce.mode={mode!r} in partial_depth_power_estimate.")
+
+    Pd_z = a_z * (s_inf ** 3)
+    Pstr = float(RHO0 * np.sum(Pd_z * dz))
+
+    temp_dT = float(cfg["initial"]["temp_dT"])
+    zt = float(cfg["initial"]["temp_zt"])
+    delta_rho = R0 * TCOEF * temp_dT
+    L_pyc = float(np.sqrt(max(0.0, zt * (H0 - zt))))
+    phi0_twolayer = 0.5 * G * delta_rho * (L_pyc ** 2)
+
+    if Pstr > 0.0 and delta_rho > 0.0:
+        tau_mix_H0 = float(G * delta_rho * (H0 ** 2) / Pstr)
+        tau_mix_pyc = float(G * delta_rho * (L_pyc ** 2) / Pstr)
+    else:
+        tau_mix_H0 = np.inf
+        tau_mix_pyc = np.inf
+
+    return {
+        "z_r": z_r,
+        "dz": dz,
+        "str_a_z": str_a_z,
+        "draft_eff": draft_eff,
+        "s_target": s_target,
+        "s_inf": s_inf,
+        "Pd_z": Pd_z,
+        "Pstr": Pstr,
+        "delta_rho": delta_rho,
+        "L_pyc": L_pyc,
+        "phi0_twolayer": phi0_twolayer,
+        "tau_mix_H0": tau_mix_H0,
+        "tau_mix_pyc": tau_mix_pyc,
     }
 
 

@@ -1,0 +1,63 @@
+# Sweep 2: Surface-intensified vertical shear sweep for floating foundations (126 runs)
+#
+# Exponential surface-intensified coastal-current profiles:
+#   u(z) = u_deep + (u_surf - u_deep) * exp(-z / h_s)
+# with column-mean speed over 0-200 m strictly matched at U_bar = 0.20 m/s on
+# the N=40, H0=200 m ROMS vertical grid:
+#   1) Main factorial (108 runs):
+#      - 3 structures: {wakeref, spar, semisub}
+#      - 3 shear ratios r = u(0-25m)/u(25-130m) in {1.0, 1.4, 2.0} at h_s = 35 m
+#      - 4 pycnocline depths temp_zt in {12, 25, 40, 70} m
+#      - 3 stratification jumps temp_dT in {2.0, 6.0, 17.2} degC (~0.35, 1.05, 3.00 kg/m^3)
+#   2) Shear decay-scale sensitivity (18 runs):
+#      - 3 structures x 2 decay scales h_s in {20, 50} m at r = 1.4, temp_dT = 6.0 degC,
+#        temp_zt in {12, 25, 40} m.
+
+sweep:
+  id: floating foundation sheared-current sweep (126 runs)
+  kind: shear_factorial
+  base_config: configs/baseline.yaml
+  apply_config: configs/variants/floating_foundations.yaml
+  output_dir: sweeps/floating_shear
+
+  fixed:
+    grid.H0: 200.0
+    grid.N: 40
+    structure.CD: 0.63
+    structure.c4: 0.45
+    initial.temp_ht: 5.0
+    time_stepping.DT: 40.0
+    time_stepping.NHIS: 90
+    time_stepping.NTIMES: 64800
+    bodyforce.mode: profile
+    initial.mode: profile
+
+  mean_speed: 0.20
+
+  structures:
+    wakeref:
+      str_a: 0.0
+      depth_zero_below: 200.0
+    spar:
+      str_a: 3.0e-5
+      depth_zero_below: 130.0
+    semisub:
+      str_a: 7.5e-5
+      depth_zero_below: 25.0
+
+  main_profiles:
+    - {tag: r1p0_hs35, shear_ratio: 1.0, hs: 35.0}
+    - {tag: r1p4_hs35, shear_ratio: 1.4, hs: 35.0}
+    - {tag: r2p0_hs35, shear_ratio: 2.0, hs: 35.0}
+
+  main_parameters:
+    initial.temp_zt: [12.0, 25.0, 40.0, 70.0]
+    initial.temp_dT: [2.0, 6.0, 17.2]
+
+  hs_sensitivity_profiles:
+    - {tag: r1p4_hs20, shear_ratio: 1.4, hs: 20.0}
+    - {tag: r1p4_hs50, shear_ratio: 1.4, hs: 50.0}
+
+  hs_sensitivity_parameters:
+    initial.temp_zt: [12.0, 25.0, 40.0]
+    initial.temp_dT: [6.0]

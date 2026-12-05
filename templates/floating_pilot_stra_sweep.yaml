@@ -1,0 +1,67 @@
+# Sweep 0: Partial-depth str_a scaling pilot (20 runs)
+#
+# Tests whether dimensionless mixing curves collapse across:
+#   - farm_avg (0.14x of 1-turbine: spar=4.2e-6 m^-1, semisub=1.05e-5 m^-1, 214.3 d)
+#   - 1turb    (1.0x realistic 1-turbine: spar=3.0e-5 m^-1, semisub=7.5e-5 m^-1, 30.0 d)
+#   - 10x      (10x scaled: spar=3.0e-4 m^-1, semisub=7.5e-4 m^-1, 3.0 d)
+#   - 100x     (100x scaled: spar=3.0e-3 m^-1, semisub=7.5e-3 m^-1, 0.5 d)
+# plus paired wakeref (str_a = 0) controls at 30.0 d and 214.3 d to quantify
+# background molecular/turbulent diffusivity (AKT_BAK = 1e-6 m^2/s) drift over
+# multi-month integrations, at two pycnocline depths:
+#   - temp_zt = 20 m (both semisub d=25 m and spar d=130 m reach the pycnocline)
+#   - temp_zt = 50 m (spar reaches pycnocline; semisub sits above it)
+
+sweep:
+  id: floating foundation str_a scaling pilot (20 runs)
+  kind: pilot_stra
+  base_config: configs/baseline.yaml
+  apply_config: configs/variants/floating_foundations.yaml
+  output_dir: sweeps/floating_pilot_stra
+
+  fixed:
+    grid.H0: 200.0
+    grid.N: 40
+    structure.CD: 0.63
+    structure.c4: 0.45
+    initial.temp_dT: 6.0       # delta_rho = 1.048 kg/m^3
+    initial.temp_ht: 5.0
+    bodyforce.mode: uniform
+    bodyforce.U0: 0.20
+    initial.mode: uniform
+    initial.U0: 0.20
+
+  temp_zt_values: [20.0, 50.0]
+
+  foundations:
+    spar:
+      draft: 130.0
+      str_a_1turb: 3.0e-5
+    semisub:
+      draft: 25.0
+      str_a_1turb: 7.5e-5
+
+  scales:
+    - label: farm_avg
+      factor: 0.14             # exact Norkyst farm-avg / 1-turbine ratio (~4.2e-6 / 3.0e-5)
+      duration_days: 214.2857  # 30 / 0.14 days (matched str_a * t exposure)
+      nhis: 540                # 6-hourly output (~857 frames)
+    - label: 1turb
+      factor: 1.0
+      duration_days: 30.0
+      nhis: 90                 # 1-hourly output (720 frames)
+    - label: 10x
+      factor: 10.0
+      duration_days: 3.0
+      nhis: 9                  # 6-min output (720 frames)
+    - label: 100x
+      factor: 100.0
+      duration_days: 0.5
+      nhis: 2                  # 80-s output (540 frames)
+
+  wakeref_controls:
+    - label: 30d
+      duration_days: 30.0
+      nhis: 90
+    - label: 214d
+      duration_days: 214.2857
+      nhis: 540

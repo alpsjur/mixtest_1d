@@ -1,0 +1,42 @@
+# Sweep 1: Uniform-flow floating foundation parameter sweep (108 runs)
+#
+# Full factorial across:
+#   - 3 structures: wakeref (str_a=0), spar (d=130 m, str_a=3.0e-5), semisub (d=25 m, str_a=7.5e-5)
+#   - 6 pycnocline depths temp_zt: [12, 20, 25, 35, 50, 80] m
+#   - 3 stratification jumps temp_dT: [2.0, 6.0, 17.2] degC -> delta_rho ~= [0.35, 1.05, 3.00] kg/m^3
+#   - 2 current speeds U0: [0.15, 0.25] m/s
+# Fixed 30-day duration (NTIMES=64800, DT=40 s, NHIS=90 hourly) at H0 = 200 m.
+
+sweep:
+  id: floating foundation uniform-flow sweep (108 runs)
+  kind: uniform_factorial
+  base_config: configs/baseline.yaml
+  apply_config: configs/variants/floating_foundations.yaml
+  output_dir: sweeps/floating_uniform
+
+  fixed:
+    grid.H0: 200.0
+    grid.N: 40
+    structure.CD: 0.63
+    structure.c4: 0.45
+    initial.temp_ht: 5.0
+    time_stepping.DT: 40.0
+    time_stepping.NHIS: 90
+    time_stepping.NTIMES: 64800
+    bodyforce.mode: uniform
+
+  structures:
+    wakeref:
+      str_a: 0.0
+      depth_zero_below: 200.0
+    spar:
+      str_a: 3.0e-5
+      depth_zero_below: 130.0
+    semisub:
+      str_a: 7.5e-5
+      depth_zero_below: 25.0
+
+  parameters:
+    initial.temp_zt: [12.0, 20.0, 25.0, 35.0, 50.0, 80.0]
+    initial.temp_dT: [2.0, 6.0, 17.2]
+    bodyforce.U0: [0.15, 0.25]
