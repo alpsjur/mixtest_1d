@@ -644,11 +644,6 @@ def analytic_mixing_timescale(cfg: dict) -> dict:
     Analytic (pre-run) estimate of the mixing time scale tau_mix, following
     Carpenter et al. (2016).
 
-    Note: the body force in this idealised setup represents *any* steady
-    background current (e.g. a mean coastal current, or a tidally-averaged
-    residual current) -- the drag/mixing balance below only depends on the
-    resulting flow speed, not on what physically drives it.
-
     Assumes the body-force-driven flow reaches a quasi-steady balance with
     structure drag (and UV_BODYFORCE linear damping when mode == "uniform"):
 

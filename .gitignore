@@ -222,6 +222,7 @@ __marimo__/
 runs/*
 sweeps/*
 *.nc
+**archive/*
 
 # figures 
 figures/*

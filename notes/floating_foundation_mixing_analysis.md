@@ -1,13 +1,5 @@
 # Floating foundations (spar vs. semisubmersible): stratification erosion in 1D
 
-**Date:** 2026-12-05
-**Repo:** `mixtest_1d`
-**Follow-up to:** `notes/mixing_timescale_analysis.md` (Carpenter et al. 2016 scaling, full-depth structure).
-**Anchors:** `../structure-mixing-norkyst-analysis` (`docs/farm_str_a.csv`, `docs/documentation_structure_mixing_experiments.md`, `farm_profiles` of `wakeref`).
-
-> Written from an autonomous overnight session; nothing here has been reviewed by a human yet. Section 9 lists the things I would check first.
-
----
 
 ## 1. Questions
 
@@ -17,6 +9,8 @@
 4. How does vertical shear (surface-intensified current, same depth-mean speed) change the spar/semisub comparison?
 
 ## 2. Setup
+
+TODO: add figure showing physical setup with density profile, structure depth. 
 
 | | Spar | Semisub |
 |---|---|---|
@@ -43,19 +37,16 @@
 
 Caveat: the ranges are farm-wide 3-hourly statistics. `Δσ0` is computed as max-min of the farm-mean profile over 0-200 m, so it is not exactly a pycnocline jump. I used them as plausible brackets, not as a fit.
 
-## 3. Code and infrastructure changes
 
-- `utils/utils.py`: `resolve_str_a_field()`, `compute_Pd()` now reads `str_a(z)` from the grid file (falls back to `depth_zero_below`), so `compute_Pstr()` is correct for partial-depth structures. Full-depth behaviour unchanged. New `partial_depth_power_estimate(cfg)`: layer-by-layer steady drag/body-force balance, returns `Pstr`, effective draft, `L_pyc`, etc. `analytic_mixing_timescale()` is untouched.
-- `tools/run_sweep.py`: `--jobs N` runs ROMS concurrently with staggered starts and a sequential retry of failures. The old note (`archive/c2_c4_closure_dependence.md`) warned about a start-up race on `varinfo.yaml`; with a 2 s stagger and 6 jobs I saw **0 failures in 254 runs**. I did not investigate the root cause, so this is mitigation, not a proof. Default remains `--jobs 1`.
-- `tools/prep_floating_foundation_sweeps.py`, `templates/floating_*_sweep.yaml`, `configs/variants/floating_foundations.yaml`, `analysis/floating_foundation_analysis.py`.
-- New test `tests/test_STRUCTURE_PRODUCTION_PARTIAL.py` (+ variant): 25 m structure in unstratified water, GEN closure; `Pd = 0` below the draft, domain-integrated dissipation matches `Pd` to 1.02 %, `compute_Pstr` matches `partial_depth_power_estimate` to 0.03 %. All 6 tests pass (section 8).
-- The old test `test_STRUCTURE_PRODUCTION` still passes (1.1 %).
+## 3. Sweep 0: does realistic `str_a` collapse onto scaled `str_a`, and how does these compare to full-depth? (20 runs)
+The following figure illustrates two parts of the problem:
+- How does scaling `str_a` affect the scaled curve?
+- How does partial-depth compare with full-depth foundations?
 
-## 4. Sweep 0: does realistic `str_a` collapse onto scaled `str_a`? (20 runs)
 
-`H0 = 200`, `Δρ = 1.05`, `U0 = 0.2`, `z_t` = 20 and 50 m, str_a scale x0.14 (farm-average equivalent, 214 d), x1 (30 d), x10 (3 d), x100 (0.5 d), each with `wakeref` controls at 30 d and 214 d.
+`H0 = 200`, `Δρ = 1.05`, `U0 = 0.2`, `z_t` = 20 and 50 m, `str_a` scale x0.14 (farm-average equivalent, 214 d), x1 (30 d), x10 (3 d), x100 (0.5 d), each with `wakeref` controls at 30 d and 214 d.
 
-![pilot](../figures/floating_pilot_stra_collapse.png)
+![pilot](../figures/archive/floating_pilot_stra_collapse.png)
 
 RMSE of `phi*_corr(t*)` against the 1-turbine curve (`sweeps/floating_pilot_stra/summary_metrics.csv`):
 
@@ -66,10 +57,16 @@ RMSE of `phi*_corr(t*)` against the 1-turbine curve (`sweeps/floating_pilot_stra
 | Semisub, `z_t` = 20 | 0.0013 | 0.0003 | 0.0018 |
 | Semisub, `z_t` = 50 | 0.0006 | 0.0002 | 0.0009 |
 
+**Scaling `str_a`**:
 - **Farm-average and 1-turbine `str_a` collapse essentially perfectly** once `wakeref` is subtracted. Without subtraction, the 214-d run drifts: background diffusion removes 1.08 % (z_t = 20) / 0.52 % (z_t = 50) of PEA by itself.
-- x10 is fine. **x100 starts to deviate for the spar** (RMSE 0.038 at `z_t` = 20): the velocity jump across the draft base reaches 3.0-3.6e-3 m/s (vs 6e-5 m/s for 1-turbine). The semisub is much less affected.
-- In the figure, the full-depth universal curve (`predict_pea.py`, purple) is *slower* than the spar (which erodes faster per unit `t*`) and *faster* than the semisub, most strongly for the semisub with `z_t` > draft. The full-depth law does not transfer to partial-depth structures; this is expected, not a failure of the collapse.
+- x10 is fine. **x100 starts to deviate for the spar** (RMSE 0.038 at `z_t` = 20): the velocity jump across the draft base reaches 3.0-3.6e-3 m/s (vs 6e-5 m/s for 1-turbine). The semisub is much less affected (why?).
 - Consequence: all main sweeps use realistic 1-turbine `str_a`. Results for farm-average `str_a` follow by scaling time with `str_a * t` (valid in the regime tested, 0.14x; not tested for the sheared profiles).
+
+**Comparison with full-depth analysis**:
+- In the figure, the full-depth universal curve (`predict_pea.py`, purple) is *slower* than the spar (which erodes faster per unit `t*`) and *faster* than the semisub, most strongly for the semisub with `z_t` > draft. The full-depth law does not transfer to partial-depth structures, as expected.
+
+**Other observations**:
+- The kink in the semisub with a draft deeper than the pycnocline is interesting. Does the kink appear when the pycnocline is mixed down to draft depth? So that this marks a transition from direct to sub-draft mixing? It would be interesting to compare the two slopes with the other runs.
 
 ## 5. Sweep 1: uniform flow (108 runs)
 
@@ -84,7 +81,7 @@ RMSE of `phi*_corr(t*)` against the 1-turbine curve (`sweeps/floating_pilot_stra
 
 (From `sweeps/floating_uniform/summary_metrics.csv`; check the file for all values.)
 
-![15-day erosion](../figures/floating_uniform_15d_pea_regimes.png)
+![15-day erosion](../figures/archive/floating_uniform_15d_pea_regimes.png)
 
 ### 5.1 Main findings
 
@@ -94,7 +91,7 @@ RMSE of `phi*_corr(t*)` against the 1-turbine curve (`sweeps/floating_pilot_stra
 4. **The semisub stalls when `z_t` > draft.** Overall 32 of the 72 structure runs never reach 10 % loss in 30 d; these are mostly semisub runs with `z_t` >= ~25-35 m and `Δρ` >= 1 (see first panel of the `t10` figure). Erosion is slowed because the structure-produced TKE is confined to the upper 26 m, and strong `N^2` at the interface blocks downward diffusion (see mechanism figure, where TKE for the semisub falls to the floor value 1e-8 below ~45 m).
 5. **The spar spends most of its drag below the pycnocline.** At `z_t` = 20 m, ~84 % of the spar's drag layer (by thickness) is below the pycnocline. Hypothesis (not tested): its mixing efficiency per unit power is still higher than the semisub's at `z_t` > 25 m because the deep TKE can erode the interface from below, whereas the semisub's TKE is cut off at its draft.
 
-![vertical mechanism](../figures/floating_profiles_vertical_mechanism.png)
+![vertical mechanism](../figures/archive/floating_profiles_vertical_mechanism.png)
 
 ### 5.2 Metric reversal: what you measure matters
 
@@ -108,13 +105,13 @@ Whole-column PEA (`PEA_200`) favours the spar. **Upper-ocean PEA (`PEA_50`, same
 
 (`ΔPEA_200` from `dPEA_15d_Jm3`, `ΔPEA_50` from `dPEA50_15d_Jm3`; both in `summary_metrics.csv`.)
 
-![metric reversal](../figures/floating_pea50_vs_pea200_metric_reversal.png)
+![metric reversal](../figures/archive/floating_pea50_vs_pea200_metric_reversal.png)
 
 Interpretation: PEA depends on the integration depth. Mixing that happens entirely in the top 26 m (semisub) removes PEA relative to a 50 m reference very effectively but barely changes the 200 m column. The spar's deep mixing mostly moves buoyancy over a much larger column. For comparison with the Norkyst `pea50`/`pea150` products, `PEA_50` is the natural metric; for the full water column or for ecosystem effects, it is not obvious which is more relevant. I recommend reporting both. Also note that `PEA_50` is partly self-referential: when `z_t` is at 50 m, the 0-50 m slab sits entirely above the pycnocline and the spar/semisub values converge, and for `z_t` = 80 m `PEA_50` is ~0 by construction (the figure shows zero; `loss50` percentages for those rows are meaningless and are noisy in the CSV).
 
 ### 5.3 Scaling
 
-![t10 and efficiency](../figures/floating_uniform_t10_and_efficiency.png)
+![t10 and efficiency](../figures/archive/floating_uniform_t10_and_efficiency.png)
 
 - Define `Γ = (d(Δφ_str)/dt) / P_str`, the PEA gained per unit power extracted, over days 0.5-2.5 (before saturation; runs with >25 % loss by day 3 excluded). With `d_eff` the discrete draft, **both structures lie on one curve in `z_t/d_eff`**:
 
@@ -136,7 +133,7 @@ Profile: `u(z) = u_deep + (u_surf - u_deep) exp(-z/h_s)`, solved on the discrete
 
 Matched depth-mean speed implies that **power extracted by the semisub increases 2.7x (r = 1.4) and 6.9x (r = 2.0)**, versus 1.3x and 2.3x for the spar. At r = 1.4 the two structures extract the same power (0.0130 vs 0.0136); at r = 2.0 the semisub extracts more.
 
-![shear comparison](../figures/floating_shear_comparison.png)
+![shear comparison](../figures/archive/floating_shear_comparison.png)
 
 ### 6.1 Results (`Δρ` = 1.05, day 15; ratios semisub/spar)
 
@@ -161,7 +158,7 @@ Matched depth-mean speed implies that **power extracted by the semisub increases
 5. **The sign of the `PEA_50` and SST comparison changes with shear.** For r = 1.0 the semisub is better than the spar for `PEA_50` and SST at `z_t` <= 25 m; for r = 2.0 it is neutral or slightly worse at `z_t` = 12 m (0.7-0.9), ; my guess (untested) is that the spar's drag also covers the upper 26 m, so the semisub's edge comes only from its 2.5x higher `str_a` there, and the added shear power in that layer does not change this ratio.
 6. **Sensitivity to decay scale** (right panel of the second figure): changing `h_s` from 20 to 50 m (at fixed r and mean speed) changes the 15-d `ΔPEA_200` by 8 % (`z_t` = 12), 17 % (25), 22 % (40) for the spar, and by 8 %, 5 %, 14 % for the semisub. The ordering spar > semisub in whole-column PEA is unchanged. Direction of the `h_s` effect differs: for the spar `ΔPEA_200` increases with `h_s`; for the semisub at `z_t` = 12 m it decreases (16.0 / 15.2 / 14.8 J m^-3 for `h_s` = 20 / 35 / 50 m).
 
-![shear efficiency and h_s](../figures/floating_shear_efficiency_and_hs.png)
+![shear efficiency and h_s](../figures/archive/floating_shear_efficiency_and_hs.png)
 
 ## 7. Answers to the original questions and recommendations
 
@@ -194,7 +191,6 @@ python tools/run_sweep.py sweeps/floating_pilot_stra/manifest.yaml --jobs 6
 python tools/run_sweep.py sweeps/floating_uniform/manifest.yaml    --jobs 6
 python tools/run_sweep.py sweeps/floating_shear/manifest.yaml      --jobs 6
 python analysis/floating_foundation_analysis.py --all   # CSVs in sweeps/*/summary_metrics.csv, figures/floating_*.png
-python tests/run_tests.py
 ```
 
 Total: 254 runs (20 + 108 + 126), all `returncode = 0`.

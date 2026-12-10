@@ -376,7 +376,7 @@ def analyze_pilot(manifest_path: str = "sweeps/floating_pilot_stra/manifest.yaml
                 ax.legend(fontsize=8.0, loc="lower left")
 
     fig.suptitle(
-        r"Partial-Depth Foundation $\mathrm{str\_a}$ Scaling Pilot ($H_0=200$ m, $\Delta\rho=1.05$ kg m$^{-3}$, $U_0=0.20$ m s$^{-1}$)",
+        r"Partial-depth $\mathrm{str\_a}$ scaling pilot ($H_0=200$ m, $\Delta\rho=1.05$ kg m$^{-3}$, $U_0=0.20$ m s$^{-1}$)",
         fontsize=12, fontweight="bold",
     )
     out_fig = os.path.join(FIG_DIR, "floating_pilot_stra_collapse.png")
