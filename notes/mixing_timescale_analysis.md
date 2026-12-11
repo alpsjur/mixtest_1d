@@ -86,13 +86,13 @@ Template: `sweeps/pilot_str_a/sweep.yaml` (`H0 = 150 m`, `temp_zt = 45 m`, `temp
 
 | Length scale `L` | `c4 = 0.45` (mean ± std, CV) | `c4 = 0.95` (mean ± std, CV) |
 |---|---|---|
-| `H0` (water-column depth) | `0.4839 ± 0.0808` (**0.1670**) | `0.6146 ± 0.1047` (**0.1704**) |
-| `sqrt(z_t · (H0 − z_t))` (pycnocline) | `2.3064 ± 0.1530` (**0.0663**) | `2.9299 ± 0.2288` (**0.0781**) |
-| `min(z_t, H0 − z_t)` | `5.5382 ± 3.0566` (0.5519) | `7.0399 ± 3.9127` (0.5558) |
-| `max(z_t, H0 − z_t)` | `1.2426 ± 0.6031` (0.4853) | `1.5771 ± 0.7635` (0.4841) |
-| `2·z_t·(H0 − z_t) / H0` (harmonic) | `2.8484 ± 0.6836` (0.2400) | `3.6192 ± 0.8882` (0.2454) |
+| `H0` (water-column depth) | `0.5204 ± 0.0904` (**0.1736**) | `0.6652 ± 0.1195` (**0.1797**) |
+| `sqrt(z_t · (H0 − z_t))` (pycnocline) | `2.4801 ± 0.2035` (**0.0821**) | `3.1726 ± 0.3250` (**0.1024**) |
+| `min(z_t, H0 − z_t)` | `5.9567 ± 3.3030` (0.5545) | `7.6370 ± 4.3209` (0.5658) |
+| `max(z_t, H0 − z_t)` | `1.3351 ± 0.6470` (0.4846) | `1.7048 ± 0.8267` (0.4849) |
+| `2·z_t·(H0 − z_t) / H0` (harmonic) | `3.0630 ± 0.7507` (0.2451) | `3.9217 ± 1.0151` (0.2588) |
 
-Using the pycnocline length scale `L = sqrt(z_t · (H0 − z_t))` reduces the spread in `t*_mix` by **~2.2–2.5×** across all 128 runs, while every other candidate length scale performs worse than `H0`. Residual ~6–8% spread under `L = sqrt(z_t · (H0 − z_t))` comes mainly from a mild `U0`/`temp_dT` trend (e.g. at `c4 = 0.45`: `U0 = 0.1 → 2.204 ± 0.075` vs. `U0 = 0.2 → 2.409 ± 0.142`).
+Using the pycnocline length scale `L = sqrt(z_t · (H0 − z_t))` reduces the spread in `t*_mix` by **~1.8–2.1×** across all 128 runs, while every other candidate length scale performs worse than `H0`. Residual ~8–10% spread under `L = sqrt(z_t · (H0 − z_t))` comes mainly from a mild `U0`/`temp_dT` trend (e.g. at `c4 = 0.45`: `U0 = 0.1 → 2.333 ± 0.081` vs. `U0 = 0.2 → 2.627 ± 0.182`).
 
 ![Dimensional scaling collapse: H0](../figures/mixing_timescale_collapse_dimensional_scaling_H0.png)
 ![Dimensional scaling collapse: pycnocline](../figures/mixing_timescale_collapse_dimensional_scaling_pycnocline.png)
@@ -132,11 +132,11 @@ Fit RMSE = `0.00967` (`0.338%` relative RMSE). Rescaling dimensionless time by `
 
 | Normalization | 128-run `dimensional_scaling` (mean ± std, CV) | All 152 runs (mean ± std, CV) |
 |---|---|---|
-| `L = H0` | `0.5493 ± 0.1141` (**0.2077**) | `0.5572 ± 0.1143` (**0.2052**) |
-| `L = sqrt(z_t · (H0 − z_t))` | `2.6181 ± 0.3675` (**0.1404**) | `2.6205 ± 0.3777` (**0.1441**) |
-| `L = sqrt(z_t · (H0 − z_t))` + `A(c4)` (`phi* < 0.01` threshold) | `1.0276 ± 0.0955` (**0.0930**) | `1.0231 ± 0.0888` (**0.0868**) |
+| `L = H0` | `0.5928 ± 0.1283` (**0.2165**) | `0.6006 ± 0.1277` (**0.2127**) |
+| `L = sqrt(z_t · (H0 − z_t))` | `2.8263 ± 0.4397` (**0.1556**) | `2.8256 ± 0.4434` (**0.1569**) |
+| `L = sqrt(z_t · (H0 − z_t))` + `A(c4)` | `1.0276 ± 0.0955` (**0.0930**) | `1.0231 ± 0.0888` (**0.0868**) |
 
-The first two rows use the `phi* < 0.05` completion threshold (Section 4); the `A(c4)`-normalized row uses the tighter `phi* < 0.01` threshold described above, so it is not directly comparable to a hypothetical `0.05`-threshold `A(c4)` row -- but combining the pycnocline length scale with `A(c4)` still reduces the spread in dimensionless mixing-completion time by **~2.4×** relative to `L = H0` (from `CV = 0.205` to `0.087`).
+All three rows now use the same `phi* < 0.01` mixing-completion threshold (Section 1). Combining the pycnocline length scale with `A(c4)` reduces the spread in dimensionless mixing-completion time by **~2.3–2.4×** relative to `L = H0` (from `CV ≈ 0.21–0.22` to `≈ 0.09`).
 
 Fitting the simple linear shape function `S(x) = clip(1 − 0.99·x, 0, 1)` (no free parameters; slope `1 − 0.01` for consistency with the `phi* < 0.01` threshold; `x = t* / A(c4)`) against the binned ensemble mean across all 152 completed runs gives `RMSE = 0.0142` (`1.42%`), and validating `predict_phi()` against all 152 time series gives:
 - Relative RMSE: mean `1.35%`, median `1.03%`, max `5.26%`
