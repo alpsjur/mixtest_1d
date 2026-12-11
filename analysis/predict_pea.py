@@ -273,6 +273,98 @@ def predict_phi(t_seconds, params: dict, phi0: float = None,
     return phi0 * S
 
 
+def plot_universal_collapse(manifests=ALL_SWEEP_MANIFESTS, shape_params: dict = None,
+                             length_scale: str = "pycnocline", ax=None, legend_max_runs: int = 12,
+                             x_max: float = 1.3):
+    """
+    Plot phi_star(x) for every completed run in `manifests` (default: all 3
+    sweeps, 152 runs) onto one axis, with x = t_star / t_star_mix(run) --
+    i.e. each run's own diagnosed mixing-completion time (see
+    mixing_timescale.mixing_timescale), which the A(c4) correction is fit
+    to approximate (see fit_A_c4). Overlays the fitted universal shape
+    function S(x) (see fit_shape_function) as a thick reference curve.
+
+    Runs are ordered and colored by structure.c4 (via a colorbar), and the
+    per-run legend is dropped once there are more than `legend_max_runs`
+    runs plotted -- see mixing_timescale.plot_collapse, which uses the
+    same convention.
+    """
+    import matplotlib.pyplot as plt
+    try:
+        from cmcrameri import cm as cmc
+        cmap = cmc.batlow
+    except ModuleNotFoundError:
+        cmap = plt.get_cmap("viridis")
+
+    if shape_params is None:
+        shape_params = fit_shape_function(manifests=manifests, length_scale=length_scale)
+
+    rows = []
+    for manifest in manifests:
+        path = os.path.join(ROOT_DIR, manifest)
+        m = load_yaml(path)
+        for r in m.get("runs", []):
+            resolved_config = resolve_repo_path(r["resolved_config"], ROOT_DIR)
+            if not os.path.isfile(resolved_config):
+                continue
+            try:
+                result = mixing_timescale(resolved_config, length_scale=length_scale)
+            except Exception as e:
+                print(f"Skipping {r.get('run_name')}: {e}")
+                continue
+            tmix = result["t_star_mix"]
+            if not np.isfinite(tmix) or tmix <= 0:
+                continue
+            c4 = r.get("params", {}).get("structure.c4")
+            rows.append({
+                "run_name": r.get("run_name"),
+                "x": result["t_star"] / tmix,
+                "phi_star": result["phi_star"],
+                "c4": float(c4) if c4 is not None else None,
+            })
+
+    have_c4 = any(row["c4"] is not None for row in rows)
+    rows.sort(key=lambda row: (row["c4"] is None, row["c4"] if row["c4"] is not None else 0.0))
+    if have_c4:
+        valid_c4 = [row["c4"] for row in rows if row["c4"] is not None]
+        norm = plt.Normalize(vmin=min(valid_c4), vmax=max(valid_c4)) if max(valid_c4) > min(valid_c4) else None
+    else:
+        norm = None
+
+    if ax is None:
+        _, ax = plt.subplots(figsize=(7, 5))
+
+    for i, row in enumerate(rows):
+        if have_c4 and row["c4"] is not None and norm is not None:
+            color = cmap(norm(row["c4"]))
+        else:
+            color = cmap(i / max(len(rows) - 1, 1))
+        ax.plot(row["x"], row["phi_star"], color=color, lw=0.8, alpha=0.6, label=row["run_name"])
+
+    x_fit = np.linspace(0.0, min(x_max, 1.3), 200)
+    line_fit = ax.plot(x_fit, shape_function(x_fit, shape_params["a"], shape_params["b"]),
+                        color="k", lw=2.5, label="$S(x)$ fit")[0]
+
+    ax.axvline(1.0, color="k", linestyle="--", linewidth=1)
+    ax.axhline(0.0, color="k", linestyle=":", linewidth=1)
+    ax.set_xlim(0.0, x_max)
+    ax.set_xlabel(r"$x = t^* / t^*_{mix}(\mathrm{run})$")
+    ax.set_ylabel(r"$\phi^*(t)$")
+    ax.set_title(f"Universal collapse: all {len(rows)} runs, $x = t^*/t^*_{{mix}}$, $L$={length_scale}")
+    ax.grid(True, alpha=0.3)
+
+    if len(rows) <= legend_max_runs:
+        ax.legend(fontsize=7, loc="best")
+    else:
+        ax.legend(handles=[line_fit], fontsize=8, loc="best")
+        if have_c4 and norm is not None:
+            sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
+            sm.set_array([])
+            cbar = ax.figure.colorbar(sm, ax=ax, pad=0.02)
+            cbar.set_label("structure.c4")
+    return ax
+
+
 def validate_predict_phi(manifests=ALL_SWEEP_MANIFESTS, A_c4_params=None, shape_params=None,
                           length_scale: str = "pycnocline") -> list:
     """
@@ -338,6 +430,14 @@ def main():
         print(f"a={S_fit['a']:.6f} b={S_fit['b']:.6f}")
         print(f"RMSE={S_fit['rmse']:.5f} (linear-ramp RMSE for comparison: {S_fit['linear_ramp_rmse']:.5f})")
         print(f"n_runs_used={S_fit['n_runs_used']}")
+
+        if args.save:
+            import matplotlib.pyplot as plt
+            plot_universal_collapse(shape_params=S_fit)
+            os.makedirs(os.path.join(ROOT_DIR, "figures"), exist_ok=True)
+            fname = os.path.join(ROOT_DIR, "figures", "mixing_timescale_collapse_all_A_c4_scaled.png")
+            plt.savefig(fname)
+            print(f"Saved universal collapse figure to {fname}")
         return
 
     if args.validate:
