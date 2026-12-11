@@ -1,9 +1,10 @@
-import numpy as np
+"""Validate quadratic structure drag against du/dt = F - 0.5 * Cd * str_a * u^2."""
+import argparse
 import os
 import sys
+import numpy as np
 
-THIS_DIR = os.path.dirname(__file__)
-ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, ".."))
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
@@ -11,81 +12,40 @@ from utils.io import open_roms_dataset
 
 
 def analytical_u(F, str_a, Cd, t):
+    """Exact solution of du/dt = F - alpha * u^2 from rest (alpha = 0.5 * Cd * str_a)."""
     alpha = 0.5 * Cd * str_a
     return np.sqrt(F / alpha) * np.tanh(t * np.sqrt(F * alpha))
 
 
 def run_test(make_plots: bool = True) -> bool:
-    experimentpath = "runs/test_STRUCTURE_DRAG"
-    ds, grid, params = open_roms_dataset(f"{experimentpath}/resolved_config.yaml")
+    ds, _, params = open_roms_dataset("runs/test_STRUCTURE_DRAG/resolved_config.yaml")
 
-    # Analytical solution for u
-    NTIMES = params["time_stepping"]["NTIMES"]
-    DT = params["time_stepping"]["DT"]
-    NHIS = params["time_stepping"]["NHIS"]
-    F = params["bodyforce"]["F_U"]
+    ts = params["time_stepping"]
+    dt = ts["DT"] * ts["NHIS"]
+    t = np.arange(0, ts["NTIMES"] * ts["DT"] + dt / 2, dt)
+    u_ref = analytical_u(params["bodyforce"]["F_U"], params["structure"]["str_a"], params["structure"]["CD"], t)
+    u_sim = ds.u.values
 
-    dt = DT * NHIS
-    T = NTIMES * DT
-    t = np.arange(0, T + dt / 2, dt)
-    str_a = params["structure"]["str_a"]
-    Cd = params["structure"]["CD"]
-    u_analytical = analytical_u(F, str_a, Cd, t)
-
-    u_simulation = ds.u.values
-
-    # Check that the analytical solution matches the numerical solution for every point
-    for i in range(ds.xi_u.size):
-        for j in range(ds.eta_rho.size):
-            for k in range(ds.s_rho.size):
-                assert np.isclose(
-                    u_analytical, u_simulation[:, k, j, i], rtol=1e-4
-                ).all(), f"Mismatch at xi={i}, eta={j}, s_rho={k}"
+    assert np.allclose(u_ref[:, None, None, None], u_sim, rtol=1e-4), "Simulated u does not match analytical u"
     print("Simulated u is equal to analytical u for all grid points with relative tolerance 1e-4.")
 
     if make_plots:
         import matplotlib.pyplot as plt
 
-        # Also plot the analytical and numerical solutions for visual inspection
         fig, ax = plt.subplots(figsize=(6, 4))
-        th = t / (60 * 60)
-
-        # Plot the analytical solution
-        ax.plot(th, u_analytical, label='Analytical solution', color='blue', linewidth=2)
-
-        # Plot the numerical solution with spread
-        u_simulation_mean = np.mean(u_simulation, axis=(1, 2, 3))
-        ax.plot(
-            th,
-            u_simulation_mean,
-            label='Numerical solution,\ndomain mean',
-            color='orange',
-            linestyle='--',
-            linewidth=2
-        )
-        u_simulation_max = np.max(u_simulation, axis=(1, 2, 3))
-        u_simulation_min = np.min(u_simulation, axis=(1, 2, 3))
+        th = t / 3600.0
+        ax.plot(th, u_ref, label="Analytical solution", color="blue", lw=2)
+        ax.plot(th, u_sim.mean(axis=(1, 2, 3)), label="Numerical solution,\ndomain mean", color="orange", ls="--", lw=2)
         ax.fill_between(
-            th,
-            u_simulation_min,
-            u_simulation_max,
-            color='orange',
-            alpha=0.2,
-            label='Numerical solution\ndomain spread'
+            th, u_sim.min(axis=(1, 2, 3)), u_sim.max(axis=(1, 2, 3)),
+            color="orange", alpha=0.2, label="Numerical solution\ndomain spread",
         )
-        ax.set_xlabel('Time (hours)')
-        ax.set_ylabel('u (m/s)')
-        ax.set_title('Comparison of analytical and numerical solutions for\nu given a constant body force and structure drag')
+        ax.set(xlabel="Time (hours)", ylabel="u (m/s)",
+               title="Comparison of analytical and numerical solutions for\nu given a constant body force and structure drag")
+        ax.text(0.5, 0.1, r"$u(t) = \sqrt{\frac{F}{\alpha}} \tanh(t \sqrt{F \alpha}),\quad \alpha = \frac{1}{2} C_d str_a$",
+                transform=ax.transAxes, fontsize=12, va="bottom", ha="center")
         ax.legend()
         ax.grid()
-
-        # add analytical expression for u in the plot
-        ax.text(
-            0.5, 0.1,
-            r'$u(t) = \sqrt{\frac{F}{\alpha}} \tanh(t \sqrt{F \alpha}),\quad \alpha = \frac{1}{2} C_d str_a$',
-            transform=ax.transAxes, fontsize=12, verticalalignment='bottom',
-            horizontalalignment='center'
-        )
         fig.tight_layout()
         fig.savefig("figures/test_STRUCTURE_DRAG.png")
         plt.close(fig)
@@ -94,18 +54,11 @@ def run_test(make_plots: bool = True) -> bool:
 
 
 if __name__ == "__main__":
-    import argparse
-    import sys
-
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--no-plot", action="store_true", help="Disable plotting (useful in CI)."
-    )
+    parser.add_argument("--no-plot", action="store_true", help="Disable plotting.")
     args = parser.parse_args()
-
     try:
-        ok = run_test(make_plots=not args.no_plot)
-        sys.exit(0 if ok else 1)
+        sys.exit(0 if run_test(make_plots=not args.no_plot) else 1)
     except AssertionError as e:
-        print(str(e))
+        print(e)
         sys.exit(1)
