@@ -3,7 +3,7 @@ runs:
 - hash_exact: de43b3d69dd6
   status: done
   run_name: pilot_stra7.5e-05
-  resolved_config: /home/ansju8054/mixtest_1d/runs/pilot_stra7.5e-05/resolved_config.yaml
+  resolved_config: runs/pilot_stra7.5e-05/resolved_config.yaml
   params:
     grid.H0: 150.0
     initial.temp_zt: 45.0
@@ -20,7 +20,7 @@ runs:
 - hash_exact: 17ea35e33493
   status: done
   run_name: pilot_stra0.0075
-  resolved_config: /home/ansju8054/mixtest_1d/runs/pilot_stra0.0075/resolved_config.yaml
+  resolved_config: runs/pilot_stra0.0075/resolved_config.yaml
   params:
     grid.H0: 150.0
     initial.temp_zt: 45.0

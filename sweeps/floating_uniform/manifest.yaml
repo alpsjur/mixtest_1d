@@ -3,7 +3,7 @@ runs:
 - hash_exact: 6598efa15a5d
   status: done
   run_name: funif_wakeref_zt12_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt12_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt12_dT2_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -23,7 +23,7 @@ runs:
 - hash_exact: aa6d061e404a
   status: done
   run_name: funif_wakeref_zt12_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt12_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt12_dT2_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -43,7 +43,7 @@ runs:
 - hash_exact: 984462887c01
   status: done
   run_name: funif_wakeref_zt12_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt12_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt12_dT6_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -63,7 +63,7 @@ runs:
 - hash_exact: 7d840e2b3b56
   status: done
   run_name: funif_wakeref_zt12_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt12_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt12_dT6_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -83,7 +83,7 @@ runs:
 - hash_exact: 6c1aa305e2ab
   status: done
   run_name: funif_wakeref_zt12_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt12_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt12_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -103,7 +103,7 @@ runs:
 - hash_exact: 73ac99579a13
   status: done
   run_name: funif_wakeref_zt12_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt12_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt12_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -123,7 +123,7 @@ runs:
 - hash_exact: be406147bdd9
   status: done
   run_name: funif_wakeref_zt20_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt20_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt20_dT2_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -143,7 +143,7 @@ runs:
 - hash_exact: 8e58a66701da
   status: done
   run_name: funif_wakeref_zt20_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt20_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt20_dT2_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -163,7 +163,7 @@ runs:
 - hash_exact: 42ae5d1761ca
   status: done
   run_name: funif_wakeref_zt20_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt20_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt20_dT6_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -183,7 +183,7 @@ runs:
 - hash_exact: 2e7088cc8684
   status: done
   run_name: funif_wakeref_zt20_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt20_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt20_dT6_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -203,7 +203,7 @@ runs:
 - hash_exact: d4deccae41c4
   status: done
   run_name: funif_wakeref_zt20_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt20_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt20_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -223,7 +223,7 @@ runs:
 - hash_exact: 5798cd04f0d0
   status: done
   run_name: funif_wakeref_zt20_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt20_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt20_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -243,7 +243,7 @@ runs:
 - hash_exact: e01bb4478b05
   status: done
   run_name: funif_wakeref_zt25_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt25_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt25_dT2_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -263,7 +263,7 @@ runs:
 - hash_exact: 5ad40ac13915
   status: done
   run_name: funif_wakeref_zt25_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt25_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt25_dT2_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -283,7 +283,7 @@ runs:
 - hash_exact: 7f3e91283742
   status: done
   run_name: funif_wakeref_zt25_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt25_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt25_dT6_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -303,7 +303,7 @@ runs:
 - hash_exact: 7417125b6e8f
   status: done
   run_name: funif_wakeref_zt25_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt25_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt25_dT6_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -323,7 +323,7 @@ runs:
 - hash_exact: 6b014d8fa260
   status: done
   run_name: funif_wakeref_zt25_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt25_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt25_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -343,7 +343,7 @@ runs:
 - hash_exact: 1275f0b0e611
   status: done
   run_name: funif_wakeref_zt25_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt25_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt25_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -363,7 +363,7 @@ runs:
 - hash_exact: 10cba147598d
   status: done
   run_name: funif_wakeref_zt35_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt35_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt35_dT2_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -383,7 +383,7 @@ runs:
 - hash_exact: b0ccf7ae9016
   status: done
   run_name: funif_wakeref_zt35_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt35_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt35_dT2_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -403,7 +403,7 @@ runs:
 - hash_exact: 1291583a4f4c
   status: done
   run_name: funif_wakeref_zt35_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt35_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt35_dT6_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -423,7 +423,7 @@ runs:
 - hash_exact: fcad3906e455
   status: done
   run_name: funif_wakeref_zt35_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt35_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt35_dT6_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -443,7 +443,7 @@ runs:
 - hash_exact: 02f9ff0102be
   status: done
   run_name: funif_wakeref_zt35_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt35_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt35_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -463,7 +463,7 @@ runs:
 - hash_exact: f6d9a3ffcfd0
   status: done
   run_name: funif_wakeref_zt35_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt35_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt35_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -483,7 +483,7 @@ runs:
 - hash_exact: 3a52dfe0c734
   status: done
   run_name: funif_wakeref_zt50_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt50_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt50_dT2_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -503,7 +503,7 @@ runs:
 - hash_exact: 04950d6030e3
   status: done
   run_name: funif_wakeref_zt50_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt50_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt50_dT2_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -523,7 +523,7 @@ runs:
 - hash_exact: 12374bd35204
   status: done
   run_name: funif_wakeref_zt50_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt50_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt50_dT6_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -543,7 +543,7 @@ runs:
 - hash_exact: ea4fd7249fb9
   status: done
   run_name: funif_wakeref_zt50_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt50_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt50_dT6_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -563,7 +563,7 @@ runs:
 - hash_exact: 9c46318b64fb
   status: done
   run_name: funif_wakeref_zt50_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt50_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt50_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -583,7 +583,7 @@ runs:
 - hash_exact: 5fcb69aeaff4
   status: done
   run_name: funif_wakeref_zt50_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt50_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt50_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -603,7 +603,7 @@ runs:
 - hash_exact: c48a11753abf
   status: done
   run_name: funif_wakeref_zt80_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt80_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt80_dT2_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -623,7 +623,7 @@ runs:
 - hash_exact: 80c930bfab86
   status: done
   run_name: funif_wakeref_zt80_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt80_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt80_dT2_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -643,7 +643,7 @@ runs:
 - hash_exact: f47426564f87
   status: done
   run_name: funif_wakeref_zt80_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt80_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt80_dT6_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -663,7 +663,7 @@ runs:
 - hash_exact: e7e01031e3fb
   status: done
   run_name: funif_wakeref_zt80_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt80_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt80_dT6_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -683,7 +683,7 @@ runs:
 - hash_exact: 1e00944b669b
   status: done
   run_name: funif_wakeref_zt80_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt80_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt80_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -703,7 +703,7 @@ runs:
 - hash_exact: 79b142052a91
   status: done
   run_name: funif_wakeref_zt80_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_wakeref_zt80_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_wakeref_zt80_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: wakeref
     structure.str_a: 0.0
@@ -723,7 +723,7 @@ runs:
 - hash_exact: 8c9db02acdc1
   status: done
   run_name: funif_spar_zt12_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt12_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt12_dT2_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -743,7 +743,7 @@ runs:
 - hash_exact: 6c494b9c6014
   status: done
   run_name: funif_spar_zt12_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt12_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt12_dT2_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -763,7 +763,7 @@ runs:
 - hash_exact: 0f3269ac3cef
   status: done
   run_name: funif_spar_zt12_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt12_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt12_dT6_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -783,7 +783,7 @@ runs:
 - hash_exact: d8c9ee1f7df3
   status: done
   run_name: funif_spar_zt12_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt12_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt12_dT6_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -803,7 +803,7 @@ runs:
 - hash_exact: 389820a5343b
   status: done
   run_name: funif_spar_zt12_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt12_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt12_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -823,7 +823,7 @@ runs:
 - hash_exact: 80272c107405
   status: done
   run_name: funif_spar_zt12_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt12_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt12_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -843,7 +843,7 @@ runs:
 - hash_exact: 03314d95f78f
   status: done
   run_name: funif_spar_zt20_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt20_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt20_dT2_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -863,7 +863,7 @@ runs:
 - hash_exact: 733cb89ac210
   status: done
   run_name: funif_spar_zt20_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt20_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt20_dT2_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -883,7 +883,7 @@ runs:
 - hash_exact: c9dbd25f8f40
   status: done
   run_name: funif_spar_zt20_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt20_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt20_dT6_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -903,7 +903,7 @@ runs:
 - hash_exact: bc644257d513
   status: done
   run_name: funif_spar_zt20_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt20_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt20_dT6_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -923,7 +923,7 @@ runs:
 - hash_exact: c84d30109fce
   status: done
   run_name: funif_spar_zt20_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt20_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt20_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -943,7 +943,7 @@ runs:
 - hash_exact: 634ba5dd91b1
   status: done
   run_name: funif_spar_zt20_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt20_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt20_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -963,7 +963,7 @@ runs:
 - hash_exact: 416baf31b98e
   status: done
   run_name: funif_spar_zt25_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt25_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt25_dT2_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -983,7 +983,7 @@ runs:
 - hash_exact: 66b230c48dde
   status: done
   run_name: funif_spar_zt25_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt25_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt25_dT2_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1003,7 +1003,7 @@ runs:
 - hash_exact: bb500f98ac23
   status: done
   run_name: funif_spar_zt25_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt25_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt25_dT6_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1023,7 +1023,7 @@ runs:
 - hash_exact: aee5421fb506
   status: done
   run_name: funif_spar_zt25_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt25_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt25_dT6_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1043,7 +1043,7 @@ runs:
 - hash_exact: 1cfb1297ba2f
   status: done
   run_name: funif_spar_zt25_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt25_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt25_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1063,7 +1063,7 @@ runs:
 - hash_exact: d3aa6d494c52
   status: done
   run_name: funif_spar_zt25_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt25_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt25_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1083,7 +1083,7 @@ runs:
 - hash_exact: 07b486e51352
   status: done
   run_name: funif_spar_zt35_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt35_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt35_dT2_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1103,7 +1103,7 @@ runs:
 - hash_exact: 6de5e8799ac8
   status: done
   run_name: funif_spar_zt35_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt35_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt35_dT2_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1123,7 +1123,7 @@ runs:
 - hash_exact: 8e1c23b394e1
   status: done
   run_name: funif_spar_zt35_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt35_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt35_dT6_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1143,7 +1143,7 @@ runs:
 - hash_exact: 032e85adbde4
   status: done
   run_name: funif_spar_zt35_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt35_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt35_dT6_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1163,7 +1163,7 @@ runs:
 - hash_exact: b52895df0aed
   status: done
   run_name: funif_spar_zt35_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt35_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt35_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1183,7 +1183,7 @@ runs:
 - hash_exact: 8f3be833fdab
   status: done
   run_name: funif_spar_zt35_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt35_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt35_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1203,7 +1203,7 @@ runs:
 - hash_exact: 64089ea6e741
   status: done
   run_name: funif_spar_zt50_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt50_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt50_dT2_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1223,7 +1223,7 @@ runs:
 - hash_exact: c8dab216e729
   status: done
   run_name: funif_spar_zt50_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt50_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt50_dT2_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1243,7 +1243,7 @@ runs:
 - hash_exact: cae91d43b7eb
   status: done
   run_name: funif_spar_zt50_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt50_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt50_dT6_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1263,7 +1263,7 @@ runs:
 - hash_exact: cbe376a6d25c
   status: done
   run_name: funif_spar_zt50_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt50_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt50_dT6_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1283,7 +1283,7 @@ runs:
 - hash_exact: 508e654d9b18
   status: done
   run_name: funif_spar_zt50_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt50_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt50_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1303,7 +1303,7 @@ runs:
 - hash_exact: a3f7266cf977
   status: done
   run_name: funif_spar_zt50_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt50_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt50_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1323,7 +1323,7 @@ runs:
 - hash_exact: fd597c312fe3
   status: done
   run_name: funif_spar_zt80_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt80_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt80_dT2_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1343,7 +1343,7 @@ runs:
 - hash_exact: 980603aa7c61
   status: done
   run_name: funif_spar_zt80_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt80_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt80_dT2_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1363,7 +1363,7 @@ runs:
 - hash_exact: 9145cffa0271
   status: done
   run_name: funif_spar_zt80_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt80_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt80_dT6_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1383,7 +1383,7 @@ runs:
 - hash_exact: e0f94f490938
   status: done
   run_name: funif_spar_zt80_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt80_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt80_dT6_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1403,7 +1403,7 @@ runs:
 - hash_exact: 15a984991bda
   status: done
   run_name: funif_spar_zt80_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt80_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt80_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1423,7 +1423,7 @@ runs:
 - hash_exact: 5fb23c29dfbb
   status: done
   run_name: funif_spar_zt80_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_spar_zt80_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_spar_zt80_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: spar
     structure.str_a: 3.0e-05
@@ -1443,7 +1443,7 @@ runs:
 - hash_exact: dadb4cbb3976
   status: done
   run_name: funif_semisub_zt12_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt12_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt12_dT2_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1463,7 +1463,7 @@ runs:
 - hash_exact: 1dd29043d90f
   status: done
   run_name: funif_semisub_zt12_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt12_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt12_dT2_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1483,7 +1483,7 @@ runs:
 - hash_exact: a3f6837094db
   status: done
   run_name: funif_semisub_zt12_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt12_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt12_dT6_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1503,7 +1503,7 @@ runs:
 - hash_exact: fe59ad73115d
   status: done
   run_name: funif_semisub_zt12_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt12_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt12_dT6_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1523,7 +1523,7 @@ runs:
 - hash_exact: 716af7f01b22
   status: done
   run_name: funif_semisub_zt12_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt12_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt12_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1543,7 +1543,7 @@ runs:
 - hash_exact: 0c5db83d8601
   status: done
   run_name: funif_semisub_zt12_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt12_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt12_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1563,7 +1563,7 @@ runs:
 - hash_exact: d5a987129668
   status: done
   run_name: funif_semisub_zt20_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt20_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt20_dT2_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1583,7 +1583,7 @@ runs:
 - hash_exact: 7ca112ad82cf
   status: done
   run_name: funif_semisub_zt20_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt20_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt20_dT2_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1603,7 +1603,7 @@ runs:
 - hash_exact: e49e4a7fb604
   status: done
   run_name: funif_semisub_zt20_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt20_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt20_dT6_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1623,7 +1623,7 @@ runs:
 - hash_exact: '428920726510'
   status: done
   run_name: funif_semisub_zt20_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt20_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt20_dT6_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1643,7 +1643,7 @@ runs:
 - hash_exact: 826b84e10ee3
   status: done
   run_name: funif_semisub_zt20_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt20_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt20_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1663,7 +1663,7 @@ runs:
 - hash_exact: 5c9bb1fe2ca6
   status: done
   run_name: funif_semisub_zt20_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt20_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt20_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1683,7 +1683,7 @@ runs:
 - hash_exact: 31c5e472b29c
   status: done
   run_name: funif_semisub_zt25_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt25_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt25_dT2_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1703,7 +1703,7 @@ runs:
 - hash_exact: 78dfb7cb94f4
   status: done
   run_name: funif_semisub_zt25_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt25_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt25_dT2_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1723,7 +1723,7 @@ runs:
 - hash_exact: ce71e8d9dfc7
   status: done
   run_name: funif_semisub_zt25_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt25_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt25_dT6_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1743,7 +1743,7 @@ runs:
 - hash_exact: bfbceab2c545
   status: done
   run_name: funif_semisub_zt25_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt25_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt25_dT6_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1763,7 +1763,7 @@ runs:
 - hash_exact: 331ef264698f
   status: done
   run_name: funif_semisub_zt25_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt25_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt25_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1783,7 +1783,7 @@ runs:
 - hash_exact: a80d624b069e
   status: done
   run_name: funif_semisub_zt25_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt25_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt25_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1803,7 +1803,7 @@ runs:
 - hash_exact: 3605ca0ce345
   status: done
   run_name: funif_semisub_zt35_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt35_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt35_dT2_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1823,7 +1823,7 @@ runs:
 - hash_exact: 721ef2e15d00
   status: done
   run_name: funif_semisub_zt35_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt35_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt35_dT2_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1843,7 +1843,7 @@ runs:
 - hash_exact: 1bb8aa488337
   status: done
   run_name: funif_semisub_zt35_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt35_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt35_dT6_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1863,7 +1863,7 @@ runs:
 - hash_exact: 4b9679f41203
   status: done
   run_name: funif_semisub_zt35_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt35_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt35_dT6_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1883,7 +1883,7 @@ runs:
 - hash_exact: 88d3089b6ad1
   status: done
   run_name: funif_semisub_zt35_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt35_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt35_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1903,7 +1903,7 @@ runs:
 - hash_exact: 0a891248ea47
   status: done
   run_name: funif_semisub_zt35_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt35_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt35_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1923,7 +1923,7 @@ runs:
 - hash_exact: 65e856449192
   status: done
   run_name: funif_semisub_zt50_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt50_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt50_dT2_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1943,7 +1943,7 @@ runs:
 - hash_exact: 5cb48e778a5f
   status: done
   run_name: funif_semisub_zt50_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt50_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt50_dT2_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1963,7 +1963,7 @@ runs:
 - hash_exact: 59b1c880b16d
   status: done
   run_name: funif_semisub_zt50_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt50_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt50_dT6_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -1983,7 +1983,7 @@ runs:
 - hash_exact: 96aabc991e10
   status: done
   run_name: funif_semisub_zt50_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt50_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt50_dT6_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -2003,7 +2003,7 @@ runs:
 - hash_exact: a46407e9f8c5
   status: done
   run_name: funif_semisub_zt50_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt50_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt50_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -2023,7 +2023,7 @@ runs:
 - hash_exact: 603526963ee8
   status: done
   run_name: funif_semisub_zt50_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt50_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt50_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -2043,7 +2043,7 @@ runs:
 - hash_exact: 7affbe68a38d
   status: done
   run_name: funif_semisub_zt80_dT2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt80_dT2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt80_dT2_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -2063,7 +2063,7 @@ runs:
 - hash_exact: cf169c9a8182
   status: done
   run_name: funif_semisub_zt80_dT2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt80_dT2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt80_dT2_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -2083,7 +2083,7 @@ runs:
 - hash_exact: bc96f5f3d844
   status: done
   run_name: funif_semisub_zt80_dT6_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt80_dT6_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt80_dT6_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -2103,7 +2103,7 @@ runs:
 - hash_exact: ec5316b6a848
   status: done
   run_name: funif_semisub_zt80_dT6_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt80_dT6_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt80_dT6_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -2123,7 +2123,7 @@ runs:
 - hash_exact: e4e943667527
   status: done
   run_name: funif_semisub_zt80_dT17p2_u0p15
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt80_dT17p2_u0p15/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt80_dT17p2_u0p15/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05
@@ -2143,7 +2143,7 @@ runs:
 - hash_exact: 9fc5d0d7387c
   status: done
   run_name: funif_semisub_zt80_dT17p2_u0p25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/funif_semisub_zt80_dT17p2_u0p25/resolved_config.yaml
+  resolved_config: runs/funif_semisub_zt80_dT17p2_u0p25/resolved_config.yaml
   params:
     foundation: semisub
     structure.str_a: 7.5e-05

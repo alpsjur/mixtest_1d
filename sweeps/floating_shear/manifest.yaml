@@ -3,7 +3,7 @@ runs:
 - hash_exact: 5a3d4fc8f0df
   status: done
   run_name: fshear_wakeref_r1p0_hs35_zt12_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p0_hs35_zt12_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p0_hs35_zt12_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -31,7 +31,7 @@ runs:
 - hash_exact: 33143fa035a7
   status: done
   run_name: fshear_wakeref_r1p0_hs35_zt12_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p0_hs35_zt12_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p0_hs35_zt12_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -59,7 +59,7 @@ runs:
 - hash_exact: 52500a471fbb
   status: done
   run_name: fshear_wakeref_r1p0_hs35_zt12_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p0_hs35_zt12_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p0_hs35_zt12_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -87,7 +87,7 @@ runs:
 - hash_exact: f2d26405c7aa
   status: done
   run_name: fshear_wakeref_r1p0_hs35_zt25_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p0_hs35_zt25_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p0_hs35_zt25_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -115,7 +115,7 @@ runs:
 - hash_exact: 3fc41091b5c5
   status: done
   run_name: fshear_wakeref_r1p0_hs35_zt25_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p0_hs35_zt25_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p0_hs35_zt25_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -143,7 +143,7 @@ runs:
 - hash_exact: 6e54febb168f
   status: done
   run_name: fshear_wakeref_r1p0_hs35_zt25_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p0_hs35_zt25_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p0_hs35_zt25_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -171,7 +171,7 @@ runs:
 - hash_exact: 3448f99269cc
   status: done
   run_name: fshear_wakeref_r1p0_hs35_zt40_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p0_hs35_zt40_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p0_hs35_zt40_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -199,7 +199,7 @@ runs:
 - hash_exact: f3b0d5b896fd
   status: done
   run_name: fshear_wakeref_r1p0_hs35_zt40_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p0_hs35_zt40_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p0_hs35_zt40_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -227,7 +227,7 @@ runs:
 - hash_exact: 49c2b69efb89
   status: done
   run_name: fshear_wakeref_r1p0_hs35_zt40_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p0_hs35_zt40_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p0_hs35_zt40_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -255,7 +255,7 @@ runs:
 - hash_exact: f31ef18b20f1
   status: done
   run_name: fshear_wakeref_r1p0_hs35_zt70_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p0_hs35_zt70_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p0_hs35_zt70_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -283,7 +283,7 @@ runs:
 - hash_exact: 7a9eabfa1b11
   status: done
   run_name: fshear_wakeref_r1p0_hs35_zt70_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p0_hs35_zt70_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p0_hs35_zt70_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -311,7 +311,7 @@ runs:
 - hash_exact: e29660c4b0ee
   status: done
   run_name: fshear_wakeref_r1p0_hs35_zt70_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p0_hs35_zt70_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p0_hs35_zt70_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -339,7 +339,7 @@ runs:
 - hash_exact: 4c952c44f1d7
   status: done
   run_name: fshear_spar_r1p0_hs35_zt12_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p0_hs35_zt12_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p0_hs35_zt12_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -367,7 +367,7 @@ runs:
 - hash_exact: 9eeff3aa8301
   status: done
   run_name: fshear_spar_r1p0_hs35_zt12_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p0_hs35_zt12_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p0_hs35_zt12_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -395,7 +395,7 @@ runs:
 - hash_exact: d55f76e9ffb7
   status: done
   run_name: fshear_spar_r1p0_hs35_zt12_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p0_hs35_zt12_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p0_hs35_zt12_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -423,7 +423,7 @@ runs:
 - hash_exact: a43464c2e757
   status: done
   run_name: fshear_spar_r1p0_hs35_zt25_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p0_hs35_zt25_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p0_hs35_zt25_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -451,7 +451,7 @@ runs:
 - hash_exact: 60b3bbc21943
   status: done
   run_name: fshear_spar_r1p0_hs35_zt25_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p0_hs35_zt25_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p0_hs35_zt25_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -479,7 +479,7 @@ runs:
 - hash_exact: 591afb92ca01
   status: done
   run_name: fshear_spar_r1p0_hs35_zt25_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p0_hs35_zt25_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p0_hs35_zt25_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -507,7 +507,7 @@ runs:
 - hash_exact: 8da2308c1545
   status: done
   run_name: fshear_spar_r1p0_hs35_zt40_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p0_hs35_zt40_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p0_hs35_zt40_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -535,7 +535,7 @@ runs:
 - hash_exact: a6cd028c15a5
   status: done
   run_name: fshear_spar_r1p0_hs35_zt40_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p0_hs35_zt40_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p0_hs35_zt40_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -563,7 +563,7 @@ runs:
 - hash_exact: 57af366d51db
   status: done
   run_name: fshear_spar_r1p0_hs35_zt40_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p0_hs35_zt40_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p0_hs35_zt40_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -591,7 +591,7 @@ runs:
 - hash_exact: dca48b6cd0b6
   status: done
   run_name: fshear_spar_r1p0_hs35_zt70_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p0_hs35_zt70_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p0_hs35_zt70_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -619,7 +619,7 @@ runs:
 - hash_exact: be697fb7c520
   status: done
   run_name: fshear_spar_r1p0_hs35_zt70_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p0_hs35_zt70_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p0_hs35_zt70_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -647,7 +647,7 @@ runs:
 - hash_exact: 9c7278e5c729
   status: done
   run_name: fshear_spar_r1p0_hs35_zt70_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p0_hs35_zt70_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p0_hs35_zt70_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -675,7 +675,7 @@ runs:
 - hash_exact: ff93779d6a94
   status: done
   run_name: fshear_semisub_r1p0_hs35_zt12_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p0_hs35_zt12_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p0_hs35_zt12_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -703,7 +703,7 @@ runs:
 - hash_exact: 116060cc666e
   status: done
   run_name: fshear_semisub_r1p0_hs35_zt12_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p0_hs35_zt12_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p0_hs35_zt12_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -731,7 +731,7 @@ runs:
 - hash_exact: df2b0977c1fd
   status: done
   run_name: fshear_semisub_r1p0_hs35_zt12_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p0_hs35_zt12_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p0_hs35_zt12_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -759,7 +759,7 @@ runs:
 - hash_exact: f44cd6b247f5
   status: done
   run_name: fshear_semisub_r1p0_hs35_zt25_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p0_hs35_zt25_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p0_hs35_zt25_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -787,7 +787,7 @@ runs:
 - hash_exact: 73c01de2e663
   status: done
   run_name: fshear_semisub_r1p0_hs35_zt25_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p0_hs35_zt25_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p0_hs35_zt25_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -815,7 +815,7 @@ runs:
 - hash_exact: 12f1a75c324b
   status: done
   run_name: fshear_semisub_r1p0_hs35_zt25_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p0_hs35_zt25_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p0_hs35_zt25_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -843,7 +843,7 @@ runs:
 - hash_exact: ea4debeb3bd7
   status: done
   run_name: fshear_semisub_r1p0_hs35_zt40_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p0_hs35_zt40_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p0_hs35_zt40_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -871,7 +871,7 @@ runs:
 - hash_exact: d527d3ec57c0
   status: done
   run_name: fshear_semisub_r1p0_hs35_zt40_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p0_hs35_zt40_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p0_hs35_zt40_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -899,7 +899,7 @@ runs:
 - hash_exact: 8749d93a56b4
   status: done
   run_name: fshear_semisub_r1p0_hs35_zt40_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p0_hs35_zt40_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p0_hs35_zt40_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -927,7 +927,7 @@ runs:
 - hash_exact: 6cb7dc361fab
   status: done
   run_name: fshear_semisub_r1p0_hs35_zt70_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p0_hs35_zt70_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p0_hs35_zt70_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -955,7 +955,7 @@ runs:
 - hash_exact: 0648af760118
   status: done
   run_name: fshear_semisub_r1p0_hs35_zt70_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p0_hs35_zt70_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p0_hs35_zt70_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -983,7 +983,7 @@ runs:
 - hash_exact: b9caf7e75f0f
   status: done
   run_name: fshear_semisub_r1p0_hs35_zt70_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p0_hs35_zt70_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p0_hs35_zt70_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -1011,7 +1011,7 @@ runs:
 - hash_exact: d777dd419c2f
   status: done
   run_name: fshear_wakeref_r1p4_hs35_zt12_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs35_zt12_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs35_zt12_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -1039,7 +1039,7 @@ runs:
 - hash_exact: 4aa103a05011
   status: done
   run_name: fshear_wakeref_r1p4_hs35_zt12_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs35_zt12_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs35_zt12_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -1067,7 +1067,7 @@ runs:
 - hash_exact: 12aa870a8a6b
   status: done
   run_name: fshear_wakeref_r1p4_hs35_zt12_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs35_zt12_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs35_zt12_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -1095,7 +1095,7 @@ runs:
 - hash_exact: f25ff80fb6da
   status: done
   run_name: fshear_wakeref_r1p4_hs35_zt25_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs35_zt25_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs35_zt25_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -1123,7 +1123,7 @@ runs:
 - hash_exact: 7f34c39d4d68
   status: done
   run_name: fshear_wakeref_r1p4_hs35_zt25_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs35_zt25_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs35_zt25_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -1151,7 +1151,7 @@ runs:
 - hash_exact: f7691ce6f566
   status: done
   run_name: fshear_wakeref_r1p4_hs35_zt25_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs35_zt25_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs35_zt25_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -1179,7 +1179,7 @@ runs:
 - hash_exact: 1a62c6de5500
   status: done
   run_name: fshear_wakeref_r1p4_hs35_zt40_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs35_zt40_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs35_zt40_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -1207,7 +1207,7 @@ runs:
 - hash_exact: 88a87a50812a
   status: done
   run_name: fshear_wakeref_r1p4_hs35_zt40_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs35_zt40_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs35_zt40_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -1235,7 +1235,7 @@ runs:
 - hash_exact: 0f96a0270317
   status: done
   run_name: fshear_wakeref_r1p4_hs35_zt40_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs35_zt40_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs35_zt40_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -1263,7 +1263,7 @@ runs:
 - hash_exact: 42e903ca7d9f
   status: done
   run_name: fshear_wakeref_r1p4_hs35_zt70_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs35_zt70_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs35_zt70_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -1291,7 +1291,7 @@ runs:
 - hash_exact: '523246196757'
   status: done
   run_name: fshear_wakeref_r1p4_hs35_zt70_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs35_zt70_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs35_zt70_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -1319,7 +1319,7 @@ runs:
 - hash_exact: 1244dddfaf3f
   status: done
   run_name: fshear_wakeref_r1p4_hs35_zt70_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs35_zt70_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs35_zt70_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -1347,7 +1347,7 @@ runs:
 - hash_exact: 52fa8f10fe5e
   status: done
   run_name: fshear_spar_r1p4_hs35_zt12_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs35_zt12_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs35_zt12_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -1375,7 +1375,7 @@ runs:
 - hash_exact: e484b9c7b688
   status: done
   run_name: fshear_spar_r1p4_hs35_zt12_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs35_zt12_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs35_zt12_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -1403,7 +1403,7 @@ runs:
 - hash_exact: b6ba9186d1db
   status: done
   run_name: fshear_spar_r1p4_hs35_zt12_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs35_zt12_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs35_zt12_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -1431,7 +1431,7 @@ runs:
 - hash_exact: c6b67c8e6498
   status: done
   run_name: fshear_spar_r1p4_hs35_zt25_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs35_zt25_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs35_zt25_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -1459,7 +1459,7 @@ runs:
 - hash_exact: 0683d4f6f5ee
   status: done
   run_name: fshear_spar_r1p4_hs35_zt25_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs35_zt25_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs35_zt25_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -1487,7 +1487,7 @@ runs:
 - hash_exact: 144be0561046
   status: done
   run_name: fshear_spar_r1p4_hs35_zt25_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs35_zt25_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs35_zt25_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -1515,7 +1515,7 @@ runs:
 - hash_exact: cdd8ac81f474
   status: done
   run_name: fshear_spar_r1p4_hs35_zt40_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs35_zt40_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs35_zt40_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -1543,7 +1543,7 @@ runs:
 - hash_exact: f9b86e65c675
   status: done
   run_name: fshear_spar_r1p4_hs35_zt40_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs35_zt40_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs35_zt40_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -1571,7 +1571,7 @@ runs:
 - hash_exact: 53f99f52115e
   status: done
   run_name: fshear_spar_r1p4_hs35_zt40_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs35_zt40_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs35_zt40_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -1599,7 +1599,7 @@ runs:
 - hash_exact: 508a15289bb8
   status: done
   run_name: fshear_spar_r1p4_hs35_zt70_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs35_zt70_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs35_zt70_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -1627,7 +1627,7 @@ runs:
 - hash_exact: c5cf60f00dd6
   status: done
   run_name: fshear_spar_r1p4_hs35_zt70_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs35_zt70_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs35_zt70_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -1655,7 +1655,7 @@ runs:
 - hash_exact: 056f37769154
   status: done
   run_name: fshear_spar_r1p4_hs35_zt70_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs35_zt70_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs35_zt70_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -1683,7 +1683,7 @@ runs:
 - hash_exact: 14be9a08b5f1
   status: done
   run_name: fshear_semisub_r1p4_hs35_zt12_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs35_zt12_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs35_zt12_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -1711,7 +1711,7 @@ runs:
 - hash_exact: da5f14e8320b
   status: done
   run_name: fshear_semisub_r1p4_hs35_zt12_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs35_zt12_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs35_zt12_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -1739,7 +1739,7 @@ runs:
 - hash_exact: aec51202164b
   status: done
   run_name: fshear_semisub_r1p4_hs35_zt12_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs35_zt12_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs35_zt12_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -1767,7 +1767,7 @@ runs:
 - hash_exact: 4210e301a3ba
   status: done
   run_name: fshear_semisub_r1p4_hs35_zt25_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs35_zt25_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs35_zt25_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -1795,7 +1795,7 @@ runs:
 - hash_exact: 5bbe4bc1d661
   status: done
   run_name: fshear_semisub_r1p4_hs35_zt25_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs35_zt25_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs35_zt25_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -1823,7 +1823,7 @@ runs:
 - hash_exact: 3182cbcf29e9
   status: done
   run_name: fshear_semisub_r1p4_hs35_zt25_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs35_zt25_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs35_zt25_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -1851,7 +1851,7 @@ runs:
 - hash_exact: 317ff1e42cb9
   status: done
   run_name: fshear_semisub_r1p4_hs35_zt40_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs35_zt40_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs35_zt40_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -1879,7 +1879,7 @@ runs:
 - hash_exact: 4e3df6327f95
   status: done
   run_name: fshear_semisub_r1p4_hs35_zt40_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs35_zt40_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs35_zt40_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -1907,7 +1907,7 @@ runs:
 - hash_exact: d99d19c311ae
   status: done
   run_name: fshear_semisub_r1p4_hs35_zt40_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs35_zt40_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs35_zt40_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -1935,7 +1935,7 @@ runs:
 - hash_exact: 5b4ab27c3636
   status: done
   run_name: fshear_semisub_r1p4_hs35_zt70_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs35_zt70_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs35_zt70_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -1963,7 +1963,7 @@ runs:
 - hash_exact: 29c339935ae7
   status: done
   run_name: fshear_semisub_r1p4_hs35_zt70_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs35_zt70_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs35_zt70_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -1991,7 +1991,7 @@ runs:
 - hash_exact: 40ffe4dba533
   status: done
   run_name: fshear_semisub_r1p4_hs35_zt70_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs35_zt70_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs35_zt70_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -2019,7 +2019,7 @@ runs:
 - hash_exact: 6dbd69ccd8c6
   status: done
   run_name: fshear_wakeref_r2p0_hs35_zt12_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r2p0_hs35_zt12_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r2p0_hs35_zt12_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -2047,7 +2047,7 @@ runs:
 - hash_exact: ea1712913d4c
   status: done
   run_name: fshear_wakeref_r2p0_hs35_zt12_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r2p0_hs35_zt12_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r2p0_hs35_zt12_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -2075,7 +2075,7 @@ runs:
 - hash_exact: 6974d98630b9
   status: done
   run_name: fshear_wakeref_r2p0_hs35_zt12_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r2p0_hs35_zt12_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r2p0_hs35_zt12_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -2103,7 +2103,7 @@ runs:
 - hash_exact: bffd1590031a
   status: done
   run_name: fshear_wakeref_r2p0_hs35_zt25_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r2p0_hs35_zt25_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r2p0_hs35_zt25_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -2131,7 +2131,7 @@ runs:
 - hash_exact: 74c50f60c025
   status: done
   run_name: fshear_wakeref_r2p0_hs35_zt25_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r2p0_hs35_zt25_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r2p0_hs35_zt25_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -2159,7 +2159,7 @@ runs:
 - hash_exact: e0e6f7080d7b
   status: done
   run_name: fshear_wakeref_r2p0_hs35_zt25_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r2p0_hs35_zt25_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r2p0_hs35_zt25_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -2187,7 +2187,7 @@ runs:
 - hash_exact: b74602bdd7e8
   status: done
   run_name: fshear_wakeref_r2p0_hs35_zt40_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r2p0_hs35_zt40_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r2p0_hs35_zt40_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -2215,7 +2215,7 @@ runs:
 - hash_exact: a9b9c7f93ca0
   status: done
   run_name: fshear_wakeref_r2p0_hs35_zt40_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r2p0_hs35_zt40_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r2p0_hs35_zt40_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -2243,7 +2243,7 @@ runs:
 - hash_exact: a57e68391973
   status: done
   run_name: fshear_wakeref_r2p0_hs35_zt40_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r2p0_hs35_zt40_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r2p0_hs35_zt40_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -2271,7 +2271,7 @@ runs:
 - hash_exact: 493533525cef
   status: done
   run_name: fshear_wakeref_r2p0_hs35_zt70_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r2p0_hs35_zt70_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r2p0_hs35_zt70_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -2299,7 +2299,7 @@ runs:
 - hash_exact: 7fe55af1aaf4
   status: done
   run_name: fshear_wakeref_r2p0_hs35_zt70_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r2p0_hs35_zt70_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r2p0_hs35_zt70_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -2327,7 +2327,7 @@ runs:
 - hash_exact: 672fa13e9f65
   status: done
   run_name: fshear_wakeref_r2p0_hs35_zt70_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r2p0_hs35_zt70_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r2p0_hs35_zt70_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: wakeref
@@ -2355,7 +2355,7 @@ runs:
 - hash_exact: 489d52e72ef8
   status: done
   run_name: fshear_spar_r2p0_hs35_zt12_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r2p0_hs35_zt12_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r2p0_hs35_zt12_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -2383,7 +2383,7 @@ runs:
 - hash_exact: 5d0c63909b01
   status: done
   run_name: fshear_spar_r2p0_hs35_zt12_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r2p0_hs35_zt12_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r2p0_hs35_zt12_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -2411,7 +2411,7 @@ runs:
 - hash_exact: 728b21b3026f
   status: done
   run_name: fshear_spar_r2p0_hs35_zt12_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r2p0_hs35_zt12_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r2p0_hs35_zt12_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -2439,7 +2439,7 @@ runs:
 - hash_exact: d8b7deebd2ec
   status: done
   run_name: fshear_spar_r2p0_hs35_zt25_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r2p0_hs35_zt25_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r2p0_hs35_zt25_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -2467,7 +2467,7 @@ runs:
 - hash_exact: 79089e071a67
   status: done
   run_name: fshear_spar_r2p0_hs35_zt25_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r2p0_hs35_zt25_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r2p0_hs35_zt25_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -2495,7 +2495,7 @@ runs:
 - hash_exact: 6d45bc79fade
   status: done
   run_name: fshear_spar_r2p0_hs35_zt25_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r2p0_hs35_zt25_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r2p0_hs35_zt25_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -2523,7 +2523,7 @@ runs:
 - hash_exact: b30e2ee8914c
   status: done
   run_name: fshear_spar_r2p0_hs35_zt40_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r2p0_hs35_zt40_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r2p0_hs35_zt40_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -2551,7 +2551,7 @@ runs:
 - hash_exact: 82d523d46ba0
   status: done
   run_name: fshear_spar_r2p0_hs35_zt40_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r2p0_hs35_zt40_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r2p0_hs35_zt40_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -2579,7 +2579,7 @@ runs:
 - hash_exact: 410a2f2a6f8c
   status: done
   run_name: fshear_spar_r2p0_hs35_zt40_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r2p0_hs35_zt40_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r2p0_hs35_zt40_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -2607,7 +2607,7 @@ runs:
 - hash_exact: 9dcd0f267f4d
   status: done
   run_name: fshear_spar_r2p0_hs35_zt70_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r2p0_hs35_zt70_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r2p0_hs35_zt70_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -2635,7 +2635,7 @@ runs:
 - hash_exact: 2202e3af0d5b
   status: done
   run_name: fshear_spar_r2p0_hs35_zt70_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r2p0_hs35_zt70_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r2p0_hs35_zt70_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -2663,7 +2663,7 @@ runs:
 - hash_exact: 653bfe67125c
   status: done
   run_name: fshear_spar_r2p0_hs35_zt70_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r2p0_hs35_zt70_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r2p0_hs35_zt70_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: spar
@@ -2691,7 +2691,7 @@ runs:
 - hash_exact: 4b3e60051731
   status: done
   run_name: fshear_semisub_r2p0_hs35_zt12_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r2p0_hs35_zt12_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r2p0_hs35_zt12_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -2719,7 +2719,7 @@ runs:
 - hash_exact: 8e180016395d
   status: done
   run_name: fshear_semisub_r2p0_hs35_zt12_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r2p0_hs35_zt12_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r2p0_hs35_zt12_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -2747,7 +2747,7 @@ runs:
 - hash_exact: f303f08da370
   status: done
   run_name: fshear_semisub_r2p0_hs35_zt12_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r2p0_hs35_zt12_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r2p0_hs35_zt12_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -2775,7 +2775,7 @@ runs:
 - hash_exact: 3f7c7bf2d4ca
   status: done
   run_name: fshear_semisub_r2p0_hs35_zt25_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r2p0_hs35_zt25_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r2p0_hs35_zt25_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -2803,7 +2803,7 @@ runs:
 - hash_exact: 1d6253c3db85
   status: done
   run_name: fshear_semisub_r2p0_hs35_zt25_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r2p0_hs35_zt25_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r2p0_hs35_zt25_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -2831,7 +2831,7 @@ runs:
 - hash_exact: f6abd16415d9
   status: done
   run_name: fshear_semisub_r2p0_hs35_zt25_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r2p0_hs35_zt25_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r2p0_hs35_zt25_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -2859,7 +2859,7 @@ runs:
 - hash_exact: 1b84d907ec59
   status: done
   run_name: fshear_semisub_r2p0_hs35_zt40_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r2p0_hs35_zt40_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r2p0_hs35_zt40_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -2887,7 +2887,7 @@ runs:
 - hash_exact: 9c0c5cea2066
   status: done
   run_name: fshear_semisub_r2p0_hs35_zt40_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r2p0_hs35_zt40_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r2p0_hs35_zt40_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -2915,7 +2915,7 @@ runs:
 - hash_exact: 0c11b953d32d
   status: done
   run_name: fshear_semisub_r2p0_hs35_zt40_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r2p0_hs35_zt40_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r2p0_hs35_zt40_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -2943,7 +2943,7 @@ runs:
 - hash_exact: 1d7f7925c0a4
   status: done
   run_name: fshear_semisub_r2p0_hs35_zt70_dT2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r2p0_hs35_zt70_dT2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r2p0_hs35_zt70_dT2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -2971,7 +2971,7 @@ runs:
 - hash_exact: 9c95a4e140aa
   status: done
   run_name: fshear_semisub_r2p0_hs35_zt70_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r2p0_hs35_zt70_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r2p0_hs35_zt70_dT6/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -2999,7 +2999,7 @@ runs:
 - hash_exact: 5d400cc41845
   status: done
   run_name: fshear_semisub_r2p0_hs35_zt70_dT17p2
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r2p0_hs35_zt70_dT17p2/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r2p0_hs35_zt70_dT17p2/resolved_config.yaml
   params:
     subset: main
     foundation: semisub
@@ -3027,7 +3027,7 @@ runs:
 - hash_exact: cad3facad2ef
   status: done
   run_name: fshear_wakeref_r1p4_hs20_zt12_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs20_zt12_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs20_zt12_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: wakeref
@@ -3055,7 +3055,7 @@ runs:
 - hash_exact: 25eacc4fbe5d
   status: done
   run_name: fshear_wakeref_r1p4_hs20_zt25_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs20_zt25_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs20_zt25_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: wakeref
@@ -3083,7 +3083,7 @@ runs:
 - hash_exact: 9606b1811403
   status: done
   run_name: fshear_wakeref_r1p4_hs20_zt40_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs20_zt40_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs20_zt40_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: wakeref
@@ -3111,7 +3111,7 @@ runs:
 - hash_exact: aa8d2f32c605
   status: done
   run_name: fshear_spar_r1p4_hs20_zt12_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs20_zt12_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs20_zt12_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: spar
@@ -3139,7 +3139,7 @@ runs:
 - hash_exact: d3849da828c6
   status: done
   run_name: fshear_spar_r1p4_hs20_zt25_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs20_zt25_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs20_zt25_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: spar
@@ -3167,7 +3167,7 @@ runs:
 - hash_exact: 0d6583191b62
   status: done
   run_name: fshear_spar_r1p4_hs20_zt40_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs20_zt40_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs20_zt40_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: spar
@@ -3195,7 +3195,7 @@ runs:
 - hash_exact: 888c09874eb5
   status: done
   run_name: fshear_semisub_r1p4_hs20_zt12_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs20_zt12_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs20_zt12_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: semisub
@@ -3223,7 +3223,7 @@ runs:
 - hash_exact: 0bda6f1bd274
   status: done
   run_name: fshear_semisub_r1p4_hs20_zt25_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs20_zt25_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs20_zt25_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: semisub
@@ -3251,7 +3251,7 @@ runs:
 - hash_exact: c6512a50a25d
   status: done
   run_name: fshear_semisub_r1p4_hs20_zt40_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs20_zt40_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs20_zt40_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: semisub
@@ -3279,7 +3279,7 @@ runs:
 - hash_exact: b4bcdf58375c
   status: done
   run_name: fshear_wakeref_r1p4_hs50_zt12_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs50_zt12_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs50_zt12_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: wakeref
@@ -3307,7 +3307,7 @@ runs:
 - hash_exact: fa78a32a92f9
   status: done
   run_name: fshear_wakeref_r1p4_hs50_zt25_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs50_zt25_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs50_zt25_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: wakeref
@@ -3335,7 +3335,7 @@ runs:
 - hash_exact: b69762d38315
   status: done
   run_name: fshear_wakeref_r1p4_hs50_zt40_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_wakeref_r1p4_hs50_zt40_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_wakeref_r1p4_hs50_zt40_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: wakeref
@@ -3363,7 +3363,7 @@ runs:
 - hash_exact: 97bbe4687d65
   status: done
   run_name: fshear_spar_r1p4_hs50_zt12_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs50_zt12_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs50_zt12_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: spar
@@ -3391,7 +3391,7 @@ runs:
 - hash_exact: 6852b28e06a7
   status: done
   run_name: fshear_spar_r1p4_hs50_zt25_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs50_zt25_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs50_zt25_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: spar
@@ -3419,7 +3419,7 @@ runs:
 - hash_exact: 020348786fbb
   status: done
   run_name: fshear_spar_r1p4_hs50_zt40_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_spar_r1p4_hs50_zt40_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_spar_r1p4_hs50_zt40_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: spar
@@ -3447,7 +3447,7 @@ runs:
 - hash_exact: 459f562199e3
   status: done
   run_name: fshear_semisub_r1p4_hs50_zt12_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs50_zt12_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs50_zt12_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: semisub
@@ -3475,7 +3475,7 @@ runs:
 - hash_exact: 1e3e4c3bd708
   status: done
   run_name: fshear_semisub_r1p4_hs50_zt25_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs50_zt25_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs50_zt25_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: semisub
@@ -3503,7 +3503,7 @@ runs:
 - hash_exact: ae02273eb9a5
   status: done
   run_name: fshear_semisub_r1p4_hs50_zt40_dT6
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fshear_semisub_r1p4_hs50_zt40_dT6/resolved_config.yaml
+  resolved_config: runs/fshear_semisub_r1p4_hs50_zt40_dT6/resolved_config.yaml
   params:
     subset: hs_sens
     foundation: semisub

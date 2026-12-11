@@ -348,20 +348,17 @@ def plot_universal_collapse(manifests=ALL_SWEEP_MANIFESTS, shape_params: dict = 
     ax.axvline(1.0, color="k", linestyle="--", linewidth=1)
     ax.axhline(0.0, color="k", linestyle=":", linewidth=1)
     ax.set_xlim(0.0, x_max)
-    ax.set_xlabel(r"$x = t^* / t^*_{mix}(\mathrm{run})$")
-    ax.set_ylabel(r"$\phi^*(t)$")
-    ax.set_title(f"Universal collapse: all {len(rows)} runs, $x = t^*/t^*_{{mix}}$, $L$={length_scale}")
+    #ax.set_xlabel(r"$x = t^* / t^*_{mix}(\mathrm{run})$")
+    ax.set_xlabel(r"$t^* = t\,P_{str}/(g\,\Delta\rho\,L^2)$, $L=\sqrt{z_t(H_0-z_t)}$")
+    ax.set_ylabel(r"$\phi(t)/\phi(0)$")
     ax.grid(True, alpha=0.3)
+
+    # add annotation with the number of runs
+    ax.annotate(f"{len(rows)} runs", xy=(0.95, 0.95), xycoords="axes fraction",
+                ha="right", va="top", fontsize=8)
 
     if len(rows) <= legend_max_runs:
         ax.legend(fontsize=7, loc="best")
-    else:
-        ax.legend(handles=[line_fit], fontsize=8, loc="best")
-        if have_c4 and norm is not None:
-            sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
-            sm.set_array([])
-            cbar = ax.figure.colorbar(sm, ax=ax, pad=0.02)
-            cbar.set_label("structure.c4")
     return ax
 
 

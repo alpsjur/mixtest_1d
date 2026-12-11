@@ -3,7 +3,7 @@ runs:
 - hash_exact: ec07465b8827
   status: done
   run_name: c4_H75.0_zt35.0_c40.1
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H75.0_zt35.0_c40.1/resolved_config.yaml
+  resolved_config: runs/c4_H75.0_zt35.0_c40.1/resolved_config.yaml
   params:
     grid.H0: 75.0
     initial.temp_zt: 35.0
@@ -20,7 +20,7 @@ runs:
 - hash_exact: 550eb63ec2b4
   status: done
   run_name: c4_H75.0_zt35.0_c40.25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H75.0_zt35.0_c40.25/resolved_config.yaml
+  resolved_config: runs/c4_H75.0_zt35.0_c40.25/resolved_config.yaml
   params:
     grid.H0: 75.0
     initial.temp_zt: 35.0
@@ -37,7 +37,7 @@ runs:
 - hash_exact: 7092b40b8ccb
   status: done
   run_name: c4_H75.0_zt35.0_c40.45
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H75.0_zt35.0_c40.45/resolved_config.yaml
+  resolved_config: runs/c4_H75.0_zt35.0_c40.45/resolved_config.yaml
   params:
     grid.H0: 75.0
     initial.temp_zt: 35.0
@@ -54,7 +54,7 @@ runs:
 - hash_exact: 089131e83afa
   status: done
   run_name: c4_H75.0_zt35.0_c40.65
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H75.0_zt35.0_c40.65/resolved_config.yaml
+  resolved_config: runs/c4_H75.0_zt35.0_c40.65/resolved_config.yaml
   params:
     grid.H0: 75.0
     initial.temp_zt: 35.0
@@ -71,7 +71,7 @@ runs:
 - hash_exact: 3082aae91d6c
   status: done
   run_name: c4_H75.0_zt35.0_c40.8
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H75.0_zt35.0_c40.8/resolved_config.yaml
+  resolved_config: runs/c4_H75.0_zt35.0_c40.8/resolved_config.yaml
   params:
     grid.H0: 75.0
     initial.temp_zt: 35.0
@@ -88,7 +88,7 @@ runs:
 - hash_exact: b1fbf9ab717e
   status: done
   run_name: c4_H75.0_zt35.0_c40.875
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H75.0_zt35.0_c40.875/resolved_config.yaml
+  resolved_config: runs/c4_H75.0_zt35.0_c40.875/resolved_config.yaml
   params:
     grid.H0: 75.0
     initial.temp_zt: 35.0
@@ -105,7 +105,7 @@ runs:
 - hash_exact: 17ea5bf0eb49
   status: done
   run_name: c4_H75.0_zt35.0_c40.925
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H75.0_zt35.0_c40.925/resolved_config.yaml
+  resolved_config: runs/c4_H75.0_zt35.0_c40.925/resolved_config.yaml
   params:
     grid.H0: 75.0
     initial.temp_zt: 35.0
@@ -122,7 +122,7 @@ runs:
 - hash_exact: 33ea4ba6389f
   status: done
   run_name: c4_H75.0_zt35.0_c40.95
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H75.0_zt35.0_c40.95/resolved_config.yaml
+  resolved_config: runs/c4_H75.0_zt35.0_c40.95/resolved_config.yaml
   params:
     grid.H0: 75.0
     initial.temp_zt: 35.0
@@ -139,7 +139,7 @@ runs:
 - hash_exact: f54fe7c73126
   status: done
   run_name: c4_H75.0_zt35.0_c40.975
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H75.0_zt35.0_c40.975/resolved_config.yaml
+  resolved_config: runs/c4_H75.0_zt35.0_c40.975/resolved_config.yaml
   params:
     grid.H0: 75.0
     initial.temp_zt: 35.0
@@ -156,7 +156,7 @@ runs:
 - hash_exact: 1b5e628257a8
   status: done
   run_name: c4_H75.0_zt35.0_c40.99
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H75.0_zt35.0_c40.99/resolved_config.yaml
+  resolved_config: runs/c4_H75.0_zt35.0_c40.99/resolved_config.yaml
   params:
     grid.H0: 75.0
     initial.temp_zt: 35.0
@@ -173,7 +173,7 @@ runs:
 - hash_exact: 5faf7e76759e
   status: done
   run_name: c4_H75.0_zt35.0_c41.0
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H75.0_zt35.0_c41.0/resolved_config.yaml
+  resolved_config: runs/c4_H75.0_zt35.0_c41.0/resolved_config.yaml
   params:
     grid.H0: 75.0
     initial.temp_zt: 35.0
@@ -190,7 +190,7 @@ runs:
 - hash_exact: 56711f28e263
   status: done
   run_name: c4_H150.0_zt45.0_c40.1
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H150.0_zt45.0_c40.1/resolved_config.yaml
+  resolved_config: runs/c4_H150.0_zt45.0_c40.1/resolved_config.yaml
   params:
     grid.H0: 150.0
     initial.temp_zt: 45.0
@@ -207,7 +207,7 @@ runs:
 - hash_exact: 44cf0ca8e370
   status: done
   run_name: c4_H150.0_zt45.0_c40.25
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H150.0_zt45.0_c40.25/resolved_config.yaml
+  resolved_config: runs/c4_H150.0_zt45.0_c40.25/resolved_config.yaml
   params:
     grid.H0: 150.0
     initial.temp_zt: 45.0
@@ -224,7 +224,7 @@ runs:
 - hash_exact: beaa6cb3e2cc
   status: done
   run_name: c4_H150.0_zt45.0_c40.45
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H150.0_zt45.0_c40.45/resolved_config.yaml
+  resolved_config: runs/c4_H150.0_zt45.0_c40.45/resolved_config.yaml
   params:
     grid.H0: 150.0
     initial.temp_zt: 45.0
@@ -241,7 +241,7 @@ runs:
 - hash_exact: 12315871d958
   status: done
   run_name: c4_H150.0_zt45.0_c40.65
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H150.0_zt45.0_c40.65/resolved_config.yaml
+  resolved_config: runs/c4_H150.0_zt45.0_c40.65/resolved_config.yaml
   params:
     grid.H0: 150.0
     initial.temp_zt: 45.0
@@ -258,7 +258,7 @@ runs:
 - hash_exact: 92b0a3c36ae6
   status: done
   run_name: c4_H150.0_zt45.0_c40.8
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H150.0_zt45.0_c40.8/resolved_config.yaml
+  resolved_config: runs/c4_H150.0_zt45.0_c40.8/resolved_config.yaml
   params:
     grid.H0: 150.0
     initial.temp_zt: 45.0
@@ -275,7 +275,7 @@ runs:
 - hash_exact: 8d960bd46316
   status: done
   run_name: c4_H150.0_zt45.0_c40.875
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H150.0_zt45.0_c40.875/resolved_config.yaml
+  resolved_config: runs/c4_H150.0_zt45.0_c40.875/resolved_config.yaml
   params:
     grid.H0: 150.0
     initial.temp_zt: 45.0
@@ -292,7 +292,7 @@ runs:
 - hash_exact: 486b739aa7f0
   status: done
   run_name: c4_H150.0_zt45.0_c40.925
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H150.0_zt45.0_c40.925/resolved_config.yaml
+  resolved_config: runs/c4_H150.0_zt45.0_c40.925/resolved_config.yaml
   params:
     grid.H0: 150.0
     initial.temp_zt: 45.0
@@ -309,7 +309,7 @@ runs:
 - hash_exact: 8576fddeaf79
   status: done
   run_name: c4_H150.0_zt45.0_c40.95
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H150.0_zt45.0_c40.95/resolved_config.yaml
+  resolved_config: runs/c4_H150.0_zt45.0_c40.95/resolved_config.yaml
   params:
     grid.H0: 150.0
     initial.temp_zt: 45.0
@@ -326,7 +326,7 @@ runs:
 - hash_exact: 02b0d6893c51
   status: done
   run_name: c4_H150.0_zt45.0_c40.975
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H150.0_zt45.0_c40.975/resolved_config.yaml
+  resolved_config: runs/c4_H150.0_zt45.0_c40.975/resolved_config.yaml
   params:
     grid.H0: 150.0
     initial.temp_zt: 45.0
@@ -343,7 +343,7 @@ runs:
 - hash_exact: 036d8050861c
   status: done
   run_name: c4_H150.0_zt45.0_c40.99
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H150.0_zt45.0_c40.99/resolved_config.yaml
+  resolved_config: runs/c4_H150.0_zt45.0_c40.99/resolved_config.yaml
   params:
     grid.H0: 150.0
     initial.temp_zt: 45.0
@@ -360,7 +360,7 @@ runs:
 - hash_exact: a8174c714733
   status: done
   run_name: c4_H150.0_zt45.0_c41.0
-  resolved_config: /home/ansju8054/mixtest_1d/runs/c4_H150.0_zt45.0_c41.0/resolved_config.yaml
+  resolved_config: runs/c4_H150.0_zt45.0_c41.0/resolved_config.yaml
   params:
     grid.H0: 150.0
     initial.temp_zt: 45.0

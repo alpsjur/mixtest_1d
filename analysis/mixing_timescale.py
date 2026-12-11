@@ -28,7 +28,7 @@ Usage (single run):
     python analysis/mixing_timescale.py runs/<name>/resolved_config.yaml
 
 Usage (whole sweep, collapse plot + sensitivity plot):
-    python analysis/mixing_timescale.py --sweep sweeps/mixing_timescale/manifest.yaml
+    python analysis/mixing_timescale.py --sweep sweeps/dimensional_scaling/manifest.yaml
 """
 import os
 import sys
@@ -208,6 +208,11 @@ def plot_sensitivity(manifest_path: str, ax=None, plateau_frac: float = 0.5, len
     """
     import matplotlib.pyplot as plt
     from collections import defaultdict
+    try:
+        from cmcrameri import cm as cmc
+        cmap = cmc.batlow
+    except ModuleNotFoundError:
+        cmap = plt.get_cmap("viridis")
 
     manifest = load_yaml(manifest_path)
     by_c4_H0 = defaultdict(list)
@@ -228,7 +233,6 @@ def plot_sensitivity(manifest_path: str, ax=None, plateau_frac: float = 0.5, len
         _, ax = plt.subplots(figsize=(6, 5))
 
     H0_vals = sorted({k[1] for k in by_c4_H0})
-    cmap = plt.get_cmap("viridis")
     for i, H0 in enumerate(H0_vals):
         c4_vals = sorted(k[0] for k in by_c4_H0 if k[1] == H0)
         means = [np.mean(by_c4_H0[(c4, H0)]) for c4 in c4_vals]
@@ -239,9 +243,8 @@ def plot_sensitivity(manifest_path: str, ax=None, plateau_frac: float = 0.5, len
             color=cmap(i / max(len(H0_vals) - 1, 1)),
         )
 
-    ax.set_xlabel(r"structure.c4")
-    ax.set_ylabel(r"$t^*_{mix}$ (dimensionless time for $\phi^*<0.05$)")
-    ax.set_title(f"Mixing-completion sensitivity to closure coefficient c4 (L={length_scale})")
+    ax.set_xlabel(r"c4")
+    ax.set_ylabel(r"$t^*_{mix}$")
     ax.grid(True, alpha=0.3)
     ax.legend()
     return ax
@@ -323,7 +326,7 @@ def plot_collapse(manifest_path: str, ax=None, plateau_frac: float = 0.5, length
         )
         n_plotted += 1
 
-    line_tstar = ax.axvline(1.0, color="k", linestyle="--", linewidth=1, label=r"$t^*=1$")
+    #line_tstar = ax.axvline(1.0, color="k", linestyle="--", linewidth=1, label=r"$t^*=1$")
     ax.axhline(0.0, color="k", linestyle=":", linewidth=1)
     if length_scale == "H0":
         ax.set_xlabel(r"$t^* = t\,P_{str}/(g\,\Delta\rho\,H_0^2)$")
@@ -332,7 +335,6 @@ def plot_collapse(manifest_path: str, ax=None, plateau_frac: float = 0.5, length
         ax.set_xlabel(r"$t^* = t\,P_{str}/(g\,\Delta\rho\,L^2)$, $L=\sqrt{z_t(H_0-z_t)}$")
         ax.set_xlim(0.0, 5.0)
     ax.set_ylabel(r"$\phi(t)/\phi(0)$")
-    ax.set_title(f"Mixing timescale collapse (L={length_scale})")
     ax.grid(True, alpha=0.3)
 
     if n_plotted <= legend_max_runs:
@@ -341,12 +343,12 @@ def plot_collapse(manifest_path: str, ax=None, plateau_frac: float = 0.5, length
         # Too many runs for a per-run legend to be readable -- keep only
         # the t*=1 reference, and use a colorbar to show the c4 mapping
         # instead (if c4 was swept).
-        ax.legend(handles=[line_tstar], fontsize=7, loc="best")
+        #ax.legend(handles=[line_tstar], fontsize=7, loc="best")
         if have_c4 and norm is not None:
             sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
             sm.set_array([])
             cbar = ax.figure.colorbar(sm, ax=ax, pad=0.02)
-            cbar.set_label("structure.c4")
+            cbar.set_label("c4")
     return ax
 
 
@@ -395,7 +397,7 @@ def main():
         axes[0].grid(True, alpha=0.3)
 
         axes[1].plot(result["t_star"], result["phi_star"])
-        axes[1].axvline(1.0, color="k", linestyle="--", linewidth=1)
+        #axes[1].axvline(1.0, color="k", linestyle="--", linewidth=1)
         axes[1].axhline(0.0, color="k", linestyle=":", linewidth=1)
         axes[1].set_xlabel(r"$t^*$")
         axes[1].set_ylabel(r"$\phi/\phi(0)$")

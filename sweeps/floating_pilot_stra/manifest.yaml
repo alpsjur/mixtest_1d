@@ -3,7 +3,7 @@ runs:
 - hash_exact: 06bc963347eb
   status: done
   run_name: fpilot_wakeref_30d_zt20
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_wakeref_30d_zt20/resolved_config.yaml
+  resolved_config: runs/fpilot_wakeref_30d_zt20/resolved_config.yaml
   params:
     foundation: wakeref
     scale_label: 30d
@@ -25,7 +25,7 @@ runs:
 - hash_exact: 5dca366d6c9a
   status: done
   run_name: fpilot_wakeref_214d_zt20
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_wakeref_214d_zt20/resolved_config.yaml
+  resolved_config: runs/fpilot_wakeref_214d_zt20/resolved_config.yaml
   params:
     foundation: wakeref
     scale_label: 214d
@@ -47,7 +47,7 @@ runs:
 - hash_exact: 6269e7bcab1c
   status: done
   run_name: fpilot_spar_farm_avg_zt20
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_spar_farm_avg_zt20/resolved_config.yaml
+  resolved_config: runs/fpilot_spar_farm_avg_zt20/resolved_config.yaml
   params:
     foundation: spar
     scale_label: farm_avg
@@ -69,7 +69,7 @@ runs:
 - hash_exact: bae7737988c9
   status: done
   run_name: fpilot_spar_1turb_zt20
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_spar_1turb_zt20/resolved_config.yaml
+  resolved_config: runs/fpilot_spar_1turb_zt20/resolved_config.yaml
   params:
     foundation: spar
     scale_label: 1turb
@@ -91,7 +91,7 @@ runs:
 - hash_exact: 69b1f09cb0a4
   status: done
   run_name: fpilot_spar_10x_zt20
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_spar_10x_zt20/resolved_config.yaml
+  resolved_config: runs/fpilot_spar_10x_zt20/resolved_config.yaml
   params:
     foundation: spar
     scale_label: 10x
@@ -113,7 +113,7 @@ runs:
 - hash_exact: 4b7f091b98ec
   status: done
   run_name: fpilot_spar_100x_zt20
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_spar_100x_zt20/resolved_config.yaml
+  resolved_config: runs/fpilot_spar_100x_zt20/resolved_config.yaml
   params:
     foundation: spar
     scale_label: 100x
@@ -135,7 +135,7 @@ runs:
 - hash_exact: f6eaed8679c2
   status: done
   run_name: fpilot_semisub_farm_avg_zt20
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_semisub_farm_avg_zt20/resolved_config.yaml
+  resolved_config: runs/fpilot_semisub_farm_avg_zt20/resolved_config.yaml
   params:
     foundation: semisub
     scale_label: farm_avg
@@ -157,7 +157,7 @@ runs:
 - hash_exact: 2729247557da
   status: done
   run_name: fpilot_semisub_1turb_zt20
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_semisub_1turb_zt20/resolved_config.yaml
+  resolved_config: runs/fpilot_semisub_1turb_zt20/resolved_config.yaml
   params:
     foundation: semisub
     scale_label: 1turb
@@ -179,7 +179,7 @@ runs:
 - hash_exact: b650a06d3e76
   status: done
   run_name: fpilot_semisub_10x_zt20
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_semisub_10x_zt20/resolved_config.yaml
+  resolved_config: runs/fpilot_semisub_10x_zt20/resolved_config.yaml
   params:
     foundation: semisub
     scale_label: 10x
@@ -201,7 +201,7 @@ runs:
 - hash_exact: d30892ebf7b0
   status: done
   run_name: fpilot_semisub_100x_zt20
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_semisub_100x_zt20/resolved_config.yaml
+  resolved_config: runs/fpilot_semisub_100x_zt20/resolved_config.yaml
   params:
     foundation: semisub
     scale_label: 100x
@@ -223,7 +223,7 @@ runs:
 - hash_exact: 361be716df1a
   status: done
   run_name: fpilot_wakeref_30d_zt50
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_wakeref_30d_zt50/resolved_config.yaml
+  resolved_config: runs/fpilot_wakeref_30d_zt50/resolved_config.yaml
   params:
     foundation: wakeref
     scale_label: 30d
@@ -245,7 +245,7 @@ runs:
 - hash_exact: 09683e04fc24
   status: done
   run_name: fpilot_wakeref_214d_zt50
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_wakeref_214d_zt50/resolved_config.yaml
+  resolved_config: runs/fpilot_wakeref_214d_zt50/resolved_config.yaml
   params:
     foundation: wakeref
     scale_label: 214d
@@ -267,7 +267,7 @@ runs:
 - hash_exact: 5947dbff9c19
   status: done
   run_name: fpilot_spar_farm_avg_zt50
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_spar_farm_avg_zt50/resolved_config.yaml
+  resolved_config: runs/fpilot_spar_farm_avg_zt50/resolved_config.yaml
   params:
     foundation: spar
     scale_label: farm_avg
@@ -289,7 +289,7 @@ runs:
 - hash_exact: 43e6f738a02b
   status: done
   run_name: fpilot_spar_1turb_zt50
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_spar_1turb_zt50/resolved_config.yaml
+  resolved_config: runs/fpilot_spar_1turb_zt50/resolved_config.yaml
   params:
     foundation: spar
     scale_label: 1turb
@@ -311,7 +311,7 @@ runs:
 - hash_exact: 0d64befa1e05
   status: done
   run_name: fpilot_spar_10x_zt50
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_spar_10x_zt50/resolved_config.yaml
+  resolved_config: runs/fpilot_spar_10x_zt50/resolved_config.yaml
   params:
     foundation: spar
     scale_label: 10x
@@ -333,7 +333,7 @@ runs:
 - hash_exact: fa8103fbf914
   status: done
   run_name: fpilot_spar_100x_zt50
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_spar_100x_zt50/resolved_config.yaml
+  resolved_config: runs/fpilot_spar_100x_zt50/resolved_config.yaml
   params:
     foundation: spar
     scale_label: 100x
@@ -355,7 +355,7 @@ runs:
 - hash_exact: 1558a949305f
   status: done
   run_name: fpilot_semisub_farm_avg_zt50
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_semisub_farm_avg_zt50/resolved_config.yaml
+  resolved_config: runs/fpilot_semisub_farm_avg_zt50/resolved_config.yaml
   params:
     foundation: semisub
     scale_label: farm_avg
@@ -377,7 +377,7 @@ runs:
 - hash_exact: 0db924292f79
   status: done
   run_name: fpilot_semisub_1turb_zt50
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_semisub_1turb_zt50/resolved_config.yaml
+  resolved_config: runs/fpilot_semisub_1turb_zt50/resolved_config.yaml
   params:
     foundation: semisub
     scale_label: 1turb
@@ -399,7 +399,7 @@ runs:
 - hash_exact: 238f9c71501c
   status: done
   run_name: fpilot_semisub_10x_zt50
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_semisub_10x_zt50/resolved_config.yaml
+  resolved_config: runs/fpilot_semisub_10x_zt50/resolved_config.yaml
   params:
     foundation: semisub
     scale_label: 10x
@@ -421,7 +421,7 @@ runs:
 - hash_exact: aa8ba377d9e4
   status: done
   run_name: fpilot_semisub_100x_zt50
-  resolved_config: /home/ansju8054/mixtest_1d/runs/fpilot_semisub_100x_zt50/resolved_config.yaml
+  resolved_config: runs/fpilot_semisub_100x_zt50/resolved_config.yaml
   params:
     foundation: semisub
     scale_label: 100x

@@ -16,7 +16,13 @@ Following Carpenter et al. (2016), the dimensionless time and mixing timescale i
   ```
   t* = t · P_str / (g · Δρ · L²),      τ_mix = g · Δρ · L² / P_str
   ```
-We will in particular consider `t*_mix`, which is the dimensionless time for complete mixing of the watercolumn.
+as well as a dimensionless stratification
+  ```
+  phi* = phi / phi(t=0)
+  ```
+
+We will in particular consider `t*_mix`, which is the dimensionless time for `phi*` to reach below 0.05.
+
 In the original work by Carpenter, they set `L=H0`, and use a constant pycnocline depth. We let the pycnocline depth $z_t$ vary. 
 
 As we will see in Section 4, a better scaling is then found by using the geometric mean of the distance to the pycnocline, `L = sqrt(z_t · (H0 − z_t))`. Still, a dependence on `c4` remains, which we resolve by scaling by a function `A(c4)`.

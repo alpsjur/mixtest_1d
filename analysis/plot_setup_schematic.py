@@ -80,31 +80,33 @@ def plot_setup_schematic(cfg: dict, out_path: str = "figures/model_setup_schemat
     temp = temp_initial(z_col, cfg)[:, 0, 0]
     rho_anom = -R0 * TCOEF * (temp - float(cfg["initial"]["temp_T0"]))  # kg/m3, 0 at the surface value
 
-    fig, axes = plt.subplots(1, 2, figsize=(9, 5.5), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7, 5), sharey=True)
 
     # Panel 1: velocity
     ax = axes[0]
-    ax.plot(speed_init, z_r, color="tab:blue", lw=2, label="Initial condition")
+    ax.plot(speed_init, z_r, color="tab:blue", lw=2, label="Initial velocity profile")
     if show_target:
         ax.plot(speed_target, z_r, color="tab:blue", lw=1.5, ls="--", label="UV_BODYFORCE target")
     ax.set_xlabel("Speed (m s$^{-1}$)")
     ax.set_ylabel("Depth (m)")
-    ax.set_title("Velocity profile")
+    ax.set_xlim(left=0)
     ax.grid(True, alpha=0.3)
-    ax.legend(fontsize=8, loc="lower right")
+    ax.legend(fontsize=8, loc="best")
 
     # Panel 2: temperature / density anomaly
     ax = axes[1]
     ax.plot(temp, z_r, color="tab:red", lw=2)
-    ax.set_xlabel(r"Temperature ($^\circ$C)  /  $\rho - \rho_0$ (kg m$^{-3}$, dashed)")
-    ax.set_title("Density / temperature profile")
+    ax.set_xlabel(r"Temperature ($^\circ$C)")
     ax.grid(True, alpha=0.3)
 
     ax2 = ax.twiny()
-    ax2.plot(rho_anom, z_r, color="tab:red", lw=1.2, ls="--", alpha=0.6)
-    ax2.set_xlabel("")
+    ax2.plot((0,0), (0,0), color="tab:red", lw=2, label="Initial temperature") # dummy plot for correct legend
+    ax2.plot(rho_anom, z_r, color="tab:red", lw=1.2, ls="--", alpha=0.6, label="Initial density anomaly")
+    ax2.set_xlabel(r"Density anomaly (kg m$^{-3}$)")
+    ax2.legend(fontsize=8, loc="best")
 
-    # --- Annotations: H0, z_t, Delta_rho, h_t ---
+
+    # --- Annotations: H0, z_t, Delta_rho ---
     if cfg.get("initial", {}).get("temp_mode", "tanh") == "tanh":
         temp_zt = float(cfg["initial"]["temp_zt"])
         temp_ht = float(cfg["initial"]["temp_ht"])
@@ -118,15 +120,15 @@ def plot_setup_schematic(cfg: dict, out_path: str = "figures/model_setup_schemat
             xy=(0.02, -temp_zt), xycoords=("axes fraction", "data"),
             va="bottom", ha="left", fontsize=9, color="gray",
         )
-        axes[1].axhspan(-(temp_zt + temp_ht), -(temp_zt - temp_ht), color="gray", alpha=0.12)
-        axes[1].annotate(
-            r"$h_t$" + f" = {temp_ht:.0f} m (thermocline half-thickness)",
-            xy=(0.98, -(temp_zt + temp_ht)), xycoords=("axes fraction", "data"),
-            va="top", ha="right", fontsize=8, color="gray",
-        )
+        # axes[1].axhspan(-(temp_zt + temp_ht), -(temp_zt - temp_ht), color="gray", alpha=0.12)
+        # axes[1].annotate(
+        #     r"$h_t$" + f" = {temp_ht:.0f} m (thermocline half-thickness)",
+        #     xy=(0.98, -(temp_zt + temp_ht)), xycoords=("axes fraction", "data"),
+        #     va="top", ha="right", fontsize=8, color="gray",
+        # )
         axes[1].annotate(
             r"$\Delta\rho$" + f" = {delta_rho:.2f} kg m$^{{-3}}$",
-            xy=(0.98, 0.04), xycoords="axes fraction",
+            xy=(0.98, -H0*0.98), xycoords=("axes fraction", "data"),
             va="bottom", ha="right", fontsize=9, color="tab:red",
         )
 
@@ -135,12 +137,11 @@ def plot_setup_schematic(cfg: dict, out_path: str = "figures/model_setup_schemat
         a.set_ylim(-H0 * 1.05, H0 * 0.05)
     axes[0].annotate(
         r"$H_0$" + f" = {H0:.0f} m",
-        xy=(0.02, -H0), xycoords=("axes fraction", "data"),
-        va="top", ha="left", fontsize=9,
+        xy=(0.02, -H0*0.98), xycoords=("axes fraction", "data"),
+        va="bottom", ha="left", fontsize=9,
     )
 
     run_name = cfg.get("run", {}).get("name", "baseline")
-    fig.suptitle(f"Model setup: {run_name}", fontsize=12, fontweight="bold")
     fig.tight_layout()
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
