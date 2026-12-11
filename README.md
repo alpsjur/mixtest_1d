@@ -123,15 +123,6 @@ The run produces:
 
 Sweep definitions (`sweep.yaml`) are tracked in git; the generated `manifest.yaml`/`manifest.csv` and run directories are git-ignored.
 
-### Moving/copying the repo (e.g. onto a cluster or lustre)
-
-`resolved_config.yaml` and sweep manifests store paths relative to the repo root, so runs and sweeps keep working after the whole tree is moved or copied elsewhere — no manual path editing needed for *new* runs.
-
-If you have existing runs/sweeps prepared before this convention (with absolute paths baked in), fix them up after moving with:
-```bash
-python tools/migrate_paths.py            # dry run, prints what would change
-python tools/migrate_paths.py --apply    # rewrite resolved_config.yaml / manifests, regenerate .in files
-```
 
 ### Running tests
 
