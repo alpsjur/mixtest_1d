@@ -18,5 +18,6 @@ python tests/run_tests.py --tests test_UV_BODYFORCE
 | `test_STRUCTURE_DRAG` | u = √(F/α)·tanh(t√(Fα)), rtol 1e-4 |
 | `test_STRUCTURE_RAMP` | Cosine ramp-up of structure drag (STR_RAMP), rtol 1e-3 |
 | `test_STRUCTURE_PRODUCTION` | Domain-integrated ε matches Pd within 2% |
+| `test_STRUCTURE_PRODUCTION_PARTIAL` | Same check for partial-depth (floating) structures |
 
 Adding a test: create `tests/test_<NAME>.py` (auto-discovered by `tests/run_tests.py`) and a matching `configs/variants/test_<NAME>.yaml`; compare against an analytical solution.
