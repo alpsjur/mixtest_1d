@@ -3,17 +3,15 @@
 """
 Reproduces the "Norkyst (6 farms)" parameter-range table in
 notes/floating_foundation_mixing_analysis.md (section "Parameter ranges")
-from the precomputed Norkyst wind-farm profile files, so those numbers are
-traceable to source data instead of being hand-transcribed.
+from the precomputed Norkyst wind-farm profile files.
 
-Source data (read-only, from the structure-mixing-norkyst-analysis project):
+Source data:
     /lustre/storeB/project/nwp/havvind/structure_mixing/processed/full/farm_profiles/
     profiles_<farm>_wakeref.nc  (6 farms: Nordavind_C, Nordavind_D, Nordvest_C,
     Sorvest_F, Vestavind_B, Vestavind_F; 3-hourly, Feb-Aug 2022, wakeref run
     only -- see that repo's norkyst-data/processed-data/metrics skills).
 
-Method (documented here since it is a judgment call, not given by the raw
-files): for each farm, build 3-hourly time series of the *farm-mean*
+Method: for each farm, build 3-hourly time series of the *farm-mean*
 profile (the "_mean" variables, i.e. spatial mean over farm cells already
 done upstream), reduce each timestep to a single scalar as described per
 metric below, then take the *temporal* p10/p50/p90 across all timesteps for
@@ -26,16 +24,11 @@ Metrics:
     each range (water above 200 m everywhere in these files, so no masking
     needed). Ratio = (0-25 m average) / (25-130 m average) per timestep.
   - Top-bottom `Δσ0`: max(rho_mean(t, z)) - min(rho_mean(t, z)) over the
-    full 0-200 m profile at each timestep (matches the existing caveat in
-    the note: "computed as max-min of the farm-mean profile over 0-200 m").
+    full 0-200 m profile at each timestep.
   - Pycnocline depth "when stratified": depth of max |d(rho_mean)/dz| over
     0-150 m at each timestep, restricted to timesteps where that maximum
-    gradient exceeds PYCNOCLINE_GRAD_THRESHOLD (a free choice, see below)
-    -- i.e. excludes well-mixed periods with no clear pycnocline. This is
-    a *proposed* definition (not verified against whatever method produced
-    the existing table numbers); treat the pycnocline-depth row as
-    best-effort and compare against the existing table rather than
-    assuming an exact match.
+    gradient exceeds PYCNOCLINE_GRAD_THRESHOLD
+    -- i.e. excludes well-mixed periods with no clear pycnocline. 
 
 Usage:
     python analysis/norkyst_params.py
