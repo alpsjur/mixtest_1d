@@ -40,7 +40,6 @@ from predict_pea import (
     A_c4_model,
     shape_function,
     DEFAULT_A_C4_PARAMS,
-    DEFAULT_SHAPE_PARAMS,
 )
 
 FIG_DIR = os.path.join(ROOT_DIR, "figures")
@@ -347,7 +346,7 @@ def analyze_pilot(manifest_path: str = "sweeps/floating_pilot_stra/manifest.yaml
 
             if tmax_plot > 0:
                 ts_grid = np.linspace(0.0, tmax_plot, 250)
-                univ = shape_function(ts_grid / A_045, **DEFAULT_SHAPE_PARAMS)
+                univ = shape_function(ts_grid / A_045)
                 ax.plot(
                     ts_grid, univ, color="#7b3294", ls="--", lw=1.3, alpha=0.75,
                     label="Full-depth S(t*/A(c4))",
@@ -663,7 +662,7 @@ def analyze_uniform(manifest_path: str = "sweeps/floating_uniform/manifest.yaml"
     )
     # Full-depth S(t*/A(0.45)) = 0.90 reference
     x_grid_s = np.linspace(0.0, 1.0, 2000)
-    s_vals = shape_function(x_grid_s, **DEFAULT_SHAPE_PARAMS)
+    s_vals = shape_function(x_grid_s)
     x10_univ = float(np.interp(0.90, s_vals[::-1], x_grid_s[::-1]))
     t10_univ = x10_univ * A_045
     ax2.axhline(t10_univ, color="#7b3294", ls=":", lw=1.4, label=rf"Full-depth $S(t^*/A)$ ($t^*_{{10\%}}={t10_univ:.3f}$)")
