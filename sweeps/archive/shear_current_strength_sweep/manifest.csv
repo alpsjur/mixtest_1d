@@ -1,0 +1,9 @@
+hash_exact,status,run_name,resolved_config,params
+5a15c2607489,done,shearcur_spar_u0p05,/home/ansju8054/mixtest_1d/runs/shearcur_spar_u0p05/resolved_config.yaml,"draft: 90.0; forcing: shear_profile; str_a: 0.016666666666666666; structure_type: spar; u_target: 0.05"
+02f12645ff70,done,shearcur_spar_u0p10,/home/ansju8054/mixtest_1d/runs/shearcur_spar_u0p10/resolved_config.yaml,"draft: 90.0; forcing: shear_profile; str_a: 0.016666666666666666; structure_type: spar; u_target: 0.1"
+2225b25daafe,done,shearcur_spar_u0p20,/home/ansju8054/mixtest_1d/runs/shearcur_spar_u0p20/resolved_config.yaml,"draft: 90.0; forcing: shear_profile; str_a: 0.016666666666666666; structure_type: spar; u_target: 0.2"
+f539e1a8e3e7,done,shearcur_spar_u0p30,/home/ansju8054/mixtest_1d/runs/shearcur_spar_u0p30/resolved_config.yaml,"draft: 90.0; forcing: shear_profile; str_a: 0.016666666666666666; structure_type: spar; u_target: 0.3"
+1f9ccd33beec,done,shearcur_semisub_u0p05,/home/ansju8054/mixtest_1d/runs/shearcur_semisub_u0p05/resolved_config.yaml,"draft: 20.0; forcing: shear_profile; str_a: 0.075; structure_type: semisub; u_target: 0.05"
+ccc0d3c88886,done,shearcur_semisub_u0p10,/home/ansju8054/mixtest_1d/runs/shearcur_semisub_u0p10/resolved_config.yaml,"draft: 20.0; forcing: shear_profile; str_a: 0.075; structure_type: semisub; u_target: 0.1"
+e2b840558129,done,shearcur_semisub_u0p20,/home/ansju8054/mixtest_1d/runs/shearcur_semisub_u0p20/resolved_config.yaml,"draft: 20.0; forcing: shear_profile; str_a: 0.075; structure_type: semisub; u_target: 0.2"
+d8f8480e4049,done,shearcur_semisub_u0p30,/home/ansju8054/mixtest_1d/runs/shearcur_semisub_u0p30/resolved_config.yaml,"draft: 20.0; forcing: shear_profile; str_a: 0.075; structure_type: semisub; u_target: 0.3"

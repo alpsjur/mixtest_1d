@@ -1,0 +1,110 @@
+sweep_id: gen closure C2 sensitivity at the theoretically neutral c4=C1 point
+runs:
+- hash_exact: bf54dbbb77b4
+  status: done
+  run_name: gen_c2neutral_c20.7
+  resolved_config: /home/ansju8054/mixtest_1d/runs/gen_c2neutral_c20.7/resolved_config.yaml
+  params:
+    GLS.C2: 0.7
+    structure.c4: 1.0
+  tau_mix_theory_days: 9.209402826171118
+  u_inf: 0.1
+  Pstr_theory: 0.4843125000000001
+  NTIMES: 49770
+  duration_days: 23.041666666666668
+- hash_exact: 9712583d6bde
+  status: done
+  run_name: gen_c2neutral_c20.85
+  resolved_config: /home/ansju8054/mixtest_1d/runs/gen_c2neutral_c20.85/resolved_config.yaml
+  params:
+    GLS.C2: 0.85
+    structure.c4: 1.0
+  tau_mix_theory_days: 9.209402826171118
+  u_inf: 0.1
+  Pstr_theory: 0.4843125000000001
+  NTIMES: 49770
+  duration_days: 23.041666666666668
+- hash_exact: 01067fa08e29
+  status: done
+  run_name: gen_c2neutral_c20.95
+  resolved_config: /home/ansju8054/mixtest_1d/runs/gen_c2neutral_c20.95/resolved_config.yaml
+  params:
+    GLS.C2: 0.95
+    structure.c4: 1.0
+  tau_mix_theory_days: 9.209402826171118
+  u_inf: 0.1
+  Pstr_theory: 0.4843125000000001
+  NTIMES: 49770
+  duration_days: 23.041666666666668
+- hash_exact: 3c05c1fad1e3
+  status: done
+  run_name: gen_c2neutral_c21.0
+  resolved_config: /home/ansju8054/mixtest_1d/runs/gen_c2neutral_c21.0/resolved_config.yaml
+  params:
+    GLS.C2: 1.0
+    structure.c4: 1.0
+  tau_mix_theory_days: 9.209402826171118
+  u_inf: 0.1
+  Pstr_theory: 0.4843125000000001
+  NTIMES: 49770
+  duration_days: 23.041666666666668
+- hash_exact: 847cb1a0a0a9
+  status: done
+  run_name: gen_c2neutral_c21.05
+  resolved_config: /home/ansju8054/mixtest_1d/runs/gen_c2neutral_c21.05/resolved_config.yaml
+  params:
+    GLS.C2: 1.05
+    structure.c4: 1.0
+  tau_mix_theory_days: 9.209402826171118
+  u_inf: 0.1
+  Pstr_theory: 0.4843125000000001
+  NTIMES: 49770
+  duration_days: 23.041666666666668
+- hash_exact: cbfd3fe10fbd
+  status: done
+  run_name: gen_c2neutral_c21.15
+  resolved_config: /home/ansju8054/mixtest_1d/runs/gen_c2neutral_c21.15/resolved_config.yaml
+  params:
+    GLS.C2: 1.15
+    structure.c4: 1.0
+  tau_mix_theory_days: 9.209402826171118
+  u_inf: 0.1
+  Pstr_theory: 0.4843125000000001
+  NTIMES: 49770
+  duration_days: 23.041666666666668
+- hash_exact: 05648a30429f
+  status: done
+  run_name: gen_c2neutral_c21.3
+  resolved_config: /home/ansju8054/mixtest_1d/runs/gen_c2neutral_c21.3/resolved_config.yaml
+  params:
+    GLS.C2: 1.3
+    structure.c4: 1.0
+  tau_mix_theory_days: 9.209402826171118
+  u_inf: 0.1
+  Pstr_theory: 0.4843125000000001
+  NTIMES: 49770
+  duration_days: 23.041666666666668
+- hash_exact: c141fa40692b
+  status: done
+  run_name: gen_c2neutral_c21.6
+  resolved_config: /home/ansju8054/mixtest_1d/runs/gen_c2neutral_c21.6/resolved_config.yaml
+  params:
+    GLS.C2: 1.6
+    structure.c4: 1.0
+  tau_mix_theory_days: 9.209402826171118
+  u_inf: 0.1
+  Pstr_theory: 0.4843125000000001
+  NTIMES: 49770
+  duration_days: 23.041666666666668
+- hash_exact: 1fc543784f68
+  status: done
+  run_name: gen_c2neutral_c21.92
+  resolved_config: /home/ansju8054/mixtest_1d/runs/gen_c2neutral_c21.92/resolved_config.yaml
+  params:
+    GLS.C2: 1.92
+    structure.c4: 1.0
+  tau_mix_theory_days: 9.209402826171118
+  u_inf: 0.1
+  Pstr_theory: 0.4843125000000001
+  NTIMES: 49770
+  duration_days: 23.041666666666668

@@ -1,0 +1,82 @@
+sweep_id: shear x current-strength sweep
+runs:
+- hash_exact: 5a15c2607489
+  status: done
+  run_name: shearcur_spar_u0p05
+  resolved_config: /home/ansju8054/mixtest_1d/runs/shearcur_spar_u0p05/resolved_config.yaml
+  params:
+    structure_type: spar
+    draft: 90.0
+    str_a: 0.016666666666666666
+    forcing: shear_profile
+    u_target: 0.05
+- hash_exact: 02f12645ff70
+  status: done
+  run_name: shearcur_spar_u0p10
+  resolved_config: /home/ansju8054/mixtest_1d/runs/shearcur_spar_u0p10/resolved_config.yaml
+  params:
+    structure_type: spar
+    draft: 90.0
+    str_a: 0.016666666666666666
+    forcing: shear_profile
+    u_target: 0.1
+- hash_exact: 2225b25daafe
+  status: done
+  run_name: shearcur_spar_u0p20
+  resolved_config: /home/ansju8054/mixtest_1d/runs/shearcur_spar_u0p20/resolved_config.yaml
+  params:
+    structure_type: spar
+    draft: 90.0
+    str_a: 0.016666666666666666
+    forcing: shear_profile
+    u_target: 0.2
+- hash_exact: f539e1a8e3e7
+  status: done
+  run_name: shearcur_spar_u0p30
+  resolved_config: /home/ansju8054/mixtest_1d/runs/shearcur_spar_u0p30/resolved_config.yaml
+  params:
+    structure_type: spar
+    draft: 90.0
+    str_a: 0.016666666666666666
+    forcing: shear_profile
+    u_target: 0.3
+- hash_exact: 1f9ccd33beec
+  status: done
+  run_name: shearcur_semisub_u0p05
+  resolved_config: /home/ansju8054/mixtest_1d/runs/shearcur_semisub_u0p05/resolved_config.yaml
+  params:
+    structure_type: semisub
+    draft: 20.0
+    str_a: 0.075
+    forcing: shear_profile
+    u_target: 0.05
+- hash_exact: ccc0d3c88886
+  status: done
+  run_name: shearcur_semisub_u0p10
+  resolved_config: /home/ansju8054/mixtest_1d/runs/shearcur_semisub_u0p10/resolved_config.yaml
+  params:
+    structure_type: semisub
+    draft: 20.0
+    str_a: 0.075
+    forcing: shear_profile
+    u_target: 0.1
+- hash_exact: e2b840558129
+  status: done
+  run_name: shearcur_semisub_u0p20
+  resolved_config: /home/ansju8054/mixtest_1d/runs/shearcur_semisub_u0p20/resolved_config.yaml
+  params:
+    structure_type: semisub
+    draft: 20.0
+    str_a: 0.075
+    forcing: shear_profile
+    u_target: 0.2
+- hash_exact: d8f8480e4049
+  status: done
+  run_name: shearcur_semisub_u0p30
+  resolved_config: /home/ansju8054/mixtest_1d/runs/shearcur_semisub_u0p30/resolved_config.yaml
+  params:
+    structure_type: semisub
+    draft: 20.0
+    str_a: 0.075
+    forcing: shear_profile
+    u_target: 0.3

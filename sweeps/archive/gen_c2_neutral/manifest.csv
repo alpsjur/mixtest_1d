@@ -1,0 +1,10 @@
+hash_exact,status,run_name,resolved_config,params
+bf54dbbb77b4,done,gen_c2neutral_c20.7,/home/ansju8054/mixtest_1d/runs/gen_c2neutral_c20.7/resolved_config.yaml,"GLS.C2: 0.7; structure.c4: 1.0"
+9712583d6bde,done,gen_c2neutral_c20.85,/home/ansju8054/mixtest_1d/runs/gen_c2neutral_c20.85/resolved_config.yaml,"GLS.C2: 0.85; structure.c4: 1.0"
+01067fa08e29,done,gen_c2neutral_c20.95,/home/ansju8054/mixtest_1d/runs/gen_c2neutral_c20.95/resolved_config.yaml,"GLS.C2: 0.95; structure.c4: 1.0"
+3c05c1fad1e3,done,gen_c2neutral_c21.0,/home/ansju8054/mixtest_1d/runs/gen_c2neutral_c21.0/resolved_config.yaml,"GLS.C2: 1.0; structure.c4: 1.0"
+847cb1a0a0a9,done,gen_c2neutral_c21.05,/home/ansju8054/mixtest_1d/runs/gen_c2neutral_c21.05/resolved_config.yaml,"GLS.C2: 1.05; structure.c4: 1.0"
+cbfd3fe10fbd,done,gen_c2neutral_c21.15,/home/ansju8054/mixtest_1d/runs/gen_c2neutral_c21.15/resolved_config.yaml,"GLS.C2: 1.15; structure.c4: 1.0"
+05648a30429f,done,gen_c2neutral_c21.3,/home/ansju8054/mixtest_1d/runs/gen_c2neutral_c21.3/resolved_config.yaml,"GLS.C2: 1.3; structure.c4: 1.0"
+c141fa40692b,done,gen_c2neutral_c21.6,/home/ansju8054/mixtest_1d/runs/gen_c2neutral_c21.6/resolved_config.yaml,"GLS.C2: 1.6; structure.c4: 1.0"
+1fc543784f68,done,gen_c2neutral_c21.92,/home/ansju8054/mixtest_1d/runs/gen_c2neutral_c21.92/resolved_config.yaml,"GLS.C2: 1.92; structure.c4: 1.0"

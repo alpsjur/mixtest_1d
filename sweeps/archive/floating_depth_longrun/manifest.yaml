@@ -1,0 +1,65 @@
+sweep_id: floating-structure long-run plateau check (tau_mix basis)
+runs:
+- hash_exact: a336e2040f51
+  status: done
+  run_name: floatdepth_longrun_H150.0_zt40.0_df1.0
+  resolved_config: /home/ansju8054/mixtest_1d/runs/floatdepth_longrun_H150.0_zt40.0_df1.0/resolved_config.yaml
+  params:
+    grid.H0: 150.0
+    initial.temp_zt: 40.0
+    structure.depth_zero_below: 150.0
+    structure.c4: 0.44
+    structure.CD: 0.63
+    structure.cb: 0.63
+    initial.temp_dT: 10.0
+    structure.depth_frac: 1.0
+  d_struct: 150.0
+  tau_mix_theory_days: 9.209402826171118
+  tau_x_theory_days: 0.9209402826171119
+  u_inf: 0.1
+  Pstr_theory: 0.4843125000000001
+  NTIMES: 39870
+  duration_days: 18.458333333333332
+  ntimes_basis: tau_mix
+- hash_exact: 1786437ab532
+  status: done
+  run_name: floatdepth_longrun_H150.0_zt40.0_df0.5
+  resolved_config: /home/ansju8054/mixtest_1d/runs/floatdepth_longrun_H150.0_zt40.0_df0.5/resolved_config.yaml
+  params:
+    grid.H0: 150.0
+    initial.temp_zt: 40.0
+    structure.depth_zero_below: 75.0
+    structure.c4: 0.44
+    structure.CD: 0.63
+    structure.cb: 0.63
+    initial.temp_dT: 10.0
+    structure.depth_frac: 0.5
+  d_struct: 75.0
+  tau_mix_theory_days: 18.418805652342236
+  tau_x_theory_days: 1.8418805652342238
+  u_inf: 0.1
+  Pstr_theory: 0.24215625000000005
+  NTIMES: 79650
+  duration_days: 36.875
+  ntimes_basis: tau_mix
+- hash_exact: 5e5e35f24bf9
+  status: done
+  run_name: floatdepth_longrun_H150.0_zt40.0_df0.25
+  resolved_config: /home/ansju8054/mixtest_1d/runs/floatdepth_longrun_H150.0_zt40.0_df0.25/resolved_config.yaml
+  params:
+    grid.H0: 150.0
+    initial.temp_zt: 40.0
+    structure.depth_zero_below: 37.5
+    structure.c4: 0.44
+    structure.CD: 0.63
+    structure.cb: 0.63
+    initial.temp_dT: 10.0
+    structure.depth_frac: 0.25
+  d_struct: 37.5
+  tau_mix_theory_days: 36.83761130468447
+  tau_x_theory_days: 3.6837611304684477
+  u_inf: 0.1
+  Pstr_theory: 0.12107812500000002
+  NTIMES: 159210
+  duration_days: 73.70833333333333
+  ntimes_basis: tau_mix

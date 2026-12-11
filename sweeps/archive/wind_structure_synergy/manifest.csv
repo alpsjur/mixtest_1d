@@ -1,0 +1,6 @@
+hash_exact,status,run_name,resolved_config,params
+0f72789f75b1,done,synergy_struct_off_wind_off,/home/ansju8054/mixtest_1d/runs/synergy_struct_off_wind_off/resolved_config.yaml,"draft: 90.0; struct_on: false; sustr_tau0: 0.0; wind_on: false"
+f324b3ad1d48,done,synergy_struct_off_wind_on,/home/ansju8054/mixtest_1d/runs/synergy_struct_off_wind_on/resolved_config.yaml,"draft: 90.0; struct_on: false; sustr_tau0: 0.0001553658536585366; wind_on: true"
+e4b66ba3975f,done,synergy_struct_on_wind_off,/home/ansju8054/mixtest_1d/runs/synergy_struct_on_wind_off/resolved_config.yaml,"draft: 90.0; struct_on: true; sustr_tau0: 0.0; wind_on: false"
+0d890b6e42e6,done,synergy_struct_on_wind_on,/home/ansju8054/mixtest_1d/runs/synergy_struct_on_wind_on/resolved_config.yaml,"draft: 90.0; struct_on: true; sustr_tau0: 0.0001553658536585366; wind_on: true"
+7cf6dcd574dc,done,synergy_windcheck_strong,/home/ansju8054/mixtest_1d/runs/synergy_windcheck_strong/resolved_config.yaml,"draft: 90.0; struct_on: false; sustr_tau0: 0.001553658536585366; wind_on: storm"

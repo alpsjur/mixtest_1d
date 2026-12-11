@@ -1,0 +1,47 @@
+sweep_id: wind / structure mixing synergy check
+runs:
+- hash_exact: 0f72789f75b1
+  status: done
+  run_name: synergy_struct_off_wind_off
+  resolved_config: /home/ansju8054/mixtest_1d/runs/synergy_struct_off_wind_off/resolved_config.yaml
+  params:
+    struct_on: false
+    wind_on: false
+    draft: 90.0
+    sustr_tau0: 0.0
+- hash_exact: f324b3ad1d48
+  status: done
+  run_name: synergy_struct_off_wind_on
+  resolved_config: /home/ansju8054/mixtest_1d/runs/synergy_struct_off_wind_on/resolved_config.yaml
+  params:
+    struct_on: false
+    wind_on: true
+    draft: 90.0
+    sustr_tau0: 0.0001553658536585366
+- hash_exact: e4b66ba3975f
+  status: done
+  run_name: synergy_struct_on_wind_off
+  resolved_config: /home/ansju8054/mixtest_1d/runs/synergy_struct_on_wind_off/resolved_config.yaml
+  params:
+    struct_on: true
+    wind_on: false
+    draft: 90.0
+    sustr_tau0: 0.0
+- hash_exact: 0d890b6e42e6
+  status: done
+  run_name: synergy_struct_on_wind_on
+  resolved_config: /home/ansju8054/mixtest_1d/runs/synergy_struct_on_wind_on/resolved_config.yaml
+  params:
+    struct_on: true
+    wind_on: true
+    draft: 90.0
+    sustr_tau0: 0.0001553658536585366
+- hash_exact: 7cf6dcd574dc
+  status: done
+  run_name: synergy_windcheck_strong
+  resolved_config: /home/ansju8054/mixtest_1d/runs/synergy_windcheck_strong/resolved_config.yaml
+  params:
+    struct_on: false
+    wind_on: storm
+    draft: 90.0
+    sustr_tau0: 0.001553658536585366

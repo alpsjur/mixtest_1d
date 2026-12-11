@@ -1,0 +1,36 @@
+sweep_id: pilot realistic vs scaled str_a comparison (2 runs)
+runs:
+- hash_exact: de43b3d69dd6
+  status: done
+  run_name: pilot_stra7.5e-05
+  resolved_config: /home/ansju8054/mixtest_1d/runs/pilot_stra7.5e-05/resolved_config.yaml
+  params:
+    grid.H0: 150.0
+    initial.temp_zt: 45.0
+    structure.CD: 0.63
+    structure.c4: 0.45
+    initial.temp_dT: 10.0
+    bodyforce.U0: 0.2
+    structure.str_a: 7.5e-05
+  tau_mix_theory_days: 153.925191515554
+  u_inf: 0.19981135636831804
+  Pstr_theory: 0.02897660131089912
+  NTIMES: 498960
+  duration_days: 231.0
+- hash_exact: 17ea35e33493
+  status: done
+  run_name: pilot_stra0.0075
+  resolved_config: /home/ansju8054/mixtest_1d/runs/pilot_stra0.0075/resolved_config.yaml
+  params:
+    grid.H0: 150.0
+    initial.temp_zt: 45.0
+    structure.CD: 0.63
+    structure.c4: 0.45
+    initial.temp_dT: 10.0
+    bodyforce.U0: 0.2
+    structure.str_a: 0.0075
+  tau_mix_theory_days: 1.9710534439818035
+  u_inf: 0.18400258969982553
+  Pstr_theory: 2.262865535111881
+  NTIMES: 6390
+  duration_days: 2.9583333333333335
