@@ -145,7 +145,7 @@ def plot_setup_schematic(cfg: dict, out_path: str = "figures/model_setup_schemat
     fig.tight_layout()
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    fig.savefig(out_path, dpi=180)
+    fig.savefig(out_path)
     print(f"Saved setup schematic -> {out_path}")
     return out_path
 

@@ -362,13 +362,9 @@ def plot_universal_collapse(manifests=ALL_SWEEP_MANIFESTS, A_c4_params: dict = N
     ax.axvline(1.0, color="k", linestyle="--", linewidth=1)
     ax.axhline(0.0, color="k", linestyle=":", linewidth=1)
     ax.set_xlim(0.0, x_max)
-    ax.set_xlabel(r"$x = t^* / A(c_4)$")
+    ax.set_xlabel(r"$t^* / A(c_4)$")
     ax.set_ylabel(r"$\phi(t)/\phi(0)$")
     ax.grid(True, alpha=0.3)
-
-    # add annotation with the number of runs
-    ax.annotate(f"{len(rows)} runs", xy=(0.95, 0.95), xycoords="axes fraction",
-                ha="right", va="top", fontsize=8)
 
     if len(rows) <= legend_max_runs:
         ax.legend(fontsize=7, loc="best")

@@ -58,7 +58,7 @@ def pycnocline_length_scale(params: dict) -> float:
 
 
 def mixing_timescale(resolved_config_path: str, plateau_frac: float = 0.5,
-                      length_scale: str = "H0", mix_threshold: float = 0.05) -> dict:
+                      length_scale: str = "pycnocline", mix_threshold: float = 0.01) -> dict:
     """
     Compute phi(t), Pstr(t), and the theoretical/diagnostic mixing time
     scales for a single completed run.
@@ -80,8 +80,7 @@ def mixing_timescale(resolved_config_path: str, plateau_frac: float = 0.5,
         when grid.H0 is varied at fixed initial.temp_zt).
     mix_threshold : float
         phi_star level that defines "mixing complete" for t_star_mix (see
-        below). Default 0.05; analysis/predict_pea.py uses a tighter 0.01
-        threshold for its A(c4)/shape-function fit.
+        below). Default 0.01.
 
     Returns
     -------
@@ -166,8 +165,8 @@ def mixing_timescale(resolved_config_path: str, plateau_frac: float = 0.5,
     }
 
 
-def summarize_sweep(manifest_path: str, plateau_frac: float = 0.5, length_scale: str = "H0",
-                     mix_threshold: float = 0.05) -> list:
+def summarize_sweep(manifest_path: str, plateau_frac: float = 0.5, length_scale: str = "pycnocline",
+                     mix_threshold: float = 0.01) -> list:
     """
     Compute mixing_timescale() for every completed run in a sweep manifest.
 
@@ -200,10 +199,10 @@ def summarize_sweep(manifest_path: str, plateau_frac: float = 0.5, length_scale:
     return rows
 
 
-def plot_sensitivity(manifest_path: str, ax=None, plateau_frac: float = 0.5, length_scale: str = "H0"):
+def plot_sensitivity(manifest_path: str, ax=None, plateau_frac: float = 0.5, length_scale: str = "pycnocline"):
     """
     Plot the empirical dimensionless mixing-completion time t_star_mix
-    (first t_star at which phi_star < 0.05) against structure.c4, grouped
+    (first t_star at which phi_star < 0.01) against structure.c4, grouped
     by grid.H0, averaging over structure.CD/initial.temp_dT (which were
     found to have negligible effect once time is nondimensionalized by
     Pstr_diag). This isolates the closure-efficiency sensitivity that the
@@ -258,7 +257,7 @@ def plot_sensitivity(manifest_path: str, ax=None, plateau_frac: float = 0.5, len
     return ax
 
 
-def plot_collapse(manifest_path: str, ax=None, plateau_frac: float = 0.5, length_scale: str = "H0",
+def plot_collapse(manifest_path: str, ax=None, plateau_frac: float = 0.5, length_scale: str = "pycnocline",
                    legend_max_runs: int = 12):
     """
     Plot phi_star(t_star) for every completed run in a sweep manifest onto
@@ -405,7 +404,6 @@ def main():
         axes[0].grid(True, alpha=0.3)
 
         axes[1].plot(result["t_star"], result["phi_star"])
-        #axes[1].axvline(1.0, color="k", linestyle="--", linewidth=1)
         axes[1].axhline(0.0, color="k", linestyle=":", linewidth=1)
         axes[1].set_xlabel(r"$t^*$")
         axes[1].set_ylabel(r"$\phi/\phi(0)$")

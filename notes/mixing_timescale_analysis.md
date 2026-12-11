@@ -21,7 +21,7 @@ as well as a dimensionless stratification
   phi* = phi / phi(t=0)
   ```
 
-We will in particular consider `t*_mix`, which is the dimensionless time for `phi*` to reach below 0.05.
+We will in particular consider `t*_mix`, which is the dimensionless time for `phi*` to reach below 0.01.
 
 In the original work by Carpenter, they set `L=H0`, and use a constant pycnocline depth. We let the pycnocline depth $z_t$ vary. 
 
@@ -106,22 +106,8 @@ Using the pycnocline length scale `L = sqrt(z_t · (H0 − z_t))` reduces the sp
 
 **Template**: `sweeps/c4_scaling/sweep.yaml` (`c4 ∈ {0.10, 0.25, 0.45, 0.65, 0.80, 0.875, 0.925, 0.95, 0.975, 0.99, 1.00}` crossed with `(H0, temp_zt) ∈ {(75, 35), (150, 45)}`, `CD = 0.63`, `temp_dT = 10.0`, `U0 = 0.2`, `str_a = 7.5e-3`).
 
-| `c4` | `t*_mix` (`H0=75, z_t=35`) | `t*_mix` (`H0=150, z_t=45`) | Ratio |
-|---|---|---|---|
-| 0.100 | 2.1561 | 2.2765 | 1.0559 |
-| 0.250 | 2.1696 | 2.2943 | 1.0575 |
-| 0.450 | 2.1958 | 2.3273 | 1.0599 |
-| 0.650 | 2.2483 | 2.3862 | 1.0613 |
-| 0.800 | 2.3243 | 2.4788 | 1.0665 |
-| 0.875 | 2.4162 | 2.5816 | 1.0684 |
-| 0.925 | 2.6051 | 2.7456 | 1.0539 |
-| 0.950 | 2.7962 | 2.9341 | 1.0493 |
-| 0.975 | 3.0370 | 3.1928 | 1.0513 |
-| 0.990 | 3.2135 | 3.3801 | 1.0519 |
-| 1.000 | 3.3489 | 3.5192 | 1.0509 |
 
-- **Separability:** The geometry ratio `t*_mix(150, 45) / t*_mix(75, 35)` stays nearly constant (`1.049–1.068`) across the entire `c4 ∈ [0.10, 1.00]` range.
-- **Smooth accelerating curve:** `t*_mix` rises mildly from `c4 = 0.10` to `0.80` (~8–9%) and then accelerates smoothly as `c4 → GLS.C1 = 1.0` (`~2.80–2.93` at `c4 = 0.95`, `~3.35–3.52` at `c4 = 1.00`).
+- **Smooth accelerating curve:** `t*_mix` rises mildly from `c4 = 0.10` to `0.80` and then accelerates smoothly as `c4 → GLS.C1 = 1.0`.
 
 ![c4 scaling sensitivity (pycnocline)](../figures/mixing_timescale_sensitivity_c4_scaling_pycnocline.png)
 ![c4 scaling collapse (pycnocline)](../figures/mixing_timescale_collapse_c4_scaling_pycnocline.png)
@@ -141,7 +127,6 @@ A(c4) = a0 + a1·c4 + a2·c4² + a3·c4^n
 a0 = 2.372115,  a1 = -0.001559,  a2 = 0.252261,  a3 = 1.069077,  n = 15.702152
 ```
 
-Here `t*_mix` (and hence `A(c4)`) uses a tighter "mixing complete" threshold of `phi* < 0.01` (vs. the `phi* < 0.05` used for the length-scale comparison in Section 4/5) — see `analysis.predict_pea.PHI_STAR_MIX_THRESHOLD` — so that `A(c4)` and the shape function `S(x)` below describe mixing being complete much closer to `phi* = 0`.
 
 Fit RMSE = `0.00967` (`0.338%` relative RMSE). Rescaling dimensionless time by `A(c4)` (`x = t* / A(c4)` using `L = sqrt(z_t · (H0 − z_t))`) collapses all 152 runs (across all `c4 ∈ [0.10, 1.00]`, `H0`, `temp_zt`, `CD`, `temp_dT`, `U0`, and `str_a`) onto a single curve:
 
