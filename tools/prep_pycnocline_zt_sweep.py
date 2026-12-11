@@ -3,11 +3,12 @@
 tools/prep_pycnocline_zt_sweep.py
 
 Prepare the pycnocline-length-scale test sweep (see
-templates/pycnocline_zt_sweep.yaml and notes/mixing_timescale_analysis.md
-section 4.5/6): varies initial.temp_zt independently of grid.H0 via
-explicit (H0, temp_zt) pairs, crossed with structure.c4, to test whether
-L = sqrt(z_t*(H0-z_t)) collapses the dimensionless mixing time over a wider
-range than the original zt=40-fixed, H0={75,150} test.
+templates/archive/pycnocline_zt_sweep.yaml and
+notes/mixing_timescale_analysis.md section 4.5/6): varies initial.temp_zt
+independently of grid.H0 via explicit (H0, temp_zt) pairs, crossed with
+structure.c4, to test whether L = sqrt(z_t*(H0-z_t)) collapses the
+dimensionless mixing time over a wider range than the original zt=40-fixed,
+H0={75,150} test.
 
 This mirrors tools/prep_mixing_timescale_sweep.py's NTIMES-derivation
 logic (each run gets NTIMES ~= ntimes_margin * tau_mix_theory / DT), but
@@ -17,7 +18,7 @@ over H0 and temp_zt would include invalid combinations where the
 thermocline sits too close to a boundary.
 
 Usage:
-    python tools/prep_pycnocline_zt_sweep.py [templates/pycnocline_zt_sweep.yaml]
+    python tools/prep_pycnocline_zt_sweep.py <sweep_id>/sweep.yaml
 """
 
 import os
@@ -31,10 +32,9 @@ if THIS_DIR not in sys.path:
     sys.path.insert(0, THIS_DIR)
 
 import yaml
-import shutil
-import filecmp
 
-from utils.utils import ensure_dir, analytic_mixing_timescale
+from utils.io import ensure_dir
+from utils.theory import analytic_mixing_timescale
 from prep_experiment import prepare_run_from_resolved, deep_merge
 from prep_sweep import (
     cartesian_dict,
@@ -77,7 +77,7 @@ def main():
     import numpy as np  # noqa: F401
     globals()["np"] = np
 
-    sweep_path = sys.argv[1] if len(sys.argv) > 1 else "templates/pycnocline_zt_sweep.yaml"
+    sweep_path = sys.argv[1] if len(sys.argv) > 1 else "templates/archive/pycnocline_zt_sweep.yaml"
     with open(sweep_path, "r") as f:
         sweep = yaml.safe_load(f)
 
@@ -93,14 +93,6 @@ def main():
     ntimes_margin = float(sdef.get("ntimes_margin", 2.5))
 
     ensure_dir(sweep_out_dir)
-
-    sweep_yaml_src = os.path.abspath(sweep_path)
-    sweep_yaml_dst = os.path.join(sweep_out_dir, "sweep.yaml")
-    if os.path.exists(sweep_yaml_dst) and filecmp.cmp(sweep_yaml_src, sweep_yaml_dst, shallow=False):
-        print(f"File already exists and is identical. No need to copy: {sweep_yaml_dst}")
-    else:
-        shutil.copy2(sweep_yaml_src, sweep_yaml_dst)
-        print(f"Copied sweep definition to: {sweep_yaml_dst}")
 
     with open(base_config_path, "r") as f:
         base = yaml.safe_load(f) or {}

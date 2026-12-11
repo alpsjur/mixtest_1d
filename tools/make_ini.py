@@ -17,12 +17,9 @@ import sys
 import numpy as np
 import netCDF4 as nc
 import yaml
-from utils.utils import (
-    compute_z_r,
-    resolve_velocity_profile,
-    resolve_scalar_profile,
-    repo_root_from_cfg,
-)
+from utils.grid import compute_z_r
+from utils.profiles import resolve_velocity_profile, resolve_scalar_profile
+from utils.io import repo_root_from_cfg
 
 # ---------------------------------------------------------------------------
 # Initialization Functions

@@ -32,17 +32,10 @@ if ROOT_DIR not in sys.path:
 if THIS_DIR not in sys.path:
     sys.path.insert(0, THIS_DIR)
 
-from utils.utils import (
-    open_roms_dataset,
-    compute_time_vector,
-    compute_phi,
-    compute_Pstr,
-    partial_depth_power_estimate,
-    load_yaml,
-    ensure_dir,
-    G,
-    RHO0,
-)
+from utils.io import open_roms_dataset, load_yaml, ensure_dir, resolve_repo_path
+from utils.diagnostics import compute_time_vector, compute_phi, compute_Pstr
+from utils.theory import partial_depth_power_estimate
+from utils.constants import G, RHO0
 from predict_pea import (
     A_c4_model,
     shape_function,
@@ -216,7 +209,7 @@ def analyze_pilot(manifest_path: str = "sweeps/floating_pilot_stra/manifest.yaml
             continue
         name = r["run_name"]
         meta_by_name[name] = r["params"]
-        data_by_name[name] = extract_run_timeseries(r["resolved_config"])
+        data_by_name[name] = extract_run_timeseries(resolve_repo_path(r["resolved_config"], ROOT_DIR))
 
     # Index wakeref controls by (zt, label) -> (days, phi)
     wakeref_map = {}
@@ -402,7 +395,7 @@ def analyze_uniform(manifest_path: str = "sweeps/floating_uniform/manifest.yaml"
             continue
         name = r["run_name"]
         meta_map[name] = r["params"]
-        raw_data[name] = extract_run_timeseries(r["resolved_config"])
+        raw_data[name] = extract_run_timeseries(resolve_repo_path(r["resolved_config"], ROOT_DIR))
 
     # Index wakeref by (zt, dT, U0)
     wakeref_by_state = {}
@@ -507,7 +500,9 @@ def analyze_uniform(manifest_path: str = "sweeps/floating_uniform/manifest.yaml"
             "phi_star_corr": phi_star_corr,
             "t_star_pyc": t_star_pyc,
             "t_star_local": t_star_local,
-            "resolved_config": next(x["resolved_config"] for x in runs if x["run_name"] == name),
+            "resolved_config": resolve_repo_path(
+                next(x["resolved_config"] for x in runs if x["run_name"] == name), ROOT_DIR
+            ),
         }
 
     summary_rows.sort(key=lambda r: (r["foundation"], r["U0_ms"], r["temp_dT_C"], r["temp_zt_m"]))
@@ -817,7 +812,7 @@ def analyze_shear(manifest_path: str = "sweeps/floating_shear/manifest.yaml") ->
             continue
         name = r["run_name"]
         meta_map[name] = r["params"]
-        raw_data[name] = extract_run_timeseries(r["resolved_config"])
+        raw_data[name] = extract_run_timeseries(resolve_repo_path(r["resolved_config"], ROOT_DIR))
 
     # Index wakeref by (profile_tag, zt, dT)
     wakeref_map = {}

@@ -7,7 +7,8 @@ ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, ".."))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from utils.utils import open_roms_dataset, load_velocity_profile
+from utils.io import open_roms_dataset
+from utils.profiles import load_velocity_profile
 
 
 def analytical_u(U0, bfrc_cd, t):

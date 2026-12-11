@@ -221,6 +221,8 @@ __marimo__/
 # data files
 runs/*
 sweeps/*
+!sweeps/*/
+!sweeps/*/sweep.yaml
 *.nc
 **archive/*
 

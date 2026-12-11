@@ -14,11 +14,8 @@ ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, ".."))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from utils.utils import (
-    open_roms_dataset,
-    compute_Pd,
-    compute_epsilon,
-)
+from utils.io import open_roms_dataset
+from utils.diagnostics import compute_Pd, compute_epsilon
 
 
 def run_test(make_plots: bool = True) -> bool:

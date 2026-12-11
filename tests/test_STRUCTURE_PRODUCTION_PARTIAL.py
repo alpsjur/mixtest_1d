@@ -1,6 +1,6 @@
 """
 Analytical/budget test for partial-depth (floating) STRUCTURE_MIXING production
-and utils.compute_Pd / compute_Pstr:
+and utils.diagnostics.compute_Pd / compute_Pstr:
 
 In an unstratified water column with a 25 m partial-depth structure (semisub
 draft) and negligible shear production (realistic str_a = 7.5e-5 m^-1 so
@@ -18,18 +18,15 @@ ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, ".."))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from utils.utils import (
-    open_roms_dataset,
-    compute_Pd,
-    compute_epsilon,
-)
+from utils.io import open_roms_dataset
+from utils.diagnostics import compute_Pd, compute_epsilon
 
 
 def run_test(make_plots: bool = True) -> bool:
     experimentpath = "runs/test_STRUCTURE_PRODUCTION_PARTIAL"
     ds, grid, params = open_roms_dataset(f"{experimentpath}/resolved_config.yaml")
 
-    # Partial-depth analytical production Pd from utils.compute_Pd
+    # Partial-depth analytical production Pd from utils.diagnostics.compute_Pd
     # compudet from velocity field and str_a in the grid
     Pd = compute_Pd(ds, grid, params)
     eps_w = compute_epsilon(ds, params)

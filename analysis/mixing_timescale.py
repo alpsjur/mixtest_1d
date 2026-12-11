@@ -9,7 +9,7 @@ For a single run this computes:
     (utils.compute_Pstr), averaged over the last `plateau_frac` of the run
     to get a single quasi-steady Pstr_diag (the initial transient before
     the body-force-driven flow reaches its steady balance is excluded).
-  - tau_mix_theory: analytic prediction from utils.analytic_mixing_timescale
+  - tau_mix_theory: analytic prediction from utils.theory.analytic_mixing_timescale
     (pre-run estimate, uses the *assumed* steady u_inf).
   - tau_mix_diagnostic: same formula but using Pstr_diag instead of the
     analytic Pstr -- i.e. "what tau_mix actually was, given the model's own
@@ -40,15 +40,10 @@ if ROOT_DIR not in sys.path:
 
 import numpy as np
 
-from utils.utils import (
-    open_roms_dataset,
-    compute_time_vector,
-    compute_phi,
-    compute_Pstr,
-    analytic_mixing_timescale,
-    load_yaml,
-    G,
-)
+from utils.io import open_roms_dataset, load_yaml, resolve_repo_path
+from utils.diagnostics import compute_time_vector, compute_phi, compute_Pstr
+from utils.theory import analytic_mixing_timescale
+from utils.constants import G
 
 
 def pycnocline_length_scale(params: dict) -> float:
@@ -178,7 +173,7 @@ def summarize_sweep(manifest_path: str, plateau_frac: float = 0.5, length_scale:
     manifest = load_yaml(manifest_path)
     rows = []
     for r in manifest.get("runs", []):
-        resolved_config = r["resolved_config"]
+        resolved_config = resolve_repo_path(r["resolved_config"], ROOT_DIR)
         if not os.path.isfile(resolved_config):
             continue
         try:
@@ -217,7 +212,7 @@ def plot_sensitivity(manifest_path: str, ax=None, plateau_frac: float = 0.5, len
     manifest = load_yaml(manifest_path)
     by_c4_H0 = defaultdict(list)
     for r in manifest.get("runs", []):
-        resolved_config = r["resolved_config"]
+        resolved_config = resolve_repo_path(r["resolved_config"], ROOT_DIR)
         if not os.path.isfile(resolved_config):
             continue
         try:
@@ -280,7 +275,7 @@ def plot_collapse(manifest_path: str, ax=None, plateau_frac: float = 0.5, length
 
     n_plotted = 0
     for r in runs:
-        resolved_config = r["resolved_config"]
+        resolved_config = resolve_repo_path(r["resolved_config"], ROOT_DIR)
         if not os.path.isfile(resolved_config):
             continue
         try:

@@ -45,7 +45,7 @@ The velocity profile is set using the `bodyforce.mode: uniform` setup in the con
 
 **Outcome**: Once scaled with the dimensionless time, the PEA curves agree well. Thus, we can use a scaled `str_a`. 
 
-Template: `templates/pilot_str_a_sweep.yaml` (`H0 = 150 m`, `temp_zt = 45 m`, `temp_dT = 10 °C`, `CD = 0.63`, `c4 = 0.45`, `U0 = 0.2 m/s`, `2` runs).
+Template: `sweeps/pilot_str_a/sweep.yaml` (`H0 = 150 m`, `temp_zt = 45 m`, `temp_dT = 10 °C`, `CD = 0.63`, `c4 = 0.45`, `U0 = 0.2 m/s`, `2` runs).
 
 | Run | `str_a` (m⁻¹) | `τ_mix` theory (d) | `τ_mix` diag (d) | `P_str` diag (W m⁻²) | `t*_mix` (`H0`) | `t*_mix` (pycnocline) | `ρ_mix` rel. err |
 |---|---|---|---|---|---|---|---|
@@ -65,7 +65,7 @@ Template: `templates/pilot_str_a_sweep.yaml` (`H0 = 150 m`, `temp_zt = 45 m`, `t
 
 **Outcome**: The pycnocline length scale gives the best scaling, with least spread in `t*_mix`. Thbere is still some spread, however. In the next section, we see analyze how this additional spread depends on the mixing parameter `c4`.
 
-**Template**: `templates/dimensional_scaling_sweep.yaml` (`str_a = 7.5e-3 m⁻¹`):
+**Template**: `sweeps/dimensional_scaling/sweep.yaml` (`str_a = 7.5e-3 m⁻¹`):
 - `8` `(H0, temp_zt)` pairs: `H0 = 75 m` (`temp_zt ∈ {25, 35, 45, 55} m`) and `H0 = 150 m` (`temp_zt ∈ {25, 45, 75, 115} m`)
 - × `CD ∈ {0.63, 1.26}` × `temp_dT ∈ {5.0, 10.0}` × `U0 ∈ {0.1, 0.2}` × `c4 ∈ {0.45, 0.95}`.
 
@@ -96,7 +96,7 @@ Using the pycnocline length scale `L = sqrt(z_t · (H0 − z_t))` reduces the sp
 
 **Outcome**: For small `c4` values, `t*_mix` is not very sensitive to variations in `c4`. However, as `c4` approach `c1` (1 in this case), `t*_mix` is more sensitive. We also note that there remains a small dependency to the depth `H0`.
 
-**Template**: `templates/c4_scaling_sweep.yaml` (`c4 ∈ {0.10, 0.25, 0.45, 0.65, 0.80, 0.875, 0.925, 0.95, 0.975, 0.99, 1.00}` crossed with `(H0, temp_zt) ∈ {(75, 35), (150, 45)}`, `CD = 0.63`, `temp_dT = 10.0`, `U0 = 0.2`, `str_a = 7.5e-3`).
+**Template**: `sweeps/c4_scaling/sweep.yaml` (`c4 ∈ {0.10, 0.25, 0.45, 0.65, 0.80, 0.875, 0.925, 0.95, 0.975, 0.99, 1.00}` crossed with `(H0, temp_zt) ∈ {(75, 35), (150, 45)}`, `CD = 0.63`, `temp_dT = 10.0`, `U0 = 0.2`, `str_a = 7.5e-3`).
 
 | `c4` | `t*_mix` (`H0=75, z_t=35`) | `t*_mix` (`H0=150, z_t=45`) | Ratio |
 |---|---|---|---|
@@ -154,18 +154,18 @@ Overall, combining the pycnocline length scale with `A(c4)` reduces the spread i
 
 ```bash
 # Pilot (2 runs)
-python tools/prep_pycnocline_zt_sweep.py templates/pilot_str_a_sweep.yaml
+python tools/prep_pycnocline_zt_sweep.py sweeps/pilot_str_a/sweep.yaml
 python tools/run_sweep.py sweeps/pilot_str_a/manifest.yaml
 python analysis/mixing_timescale.py --sweep sweeps/pilot_str_a/manifest.yaml --length-scale pycnocline --save
 
 # Sweep 1: 128-run dimensional & pycnocline-depth scaling
-python tools/prep_pycnocline_zt_sweep.py templates/dimensional_scaling_sweep.yaml
+python tools/prep_pycnocline_zt_sweep.py sweeps/dimensional_scaling/sweep.yaml
 python tools/run_sweep.py sweeps/dimensional_scaling/manifest.yaml
 python analysis/mixing_timescale.py --sweep sweeps/dimensional_scaling/manifest.yaml --length-scale H0 --save
 python analysis/mixing_timescale.py --sweep sweeps/dimensional_scaling/manifest.yaml --length-scale pycnocline --save
 
 # Sweep 2: 22-run fine c4 scaling
-python tools/prep_pycnocline_zt_sweep.py templates/c4_scaling_sweep.yaml
+python tools/prep_pycnocline_zt_sweep.py sweeps/c4_scaling/sweep.yaml
 python tools/run_sweep.py sweeps/c4_scaling/manifest.yaml
 python analysis/mixing_timescale.py --sweep sweeps/c4_scaling/manifest.yaml --length-scale H0 --save
 python analysis/mixing_timescale.py --sweep sweeps/c4_scaling/manifest.yaml --length-scale pycnocline --save

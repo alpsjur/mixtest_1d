@@ -4,12 +4,13 @@ tools/prep_sweep.py
 
 Prepare a cartesian parameter sweep: one ROMS run per parameter combination.
 
-Reads a sweep YAML, generates a resolved config for each combination using
-deep_merge(base, overrides), delegates per-run setup to prep_experiment, and
-writes YAML + CSV manifests listing every prepared run.
+Reads a sweep YAML (authored in place at sweeps/<id>/sweep.yaml), generates
+a resolved config for each combination using deep_merge(base, overrides),
+delegates per-run setup to prep_experiment, and writes YAML + CSV manifests
+listing every prepared run alongside it.
 
 Usage:
-    python tools/prep_sweep.py sweeps/my_sweep.yaml
+    python tools/prep_sweep.py sweeps/my_sweep/sweep.yaml
 """
 
 import os
@@ -19,8 +20,6 @@ import yaml
 import csv
 import itertools
 from copy import deepcopy
-import shutil
-import filecmp
 
 # Ensure project root is importable when running from tools/
 THIS_DIR = os.path.dirname(__file__)
@@ -28,7 +27,7 @@ ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, ".."))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from utils.utils import ensure_dir
+from utils.io import ensure_dir
 from prep_experiment import prepare_run_from_resolved, deep_merge
 
 
@@ -97,7 +96,8 @@ def write_manifest_csv(path: str, rows: list) -> None:
 
 
 def main():
-    """Load the sweep definition, iterate combinations, delegate per-run prep, write manifests."""
+    """Load the sweep definition in place, iterate combinations, delegate
+    per-run prep, write manifests next to the sweep.yaml."""
     sweep_path = sys.argv[1] if len(sys.argv) > 1 else "sweeps/sweep.yaml"
     with open(sweep_path, "r") as f:
         sweep = yaml.safe_load(f)
@@ -111,17 +111,6 @@ def main():
     sweep_out_dir = sdef["output_dir"]
 
     ensure_dir(sweep_out_dir)
-
-    # Copy the sweep YAML into the sweep output directory (overwrite if exists)
-    sweep_yaml_src = os.path.abspath(sweep_path)
-    sweep_yaml_dst = os.path.join(sweep_out_dir, "sweep.yaml")
-
-    # Check if the destination file exists and is identical to the source
-    if os.path.exists(sweep_yaml_dst) and filecmp.cmp(sweep_yaml_src, sweep_yaml_dst, shallow=False):
-        print(f"File already exists and is identical. No need to copy: {sweep_yaml_dst}")
-    else:
-        shutil.copy2(sweep_yaml_src, sweep_yaml_dst)
-        print(f"Copied sweep definition to: {sweep_yaml_dst}")
 
     with open(base_config_path, "r") as f:
         base = yaml.safe_load(f) or {}

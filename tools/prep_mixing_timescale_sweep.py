@@ -3,8 +3,8 @@
 tools/prep_mixing_timescale_sweep.py
 
 Prepare the mixing-timescale sensitivity sweep (see
-templates/mixing_timescale_sweep.yaml and the "Mixing time scales" notes,
-following Carpenter et al. 2016).
+templates/archive/mixing_timescale_sweep.yaml and the "Mixing time
+scales" notes, following Carpenter et al. 2016).
 
 This is a thin wrapper around tools/prep_sweep.py's cartesian-sweep
 machinery, with one addition: before each run is prepared, NTIMES is
@@ -14,7 +14,7 @@ instead of a single NTIMES sized for the slowest (or wastefully long for
 the fastest) case.
 
 Usage:
-    python tools/prep_mixing_timescale_sweep.py [templates/mixing_timescale_sweep.yaml]
+    python tools/prep_mixing_timescale_sweep.py <sweep_id>/sweep.yaml
 """
 
 import os
@@ -28,10 +28,9 @@ if THIS_DIR not in sys.path:
     sys.path.insert(0, THIS_DIR)
 
 import yaml
-import shutil
-import filecmp
 
-from utils.utils import ensure_dir, analytic_mixing_timescale
+from utils.io import ensure_dir
+from utils.theory import analytic_mixing_timescale
 from prep_experiment import prepare_run_from_resolved, deep_merge
 from prep_sweep import (
     cartesian_dict,
@@ -70,7 +69,7 @@ def main():
     import numpy as np  # noqa: F401  (imported here so derive_ntimes can use np)
     globals()["np"] = np
 
-    sweep_path = sys.argv[1] if len(sys.argv) > 1 else "templates/mixing_timescale_sweep.yaml"
+    sweep_path = sys.argv[1] if len(sys.argv) > 1 else "templates/archive/mixing_timescale_sweep.yaml"
     with open(sweep_path, "r") as f:
         sweep = yaml.safe_load(f)
 
@@ -84,15 +83,6 @@ def main():
     ntimes_margin = float(sdef.get("ntimes_margin", 2.5))
 
     ensure_dir(sweep_out_dir)
-
-    # Copy the sweep YAML into the sweep output directory (overwrite if changed)
-    sweep_yaml_src = os.path.abspath(sweep_path)
-    sweep_yaml_dst = os.path.join(sweep_out_dir, "sweep.yaml")
-    if os.path.exists(sweep_yaml_dst) and filecmp.cmp(sweep_yaml_src, sweep_yaml_dst, shallow=False):
-        print(f"File already exists and is identical. No need to copy: {sweep_yaml_dst}")
-    else:
-        shutil.copy2(sweep_yaml_src, sweep_yaml_dst)
-        print(f"Copied sweep definition to: {sweep_yaml_dst}")
 
     with open(base_config_path, "r") as f:
         base = yaml.safe_load(f) or {}

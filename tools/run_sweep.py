@@ -27,7 +27,7 @@ if ROOT_DIR not in sys.path:
 if THIS_DIR not in sys.path:
     sys.path.insert(0, THIS_DIR)
 
-from utils.utils import load_yaml, save_yaml
+from utils.io import load_yaml, save_yaml, resolve_repo_path
 from run_experiment import run_single_resolved
 from prep_sweep import write_manifest_csv
 
@@ -59,6 +59,8 @@ def run_from_manifest(
         for i, row in enumerate(runs, start=1):
             run_name = row.get("run_name", "<unnamed>")
             resolved_cfg_path = row.get("resolved_config")
+            if resolved_cfg_path:
+                resolved_cfg_path = resolve_repo_path(resolved_cfg_path, ROOT_DIR)
 
             if not resolved_cfg_path or not os.path.isfile(resolved_cfg_path):
                 print(f"[{i}/{total}] Skipping (missing resolved_config): {run_name}")
@@ -86,6 +88,8 @@ def run_from_manifest(
         for i, row in enumerate(runs, start=1):
             run_name = row.get("run_name", "<unnamed>")
             resolved_cfg_path = row.get("resolved_config")
+            if resolved_cfg_path:
+                resolved_cfg_path = resolve_repo_path(resolved_cfg_path, ROOT_DIR)
             if not resolved_cfg_path or not os.path.isfile(resolved_cfg_path):
                 print(f"[{i}/{total}] Skipping (missing resolved_config): {run_name}")
                 row["status"] = "missing_config"
@@ -101,7 +105,7 @@ def run_from_manifest(
 
         def _worker(idx: int, row: Dict):
             run_name = row.get("run_name", "<unnamed>")
-            resolved_cfg_path = row["resolved_config"]
+            resolved_cfg_path = resolve_repo_path(row["resolved_config"], ROOT_DIR)
             with startup_lock:
                 wait = (last_start[0] + stagger_seconds) - time.monotonic()
                 if wait > 0:
@@ -132,7 +136,7 @@ def run_from_manifest(
         for idx, row in failed_rows:
             run_name = row.get("run_name", "<unnamed>")
             print(f"[{idx}/{total}] Retrying sequentially: {run_name}", flush=True)
-            res = run_single_resolved(row["resolved_config"])
+            res = run_single_resolved(resolve_repo_path(row["resolved_config"], ROOT_DIR))
             row["status"] = res["state"]
             row["returncode"] = res["returncode"]
             save_yaml(manifest_yaml_path, manifest)

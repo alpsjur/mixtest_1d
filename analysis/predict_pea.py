@@ -5,7 +5,7 @@ Predictive function for the potential energy anomaly PEA(t) = phi(t), given
 STRUCTURE_MIXING/GLS parameters, combining:
 
   1. tau_mix_theory: the pure power-balance analytic time scale (Carpenter
-     et al. 2016), computed BEFORE any run from utils.analytic_mixing_timescale,
+     et al. 2016), computed BEFORE any run from utils.theory.analytic_mixing_timescale,
      using the pycnocline length scale L = sqrt(z_t*(H0-z_t)) (found in
      notes/mixing_timescale_analysis.md sections 4.5/4.6 to collapse the
      H0/z_t geometry dependence far better than the raw water-column depth
@@ -66,11 +66,9 @@ import numpy as np
 from scipy.optimize import curve_fit
 from scipy.special import betainc
 
-from utils.utils import (
-    load_yaml,
-    analytic_mixing_timescale,
-    G,
-)
+from utils.io import load_yaml, resolve_repo_path
+from utils.theory import analytic_mixing_timescale
+from utils.constants import G
 from mixing_timescale import (
     mixing_timescale,
     summarize_sweep,
@@ -171,9 +169,7 @@ def fit_shape_function(manifests=ALL_SWEEP_MANIFESTS, length_scale: str = "pycno
         path = os.path.join(ROOT_DIR, manifest)
         m = load_yaml(path)
         for r in m.get("runs", []):
-            resolved_config = r["resolved_config"]
-            if not os.path.isabs(resolved_config):
-                resolved_config = os.path.join(ROOT_DIR, resolved_config)
+            resolved_config = resolve_repo_path(r["resolved_config"], ROOT_DIR)
             if not os.path.isfile(resolved_config):
                 continue
             try:
@@ -231,7 +227,7 @@ def predict_phi(t_seconds, params: dict, phi0: float = None,
     phi(t) ~= phi(0) * S( t / (tau_mix_theory_pycnocline * A(c4)) )
 
     where tau_mix_theory_pycnocline is the analytic power-balance mixing
-    time scale (utils.analytic_mixing_timescale), renormalized to use the
+    time scale (utils.theory.analytic_mixing_timescale), renormalized to use the
     pycnocline length scale L = sqrt(z_t*(H0-z_t)) instead of the raw H0,
     A(c4) is the closure-efficiency correction (fit_A_c4), and S(x) is the
     universal normalized shape function (fit_shape_function).
@@ -288,9 +284,7 @@ def validate_predict_phi(manifests=ALL_SWEEP_MANIFESTS, A_c4_params=None, shape_
         path = os.path.join(ROOT_DIR, manifest)
         m = load_yaml(path)
         for r in m.get("runs", []):
-            resolved_config = r["resolved_config"]
-            if not os.path.isabs(resolved_config):
-                resolved_config = os.path.join(ROOT_DIR, resolved_config)
+            resolved_config = resolve_repo_path(r["resolved_config"], ROOT_DIR)
             if not os.path.isfile(resolved_config):
                 continue
             try:

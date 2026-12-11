@@ -24,7 +24,9 @@ ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, ".."))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from utils.utils import compute_z_r, resolve_velocity_profile, repo_root_from_cfg
+from utils.grid import compute_z_r
+from utils.profiles import resolve_velocity_profile
+from utils.io import repo_root_from_cfg
 
 
 

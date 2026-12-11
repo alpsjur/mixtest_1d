@@ -65,10 +65,27 @@ def prepare_run_dirs(cfg: dict) -> tuple[str, str, str, str]:
     return run_dir, input_dir, output_dir, logs_dir
 
 def write_resolved_config(cfg: dict, run_dir: str) -> str:
-    """Write resolved_config.yaml into the run directory and return its path."""
+    """
+    Write resolved_config.yaml into the run directory and return its path.
+
+    io.input_dir/output_dir and ROMS.yaml_loc are stored relative to
+    ROOT_DIR (not the absolute paths used internally) so a run directory
+    stays usable after the repo is moved/copied elsewhere (e.g. onto
+    lustre) -- see utils.io.load_resolved_config, which re-absolutizes them
+    based on where resolved_config.yaml actually lives.
+    """
+    cfg_out = deepcopy(cfg)
+    io_out = cfg_out.setdefault("io", {})
+    for key in ("input_dir", "output_dir"):
+        if key in io_out:
+            io_out[key] = os.path.relpath(io_out[key], ROOT_DIR)
+    roms_out = cfg_out.setdefault("ROMS", {})
+    if "yaml_loc" in roms_out:
+        roms_out["yaml_loc"] = os.path.relpath(roms_out["yaml_loc"], ROOT_DIR)
+
     resolved_path = os.path.join(run_dir, "resolved_config.yaml")
     with open(resolved_path, "w") as f:
-        yaml.safe_dump(cfg, f, sort_keys=False)
+        yaml.safe_dump(cfg_out, f, sort_keys=False)
     return resolved_path
 
 def render_roms_input(cfg: dict, input_dir: str, template_name: str = "mixtest_1d.in.j2") -> str:
@@ -85,10 +102,15 @@ def render_roms_input(cfg: dict, input_dir: str, template_name: str = "mixtest_1
 def prepare_run_from_resolved(cfg: dict) -> dict:
     """
     - Creates <ROOT_DIR>/runs/<name>/{input,output,logs}
-    - Sets cfg['io'].input_dir/output_dir to absolute paths
-    - Writes resolved_config.yaml
+    - Sets cfg['io'].input_dir/output_dir to absolute paths (used internally
+      for grid/ini/frc generation and .in rendering)
+    - Writes resolved_config.yaml (with those paths stored relative to
+      ROOT_DIR -- see write_resolved_config)
     - Generates grid, ini
     - Renders input file
+
+    Returns a dict of artifact paths; "resolved_config" is relative to
+    ROOT_DIR (suitable for storing directly in a sweep manifest).
     """
     # 1) Create run directories under a single fixed root
     run_dir, input_dir, output_dir, logs_dir = prepare_run_dirs(cfg)
@@ -125,7 +147,7 @@ def prepare_run_from_resolved(cfg: dict) -> dict:
         "input_dir": input_dir,
         "output_dir": output_dir,
         "logs_dir": logs_dir,
-        "resolved_config": resolved_path,
+        "resolved_config": os.path.relpath(resolved_path, ROOT_DIR),
         "grid": grid_path,
         "ini": ini_path,
         "frc": frc_path,

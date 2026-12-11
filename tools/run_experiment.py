@@ -19,7 +19,7 @@ ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, ".."))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from utils.utils import load_yaml, save_yaml, ensure_dir
+from utils.io import load_resolved_config, save_yaml, ensure_dir
 
 # Always run ROMS from <ROOT_DIR>/roms-related/romsS
 ROMS_EXEC = os.path.join(ROOT_DIR, "roms-related", "romsS")
@@ -35,7 +35,7 @@ def run_single_resolved(resolved_cfg_path: str) -> dict:
     Returns: dict with run_dir, log, status_file, returncode, timestamps, state.
     """
     resolved_cfg_path = os.path.abspath(resolved_cfg_path)
-    cfg = load_yaml(resolved_cfg_path)
+    cfg = load_resolved_config(resolved_cfg_path)
 
     # Derive run_dir from the location of the resolved config (prep wrote it)
     run_dir = os.path.dirname(resolved_cfg_path)

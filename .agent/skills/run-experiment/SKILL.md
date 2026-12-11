@@ -15,8 +15,8 @@ python tools/run_experiment.py runs/<name>/resolved_config.yaml
 Outputs: `runs/<name>/output/mixtest_1d_his.nc`, `logs/simulation.log`, `logs/status.yaml`.
 
 ## Sweep
-1. Copy a template (`templates/k-e_sweep.yaml`, `templates/gen_sweep.yaml`) to `sweeps/<name>.yaml`; set `parameters` (dotted keys, e.g. `structure.c4: [0.6, 1.4]`), `run_name_template`, `output_dir`.
-2. `python tools/prep_sweep.py sweeps/<name>.yaml`
+1. Author `sweeps/<name>/sweep.yaml` directly (copy an existing one, e.g. `sweeps/pilot_str_a/sweep.yaml`, as a starting point); set `parameters` (dotted keys, e.g. `structure.c4: [0.6, 1.4]`), `run_name_template`, `output_dir` (`sweeps/<name>`).
+2. `python tools/prep_sweep.py sweeps/<name>/sweep.yaml`
 3. `python tools/run_sweep.py sweeps/<name>/manifest.yaml` (skips runs marked `done`).
 
 Specialized sweep generators also live in `tools/prep_*_sweep.py`.

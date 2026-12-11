@@ -4,19 +4,17 @@ tools/prep_floating_foundation_sweeps.py
 
 Prepare the three floating-foundation (spar vs. semisubmersible) parameter
 sweeps anchored to Norkyst wind-farm parameters:
-  - templates/floating_pilot_stra_sweep.yaml  -> sweeps/floating_pilot_stra
-  - templates/floating_uniform_sweep.yaml     -> sweeps/floating_uniform
-  - templates/floating_shear_sweep.yaml       -> sweeps/floating_shear
+  - sweeps/floating_pilot_stra/sweep.yaml
+  - sweeps/floating_uniform/sweep.yaml
+  - sweeps/floating_shear/sweep.yaml
 
 Usage:
     python tools/prep_floating_foundation_sweeps.py --all
-    python tools/prep_floating_foundation_sweeps.py templates/floating_uniform_sweep.yaml
+    python tools/prep_floating_foundation_sweeps.py sweeps/floating_uniform/sweep.yaml
 """
 
 import argparse
-import filecmp
 import os
-import shutil
 import sys
 import numpy as np
 import yaml
@@ -28,11 +26,9 @@ if ROOT_DIR not in sys.path:
 if THIS_DIR not in sys.path:
     sys.path.insert(0, THIS_DIR)
 
-from utils.utils import (
-    ensure_dir,
-    compute_depths,
-    partial_depth_power_estimate,
-)
+from utils.io import ensure_dir
+from utils.grid import compute_depths
+from utils.theory import partial_depth_power_estimate
 from prep_experiment import prepare_run_from_resolved, deep_merge
 from prep_sweep import (
     cartesian_dict,
@@ -41,10 +37,10 @@ from prep_sweep import (
     write_manifest_csv,
 )
 
-DEFAULT_TEMPLATES = [
-    "templates/floating_pilot_stra_sweep.yaml",
-    "templates/floating_uniform_sweep.yaml",
-    "templates/floating_shear_sweep.yaml",
+DEFAULT_SWEEPS = [
+    "sweeps/floating_pilot_stra/sweep.yaml",
+    "sweeps/floating_uniform/sweep.yaml",
+    "sweeps/floating_shear/sweep.yaml",
 ]
 
 
@@ -350,9 +346,9 @@ def build_shear_factorial(sdef: dict, base: dict) -> list:
     return rows
 
 
-def prepare_sweep(template_path: str) -> str:
-    abs_template = os.path.abspath(template_path)
-    with open(abs_template, "r") as f:
+def prepare_sweep(sweep_path: str) -> str:
+    abs_sweep_path = os.path.abspath(sweep_path)
+    with open(abs_sweep_path, "r") as f:
         sweep = yaml.safe_load(f)
 
     sdef = sweep["sweep"]
@@ -360,10 +356,6 @@ def prepare_sweep(template_path: str) -> str:
     kind = sdef["kind"]
     out_dir = os.path.join(ROOT_DIR, sdef["output_dir"])
     ensure_dir(out_dir)
-
-    dst_yaml = os.path.join(out_dir, "sweep.yaml")
-    if not (os.path.exists(dst_yaml) and filecmp.cmp(abs_template, dst_yaml, shallow=False)):
-        shutil.copy2(abs_template, dst_yaml)
 
     base = _load_merged_base(sdef)
     if kind == "pilot_stra":
@@ -385,11 +377,11 @@ def prepare_sweep(template_path: str) -> str:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("templates", nargs="*", help="Sweep YAML template(s)")
+    parser.add_argument("sweeps", nargs="*", help="Sweep YAML file(s) (sweeps/<id>/sweep.yaml)")
     parser.add_argument("--all", action="store_true", help="Prepare all 3 floating-foundation sweeps")
     args = parser.parse_args()
 
-    targets = DEFAULT_TEMPLATES if (args.all or not args.templates) else args.templates
+    targets = DEFAULT_SWEEPS if (args.all or not args.sweeps) else args.sweeps
     for t in targets:
         prepare_sweep(t)
 

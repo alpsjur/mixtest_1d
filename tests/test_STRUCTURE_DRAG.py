@@ -7,7 +7,7 @@ ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, ".."))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from utils.utils import open_roms_dataset
+from utils.io import open_roms_dataset
 
 
 def analytical_u(F, str_a, Cd, t):
