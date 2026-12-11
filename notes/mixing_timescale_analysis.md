@@ -51,7 +51,7 @@ The velocity profile is set using the `bodyforce.mode: uniform` setup in the con
 ## 3. Pilot Comparison: Realistic vs. 100× Scaled `str_a`
 **Goal**: Test if we can use a scaled `str_a` to speed up convergence and use less computational resources.
 
-**Outcome**: Once scaled with the dimensionless time, the PEA curves agree well. Thus, we can use a scaled `str_a`. 
+**Outcome**: Once scaled with the dimensionless time, the PEA curves agree well. Thus, we can use a scaled `str_a`. Note that for realistic `str_a`, the curve is actually closer to a linear fit. This means that our scaling might actually be even better for realistic values than what we see in the following analysis.
 
 Template: `sweeps/pilot_str_a/sweep.yaml` (`H0 = 150 m`, `temp_zt = 45 m`, `temp_dT = 10 °C`, `CD = 0.63`, `c4 = 0.45`, `U0 = 0.2 m/s`, `2` runs).
 
@@ -136,7 +136,7 @@ Fit RMSE = `0.00967` (`0.338%` relative RMSE). Rescaling dimensionless time by `
 | `L = sqrt(z_t · (H0 − z_t))` | `2.8263 ± 0.4397` (**0.1556**) | `2.8256 ± 0.4434` (**0.1569**) |
 | `L = sqrt(z_t · (H0 − z_t))` + `A(c4)` | `1.0276 ± 0.0955` (**0.0930**) | `1.0231 ± 0.0888` (**0.0868**) |
 
-All three rows now use the same `phi* < 0.01` mixing-completion threshold (Section 1). Combining the pycnocline length scale with `A(c4)` reduces the spread in dimensionless mixing-completion time by **~2.3–2.4×** relative to `L = H0` (from `CV ≈ 0.21–0.22` to `≈ 0.09`).
+All three rows use the same `phi* < 0.01` mixing-completion threshold (Section 1). Combining the pycnocline length scale with `A(c4)` reduces the spread in dimensionless mixing-completion time by **~2.3–2.4×** relative to `L = H0` (from `CV ≈ 0.21–0.22` to `≈ 0.09`).
 
 Fitting the simple linear shape function `S(x) = clip(1 − 0.99·x, 0, 1)` (no free parameters; slope `1 − 0.01` for consistency with the `phi* < 0.01` threshold; `x = t* / A(c4)`) against the binned ensemble mean across all 152 completed runs gives `RMSE = 0.0142` (`1.42%`), and validating `predict_phi()` against all 152 time series gives:
 - Relative RMSE: mean `1.35%`, median `1.03%`, max `5.26%`
