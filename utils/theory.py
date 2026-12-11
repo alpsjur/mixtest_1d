@@ -22,10 +22,8 @@ def analytic_mixing_timescale(cfg: dict) -> dict:
           BFRC_CD * (U0 - u_inf) = 0.5 * CD * str_a * u_inf^2
       - mode == "force":
           F_U - BFRC_CD * u_inf = 0.5 * CD * str_a * u_inf^2
-      - legacy (no mode, BFRC_U in 1e-7 m/s2):
-          u_inf = sqrt(2 * BFRC_U / (CD * str_a))
 
-    This requires V0 == 0 (or F_V/BFRC_V == 0) and str_a active over the
+    This requires V0 == 0 (or F_V == 0) and str_a active over the
     full depth (structure.depth_zero_below >= grid.H0), since
     P_str = rho0 * H * P_d assumes P_d is depth-uniform.
 
@@ -42,8 +40,8 @@ def analytic_mixing_timescale(cfg: dict) -> dict:
     ----------
     cfg : dict
         Resolved (or about-to-be-resolved) run config, with at least
-        structure.{CD,str_a,depth_zero_below}, bodyforce.{BFRC_U,BFRC_V},
-        grid.H0, initial.temp_dT.
+        structure.{CD,str_a,depth_zero_below}, bodyforce.{mode,U0,V0,BFRC_CD}
+        (or F_U/F_V in force mode), grid.H0, initial.temp_dT.
 
     Returns
     -------
@@ -108,16 +106,6 @@ def analytic_mixing_timescale(cfg: dict) -> dict:
         if F_U <= 0.0:
             raise ValueError("analytic_mixing_timescale requires F_U > 0 in force mode.")
         u_inf = (2.0 * F_U) / (BFRC_CD + np.sqrt(BFRC_CD ** 2 + 4.0 * a * F_U))
-    elif "BFRC_U" in bf:
-        BFRC_U = float(bf["BFRC_U"]) * 1e-7  # legacy config stores e-7 m/s2
-        BFRC_V = float(bf.get("BFRC_V", 0.0)) * 1e-7
-        if abs(BFRC_V) > 0.0:
-            raise ValueError(
-                "analytic_mixing_timescale assumes BFRC_V == 0 (simple 1D force/"
-                "drag balance). For BFRC_V != 0, estimate tau_mix from a model "
-                "run instead (compute_Pstr + compute_phi)."
-            )
-        u_inf = np.sqrt(2.0 * BFRC_U / (CD * str_a))
     else:
         raise ValueError(
             f"analytic_mixing_timescale does not support bodyforce.mode={mode!r}."

@@ -1,8 +1,7 @@
 # Index: structure-induced mixing exploration notes
 
-Previous notes from the earlier `bodyforce.BFRC_U` setup have been archived in
-`notes/archive/`. New analyses using the current `bodyforce.mode: uniform`
-setup and realistic `str_a` anchors are indexed below.
+Analyses using the `bodyforce.mode: uniform` / `profile` setup and realistic
+`str_a` anchors are indexed below.
 
 - **`mixing_timescale_analysis.md`** — independent rebuild of the Carpenter et
   al. (2016) dimensional-scaling analysis under `bodyforce.mode: uniform`:

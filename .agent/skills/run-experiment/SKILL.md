@@ -22,7 +22,7 @@ Outputs: `runs/<name>/output/mixtest_1d_his.nc`, `logs/simulation.log`, `logs/st
 Specialized sweep generators also live in `tools/prep_*_sweep.py`.
 
 ## Moving/copying the repo
-`resolved_config.yaml` and sweep manifests store paths relative to the repo root, so runs/sweeps keep working after the whole tree is moved/copied (e.g. onto lustre) -- no action needed for new runs. For runs/manifests prepared before this convention (absolute paths baked in), run `python tools/migrate_paths.py` (dry run) / `--apply` to fix them up and regenerate the affected `.in` files.
+`resolved_config.yaml` and sweep manifests store paths relative to the repo root, so runs/sweeps keep working after the whole tree is moved/copied (e.g. onto lustre).
 
 ## Notes
 - Never hand-edit generated `.in` files; change config or `templates/mixtest_1d.in.j2`.

@@ -42,18 +42,20 @@ mixtest_1d/
 │   ├── make_frc.py            # Generate the ROMS forcing NetCDF
 │   ├── prep_sweep.py          # Prepare a cartesian parameter sweep
 │   ├── run_sweep.py           # Execute all runs in a prepared sweep
-│   ├── migrate_paths.py       # One-off: fix up runs/sweeps after moving the repo
-│   └── prep_*_sweep.py        # Specialized sweep generators (mixing-timescale, floating foundation, ...)
+│   └── prep_*_sweep*.py       # Specialized sweep generators (pycnocline zt, floating foundations)
 ├── analysis/
 │   ├── mixing_timescale.py            # Mixing-timescale collapse/sensitivity analysis
 │   ├── predict_pea.py                 # Predictive phi(t) model fit across sweeps
-│   └── floating_foundation_analysis.py  # Spar/semisub floating-foundation sweeps
+│   ├── floating_foundation_analysis.py  # Spar/semisub floating-foundation sweeps
+│   ├── plot_setup_schematic.py        # Model-setup velocity/stratification schematic
+│   └── norkyst_params.py              # Recompute Norkyst 6-farm parameter-range table
 ├── tests/
 │   ├── run_tests.py           # Test runner (auto-discovers test_*.py)
 │   ├── test_UV_BODYFORCE.py   # Validates body-force driven acceleration
+│   ├── test_UV_BODYFORCE_PROFILE.py  # Validates depth-dependent body-force profile
 │   ├── test_STRUCTURE_DRAG.py # Validates quadratic structure drag
 │   ├── test_STRUCTURE_RAMP.py # Validates cosine ramp-up of structure drag (STR_RAMP)
-│   └── test_STRUCTURE_PRODUCTION.py          # Validates TKE production by structures
+│   ├── test_STRUCTURE_PRODUCTION.py          # Validates TKE production by structures
 │   └── test_STRUCTURE_PRODUCTION_PARTIAL.py  # Validates TKE production by floating structures
 ├── utils/                     # Shared, run-agnostic foundation, split by topic
 │   ├── io.py                  # YAML/dataset I/O, path portability helpers
@@ -74,7 +76,7 @@ mixtest_1d/
 
 ```bash
 conda env create -f environment.yml
-conda activate mixtest_1d   # or whatever name is in the yml
+conda activate roms
 ```
 
 ### 2. ROMS executable

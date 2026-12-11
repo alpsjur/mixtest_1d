@@ -4,9 +4,8 @@
 simulation-output diagnostics (diagnostics.py), and pre-run analytic
 estimators (theory.py).
 
-Re-exports the public API of all submodules so existing
-``from utils.utils import x`` call sites keep working during the
-transition to ``from utils.<module> import x``.
+Re-exports the public API of all submodules (prefer importing directly
+from ``utils.<module>``).
 """
 from utils.constants import G, RHO0, R0, TCOEF
 from utils.grid import (

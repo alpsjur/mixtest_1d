@@ -2,23 +2,17 @@
 """
 tools/prep_pycnocline_zt_sweep.py
 
-Prepare the pycnocline-length-scale test sweep (see
-templates/archive/pycnocline_zt_sweep.yaml and
-notes/mixing_timescale_analysis.md section 4.5/6): varies initial.temp_zt
-independently of grid.H0 via explicit (H0, temp_zt) pairs, crossed with
-structure.c4, to test whether L = sqrt(z_t*(H0-z_t)) collapses the
-dimensionless mixing time over a wider range than the original zt=40-fixed,
-H0={75,150} test.
+Prepare mixing-timescale sweeps with explicit (H0, temp_zt) pairs (see
+notes/mixing_timescale_analysis.md): varies initial.temp_zt independently of
+grid.H0 via sweep.pairs x cartesian(sweep.parameters) so that invalid
+combinations where the thermocline sits too close to a boundary are avoided.
 
-This mirrors tools/prep_mixing_timescale_sweep.py's NTIMES-derivation
-logic (each run gets NTIMES ~= ntimes_margin * tau_mix_theory / DT), but
-combos are built from sweep.pairs x cartesian(sweep.parameters) instead of
-a single cartesian product over all parameters -- a full cartesian product
-over H0 and temp_zt would include invalid combinations where the
-thermocline sits too close to a boundary.
+Each run's NTIMES and NHIS are derived from analytic_mixing_timescale() so
+that NTIMES ~= ntimes_margin * tau_mix_theory / DT while keeping the total
+number of history frames <= ~target_frames.
 
 Usage:
-    python tools/prep_pycnocline_zt_sweep.py <sweep_id>/sweep.yaml
+    python tools/prep_pycnocline_zt_sweep.py sweeps/<sweep_id>/sweep.yaml
 """
 
 import os
@@ -77,7 +71,10 @@ def main():
     import numpy as np  # noqa: F401
     globals()["np"] = np
 
-    sweep_path = sys.argv[1] if len(sys.argv) > 1 else "templates/archive/pycnocline_zt_sweep.yaml"
+    if len(sys.argv) < 2:
+        print("Usage: python tools/prep_pycnocline_zt_sweep.py sweeps/<sweep_id>/sweep.yaml")
+        sys.exit(1)
+    sweep_path = sys.argv[1]
     with open(sweep_path, "r") as f:
         sweep = yaml.safe_load(f)
 

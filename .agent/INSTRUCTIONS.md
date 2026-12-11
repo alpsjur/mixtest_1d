@@ -4,7 +4,7 @@ Idealized 1D ROMS application (`mixtest_1d`) for testing turbulence closures (GL
 
 ## Setup and running
 - Environment: `conda env create -f environment.yml`, then `conda activate roms` (or `mamba`). Add new Python dependencies to `environment.yml`.
-- Run all scripts from the repository root (e.g., `python tools/prep_experiment.py ...`, `python tests/run_tests.py`, `python analysis/wrapper.py ...`).
+- Run all scripts from the repository root (e.g., `python tools/prep_experiment.py ...`, `python tests/run_tests.py`, `python analysis/mixing_timescale.py ...`).
 - The compiled ROMS executable is expected at `roms-related/romsS` (built from the `velocity-shear-bodyforce` branch of `../roms` via `roms-related/build_roms.sh`). Do not modify `roms-related/romsS` unless intentionally rebuilding ROMS.
 
 ## Architecture
