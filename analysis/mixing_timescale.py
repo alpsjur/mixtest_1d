@@ -247,7 +247,8 @@ def plot_sensitivity(manifest_path: str, ax=None, plateau_frac: float = 0.5, len
     return ax
 
 
-def plot_collapse(manifest_path: str, ax=None, plateau_frac: float = 0.5, length_scale: str = "H0"):
+def plot_collapse(manifest_path: str, ax=None, plateau_frac: float = 0.5, length_scale: str = "H0",
+                   legend_max_runs: int = 12):
     """
     Plot phi_star(t_star) for every completed run in a sweep manifest onto
     one axis, to check for the Carpenter-et-al.-style collapse. Adds a
@@ -259,6 +260,16 @@ def plot_collapse(manifest_path: str, ax=None, plateau_frac: float = 0.5, length
     pycnocline_length_scale() instead -- found empirically to give a much
     tighter collapse when grid.H0 varies at fixed initial.temp_zt (see
     notes/mixing_timescale_analysis.md).
+
+    Where the manifest sweeps structure.c4 (the main driver of diverging
+    mixing behaviour, see notes/mixing_timescale_analysis.md), lines are
+    drawn and colored in c4 order -- color encodes the c4 *value* (not
+    plot order), via a colorbar, so the same c4 always gets the same
+    color regardless of sweep size or manifest ordering.
+
+    A per-run legend is only drawn when at most `legend_max_runs` runs are
+    plotted; beyond that it becomes unreadable clutter, so it is dropped
+    in favor of the c4 colorbar (or omitted entirely if c4 wasn't swept).
     """
     import matplotlib.pyplot as plt
     try:
@@ -270,11 +281,29 @@ def plot_collapse(manifest_path: str, ax=None, plateau_frac: float = 0.5, length
     manifest = load_yaml(manifest_path)
     runs = manifest.get("runs", [])
 
+    def _c4_of(r):
+        v = r.get("params", {}).get("structure.c4")
+        return float(v) if v is not None else None
+
+    c4_vals = [_c4_of(r) for r in runs]
+    have_c4 = any(v is not None for v in c4_vals)
+    if have_c4:
+        order = sorted(
+            range(len(runs)),
+            key=lambda i: (c4_vals[i] is None, c4_vals[i] if c4_vals[i] is not None else 0.0),
+        )
+        runs = [runs[i] for i in order]
+        c4_vals = [c4_vals[i] for i in order]
+        valid_c4 = [v for v in c4_vals if v is not None]
+        norm = plt.Normalize(vmin=min(valid_c4), vmax=max(valid_c4)) if max(valid_c4) > min(valid_c4) else None
+    else:
+        norm = None
+
     if ax is None:
         _, ax = plt.subplots(figsize=(7, 5))
 
     n_plotted = 0
-    for r in runs:
+    for i, r in enumerate(runs):
         resolved_config = resolve_repo_path(r["resolved_config"], ROOT_DIR)
         if not os.path.isfile(resolved_config):
             continue
@@ -283,14 +312,18 @@ def plot_collapse(manifest_path: str, ax=None, plateau_frac: float = 0.5, length
         except Exception as e:
             print(f"Skipping {r.get('run_name')}: {e}")
             continue
+        if have_c4 and c4_vals[i] is not None and norm is not None:
+            color = cmap(norm(c4_vals[i]))
+        else:
+            color = cmap(n_plotted / max(len(runs) - 1, 1))
         ax.plot(
             result["t_star"], result["phi_star"],
             label=r.get("run_name"),
-            color=cmap(n_plotted / max(len(runs) - 1, 1)),
+            color=color,
         )
         n_plotted += 1
 
-    ax.axvline(1.0, color="k", linestyle="--", linewidth=1, label=r"$t^*=1$")
+    line_tstar = ax.axvline(1.0, color="k", linestyle="--", linewidth=1, label=r"$t^*=1$")
     ax.axhline(0.0, color="k", linestyle=":", linewidth=1)
     if length_scale == "H0":
         ax.set_xlabel(r"$t^* = t\,P_{str}/(g\,\Delta\rho\,H_0^2)$")
@@ -301,7 +334,19 @@ def plot_collapse(manifest_path: str, ax=None, plateau_frac: float = 0.5, length
     ax.set_ylabel(r"$\phi(t)/\phi(0)$")
     ax.set_title(f"Mixing timescale collapse (L={length_scale})")
     ax.grid(True, alpha=0.3)
-    ax.legend(fontsize=7, loc="best")
+
+    if n_plotted <= legend_max_runs:
+        ax.legend(fontsize=7, loc="best")
+    else:
+        # Too many runs for a per-run legend to be readable -- keep only
+        # the t*=1 reference, and use a colorbar to show the c4 mapping
+        # instead (if c4 was swept).
+        ax.legend(handles=[line_tstar], fontsize=7, loc="best")
+        if have_c4 and norm is not None:
+            sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
+            sm.set_array([])
+            cbar = ax.figure.colorbar(sm, ax=ax, pad=0.02)
+            cbar.set_label("structure.c4")
     return ax
 
 

@@ -732,9 +732,10 @@ def analyze_uniform(manifest_path: str = "sweeps/floating_uniform/manifest.yaml"
 
 
 def _plot_vertical_mechanism(ts_store: dict) -> None:
-    """Plot vertical profiles of density anomaly, TKE, and AKt at day 15 for zt=20m vs zt=50m."""
+    """Plot vertical profiles of density anomaly, velocity speed, buoyancy
+    frequency N^2, TKE, and AKt at day 15 for zt=20m vs zt=50m."""
     dT_sel, u0_sel = 6.0, 0.25
-    fig, axes = plt.subplots(2, 3, figsize=(12.8, 7.6), sharey=True, constrained_layout=True)
+    fig, axes = plt.subplots(2, 5, figsize=(19.0, 7.6), sharey=True, constrained_layout=True)
 
     for row_i, zt in enumerate([20.0, 50.0]):
         for fnd in ["wakeref", "spar", "semisub"]:
@@ -751,6 +752,22 @@ def _plot_vertical_mechanism(ts_store: dict) -> None:
                 rho_0 = ds["rho"].isel(ocean_time=0).mean(dim=("eta_rho", "xi_rho")).values
                 tke_15 = ds["tke"].isel(ocean_time=t_idx).mean(dim=("eta_rho", "xi_rho")).values
                 akt_15 = ds["AKt"].isel(ocean_time=t_idx).mean(dim=("eta_rho", "xi_rho")).values
+
+                # Velocity speed at rho points (u, v interpolated from their
+                # native staggered points), day 15.
+                u_r = grid.interp(ds["u"].isel(ocean_time=t_idx), "X")
+                v_r = grid.interp(ds["v"].isel(ocean_time=t_idx), "Y")
+                speed_15 = np.hypot(u_r, v_r).mean(dim=("eta_rho", "xi_rho")).values
+
+                # Buoyancy frequency N^2 = -(g/rho0) * d(rho)/dz, on w-points
+                # (same convention as the Richardson-number definition used
+                # for the Norkyst analysis, see structure-mixing-norkyst-
+                # analysis's metrics skill): negative rho gradient (density
+                # increasing downward) -> N^2 > 0 (stable stratification).
+                rho_z15 = ds["rho"].isel(ocean_time=t_idx)
+                dz_rho_w = grid.diff(ds["z_rho"], "Z", padding="extend")
+                drho_w = grid.diff(rho_z15, "Z", padding="extend")
+                n2_15 = (-G / RHO0 * drho_w / dz_rho_w).mean(dim=("eta_rho", "xi_rho")).values
             finally:
                 ds.close()
 
@@ -760,10 +777,12 @@ def _plot_vertical_mechanism(ts_store: dict) -> None:
             if fnd == "wakeref":
                 axes[row_i, 0].plot(rho_0, z_r, color="black", ls=":", lw=1.2, label="Initial (day 0)")
             axes[row_i, 0].plot(rho_15, z_r, color=col, ls=ls, lw=lw, label=FOUNDATION_LABELS[fnd])
-            axes[row_i, 1].plot(tke_15, z_w, color=col, ls=ls, lw=lw, label=FOUNDATION_LABELS[fnd])
-            axes[row_i, 2].plot(akt_15, z_w, color=col, ls=ls, lw=lw, label=FOUNDATION_LABELS[fnd])
+            axes[row_i, 1].plot(speed_15, z_r, color=col, ls=ls, lw=lw, label=FOUNDATION_LABELS[fnd])
+            axes[row_i, 2].plot(n2_15, z_w, color=col, ls=ls, lw=lw, label=FOUNDATION_LABELS[fnd])
+            axes[row_i, 3].plot(tke_15, z_w, color=col, ls=ls, lw=lw, label=FOUNDATION_LABELS[fnd])
+            axes[row_i, 4].plot(akt_15, z_w, color=col, ls=ls, lw=lw, label=FOUNDATION_LABELS[fnd])
 
-        for col_j in range(3):
+        for col_j in range(5):
             ax = axes[row_i, col_j]
             ax.axhline(25.0, color=FOUNDATION_COLORS["semisub"], ls=":", lw=1.1, alpha=0.75)
             ax.axhline(130.0, color=FOUNDATION_COLORS["spar"], ls=":", lw=1.1, alpha=0.75)
@@ -773,19 +792,24 @@ def _plot_vertical_mechanism(ts_store: dict) -> None:
                 ax.set_ylabel("Depth (m)")
 
         axes[row_i, 0].set_title(f"Density Anomaly at Day 15 ($z_t = {zt:.0f}$ m)", fontsize=10, fontweight="bold")
-        axes[row_i, 1].set_title(f"TKE Profile at Day 15 ($z_t = {zt:.0f}$ m)", fontsize=10, fontweight="bold")
-        axes[row_i, 2].set_title(f"Eddy Diffusivity $AK_t$ at Day 15 ($z_t = {zt:.0f}$ m)", fontsize=10, fontweight="bold")
-        axes[row_i, 1].set_xscale("log")
-        axes[row_i, 2].set_xscale("log")
-        axes[row_i, 1].set_xlim(5e-9, 2e-3)
-        axes[row_i, 2].set_xlim(5e-7, 2e-1)
+        axes[row_i, 1].set_title(f"Velocity (Speed/Shear) at Day 15 ($z_t = {zt:.0f}$ m)", fontsize=10, fontweight="bold")
+        axes[row_i, 2].set_title(f"Buoyancy Frequency $N^2$ at Day 15 ($z_t = {zt:.0f}$ m)", fontsize=10, fontweight="bold")
+        axes[row_i, 3].set_title(f"TKE Profile at Day 15 ($z_t = {zt:.0f}$ m)", fontsize=10, fontweight="bold")
+        axes[row_i, 4].set_title(f"Eddy Diffusivity $AK_t$ at Day 15 ($z_t = {zt:.0f}$ m)", fontsize=10, fontweight="bold")
+        axes[row_i, 3].set_xscale("log")
+        axes[row_i, 4].set_xscale("log")
+        axes[row_i, 3].set_xlim(5e-9, 2e-3)
+        axes[row_i, 4].set_xlim(5e-7, 2e-1)
+        axes[row_i, 2].axvline(0.0, color="k", lw=0.8, alpha=0.5)
 
     axes[0, 0].invert_yaxis()
     axes[0, 0].set_ylim(160.0, 0.0)
     axes[0, 0].legend(fontsize=8.0, loc="lower left")
     axes[1, 0].set_xlabel(r"$\rho - 1000$ (kg m$^{-3}$)")
-    axes[1, 1].set_xlabel(r"TKE $k$ (m$^2$ s$^{-2}$)")
-    axes[1, 2].set_xlabel(r"$AK_t$ (m$^2$ s$^{-1}$)")
+    axes[1, 1].set_xlabel(r"Speed (m s$^{-1}$)")
+    axes[1, 2].set_xlabel(r"$N^2$ (s$^{-2}$)")
+    axes[1, 3].set_xlabel(r"TKE $k$ (m$^2$ s$^{-2}$)")
+    axes[1, 4].set_xlabel(r"$AK_t$ (m$^2$ s$^{-1}$)")
 
     fig.suptitle(
         r"Vertical Mechanism Comparison at Day 15 ($\Delta\rho = 1.05$ kg m$^{-3}$, $U_0 = 0.25$ m s$^{-1}$; dotted lines = 25 m & 130 m drafts)",

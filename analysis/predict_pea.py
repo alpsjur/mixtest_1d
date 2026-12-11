@@ -11,8 +11,8 @@ STRUCTURE_MIXING/GLS parameters, combining:
      H0/z_t geometry dependence far better than the raw water-column depth
      H0 used in Carpenter et al.'s original formula).
   2. A(c4): an empirical closure-efficiency correction factor, fit to the
-     combined c4_fine_sweep (7 points, c4 in [0.10, 1.00]) and
-     c4_near_c1_sweep (7 points, c4 in [0.875, 1.00], x 2 H0 x 2 z_t) data.
+     sweeps/c4_scaling sweep (22 runs: 11 c4 values in [0.10, 1.00], most
+     densely sampled near c4 -> GLS.C1, x 2 (H0, z_t) pairs).
      A(c4) is well described by a smooth quadratic base plus a steeply
      rising term that only matters as c4 -> GLS.C1:
 
@@ -26,12 +26,14 @@ STRUCTURE_MIXING/GLS parameters, combining:
      "low-c4"/"near-c1" piecewise functions are needed; one continuous fit
      suffices given fine enough sampling near c4 = C1.
   3. S(x): a universal dimensionless shape function for phi_star(t_star),
-     fit once across ALL 74 regenerated runs (4 sweeps): phi_star, as a
-     function of x = t_star / t_star_mix(c4), collapses onto a single
-     curve to ~1-2% (the per-run scatter at fixed x), confirming a genuine
-     *shape* collapse -- not just a completion-*time* collapse. S(x) is
-     modeled as the complementary regularized incomplete Beta function
-     (the survival function of a Beta(a,b) distribution on [0,1]):
+     fit once across all 152 completed runs in sweeps/{pilot_str_a,
+     dimensional_scaling, c4_scaling} (ALL_SWEEP_MANIFESTS, 3 sweeps):
+     phi_star, as a function of x = t_star / t_star_mix(c4), collapses
+     onto a single curve to ~1-2% (the per-run scatter at fixed x),
+     confirming a genuine *shape* collapse -- not just a completion-*time*
+     collapse. S(x) is modeled as the complementary regularized incomplete
+     Beta function (the survival function of a Beta(a,b) distribution on
+     [0,1]):
 
          S(x) = 1 - I_x(a, b),   x in [0,1];   S(x) = 0 for x > 1
 
@@ -48,7 +50,7 @@ Usage:
     # Refit A(c4) and S(x) from the regenerated sweeps and print parameters:
     python analysis/predict_pea.py --fit
 
-    # Validate predict_phi() against every completed run across all 4 sweeps
+    # Validate predict_phi() against every completed run across all 3 sweeps
     # (reports per-run and overall RMSE/R^2, saves a comparison figure):
     python analysis/predict_pea.py --validate
 """
@@ -323,7 +325,7 @@ def main():
     args = parser.parse_args()
 
     if args.fit:
-        print("=== Fitting A(c4) (c4_fine + c4_near_c1 sweeps) ===")
+        print("=== Fitting A(c4) (sweeps/c4_scaling) ===")
         A_fit = fit_A_c4()
         print(f"a0={A_fit['a0']:.6f} a1={A_fit['a1']:.6f} a2={A_fit['a2']:.6f} "
               f"a3={A_fit['a3']:.6f} n={A_fit['n']:.6f}")
@@ -331,7 +333,7 @@ def main():
         for c4, a, s in zip(A_fit["c4_vals"], A_fit["A_vals"], A_fit["A_std"]):
             print(f"  c4={c4:.3f}  A_data={a:.4f}  std={s:.4f}  A_model={A_c4_model(c4, *[A_fit[k] for k in ('a0','a1','a2','a3','n')]):.4f}")
 
-        print("\n=== Fitting universal shape function S(x) (all 4 sweeps) ===")
+        print("\n=== Fitting universal shape function S(x) (all 3 sweeps) ===")
         S_fit = fit_shape_function()
         print(f"a={S_fit['a']:.6f} b={S_fit['b']:.6f}")
         print(f"RMSE={S_fit['rmse']:.5f} (linear-ramp RMSE for comparison: {S_fit['linear_ramp_rmse']:.5f})")
