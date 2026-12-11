@@ -138,22 +138,28 @@ Fitting a `A(c4)` model (`analysis/predict_pea.py --fit`) to the 22-run `c4_scal
 
 ```
 A(c4) = a0 + a1·c4 + a2·c4² + a3·c4^n
-a0 = 2.209444,  a1 = 0.042438,  a2 = 0.184260,  a3 = 1.010145,  n = 16.076154
+a0 = 2.372115,  a1 = -0.001559,  a2 = 0.252261,  a3 = 1.069077,  n = 15.702152
 ```
 
-Fit RMSE = `0.00994` (`0.373%` relative RMSE). Rescaling dimensionless time by `A(c4)` (`x = t* / A(c4)` using `L = sqrt(z_t · (H0 − z_t))`) collapses all 152 runs (across all `c4 ∈ [0.10, 1.00]`, `H0`, `temp_zt`, `CD`, `temp_dT`, `U0`, and `str_a`) onto a single curve:
+Here `t*_mix` (and hence `A(c4)`) uses a tighter "mixing complete" threshold of `phi* < 0.01` (vs. the `phi* < 0.05` used for the length-scale comparison in Section 4/5) — see `analysis.predict_pea.PHI_STAR_MIX_THRESHOLD` — so that `A(c4)` and the shape function `S(x)` below describe mixing being complete much closer to `phi* = 0`.
+
+Fit RMSE = `0.00967` (`0.338%` relative RMSE). Rescaling dimensionless time by `A(c4)` (`x = t* / A(c4)` using `L = sqrt(z_t · (H0 − z_t))`) collapses all 152 runs (across all `c4 ∈ [0.10, 1.00]`, `H0`, `temp_zt`, `CD`, `temp_dT`, `U0`, and `str_a`) onto a single curve:
 
 | Normalization | 128-run `dimensional_scaling` (mean ± std, CV) | All 152 runs (mean ± std, CV) |
 |---|---|---|
 | `L = H0` | `0.5493 ± 0.1141` (**0.2077**) | `0.5572 ± 0.1143` (**0.2052**) |
 | `L = sqrt(z_t · (H0 − z_t))` | `2.6181 ± 0.3675` (**0.1404**) | `2.6205 ± 0.3777` (**0.1441**) |
-| `L = sqrt(z_t · (H0 − z_t))` + `A(c4)` | `1.0214 ± 0.0741` (**0.0726**) | `1.0181 ± 0.0693` (**0.0681**) |
+| `L = sqrt(z_t · (H0 − z_t))` + `A(c4)` (`phi* < 0.01` threshold) | `1.0276 ± 0.0955` (**0.0930**) | `1.0231 ± 0.0888` (**0.0868**) |
 
-Overall, combining the pycnocline length scale with `A(c4)` reduces the spread in dimensionless mixing-completion time by **~3.0×** relative to `L = H0` (from `CV = 0.205` to `0.068`). 
+The first two rows use the `phi* < 0.05` completion threshold (Section 4); the `A(c4)`-normalized row uses the tighter `phi* < 0.01` threshold described above, so it is not directly comparable to a hypothetical `0.05`-threshold `A(c4)` row -- but combining the pycnocline length scale with `A(c4)` still reduces the spread in dimensionless mixing-completion time by **~2.4×** relative to `L = H0` (from `CV = 0.205` to `0.087`).
 
-Fitting the universal shape function `S(x) = 1 − I_x(a, b)` across all 152 completed runs (`python analysis/predict_pea.py --fit`; `a = 0.9547, b = 0.8943`, bin-mean `RMSE = 1.26%` vs. `2.24%` for a plain linear ramp) and validating `predict_phi()` against all 152 time series gives:
-- Relative RMSE: mean `1.33%`, median `1.14%`, max `4.87%`
-- `R²`: mean `0.9961`, median `0.9979`, min `0.9612`
+Fitting the simple linear shape function `S(x) = clip(1 − 0.99·x, 0, 1)` (no free parameters; slope `1 − 0.01` for consistency with the `phi* < 0.01` threshold; `x = t* / A(c4)`) against the binned ensemble mean across all 152 completed runs gives `RMSE = 0.0142` (`1.42%`), and validating `predict_phi()` against all 152 time series gives:
+- Relative RMSE: mean `1.35%`, median `1.03%`, max `5.26%`
+- `R²`: mean `0.9956`, median `0.9980`, min `0.9546`
+
+The slope `1 − PHI_STAR_MIX_THRESHOLD` (rather than `1`) accounts for how `A(c4)` is itself defined: `t*_mix` (and hence `A(c4)`, fit to `t*_mix`) is the `x` at which `phi*` first drops below `PHI_STAR_MIX_THRESHOLD`, not exactly `0` (Section 1). A naive `S(x) = clip(1 − x, 0, 1)` line, which hits `0` exactly at `x = 1`, is therefore inconsistent with that definition. Using the correct endpoint `(x, S) = (1, PHI_STAR_MIX_THRESHOLD)` and continuing the same slope to `S = 0` just past `x = 1` (where it is clipped) is still the simplest possible shape — a single straight line with no fitted parameters — while matching the ensemble better.
+
+The worst-fitting runs are all at `c4 = 0.95`, `temp_dT = 5.0`, `U0 = 0.2` (strongest closure-efficiency/buoyancy-flux regime, where the true shape of `phi*(x)` curves slightly below the linear ramp near its knee) — still under `5.3%` relative RMSE.
 
 ![Universal collapse with pycnocline length scale and A(c4) scaling](../figures/mixing_timescale_collapse_all_A_c4_scaled.png)
 

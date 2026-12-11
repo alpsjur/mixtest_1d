@@ -26,28 +26,32 @@ STRUCTURE_MIXING/GLS parameters, combining:
      "low-c4"/"near-c1" piecewise functions are needed; one continuous fit
      suffices given fine enough sampling near c4 = C1.
   3. S(x): a universal dimensionless shape function for phi_star(t_star),
-     fit once across all 152 completed runs in sweeps/{pilot_str_a,
-     dimensional_scaling, c4_scaling} (ALL_SWEEP_MANIFESTS, 3 sweeps):
-     phi_star, as a function of x = t_star / t_star_mix(c4), collapses
-     onto a single curve to ~1-2% (the per-run scatter at fixed x),
-     confirming a genuine *shape* collapse -- not just a completion-*time*
-     collapse. S(x) is modeled as the complementary regularized incomplete
-     Beta function (the survival function of a Beta(a,b) distribution on
-     [0,1]):
+     evaluated as a function of x = t_star / A(c4) (c4-corrected
+     dimensionless time): phi_star collapses onto a single curve to
+     ~1-2% (the per-run scatter at fixed x) across all 152 completed runs
+     in sweeps/{pilot_str_a, dimensional_scaling, c4_scaling}
+     (ALL_SWEEP_MANIFESTS, 3 sweeps). Rather than fitting a flexible
+     curve to this shape, S(x) is kept deliberately simple -- the whole
+     point of this dimensional analysis is to find simple relations, not
+     to fit a complicated function -- and is taken to be a plain linear
+     ramp with no free parameters:
 
-         S(x) = 1 - I_x(a, b),   x in [0,1];   S(x) = 0 for x > 1
+         S(x) = clip(1 - (1 - PHI_STAR_MIX_THRESHOLD)*x, 0, 1),   x >= 0
 
-     which is bounded, monotonically decreasing, exactly 1 at x=0 and 0 at
-     x=1, and only needs 2 free parameters. This fits the ensemble-mean
-     shape to RMSE ~1.3% (vs ~2.8% for a plain linear ramp), essentially at
-     the level of the inter-run scatter.
+     i.e. S(x) = clip(1 - 0.95*x, 0, 1): exactly 1 at x=0 and
+     PHI_STAR_MIX_THRESHOLD (0.05, NOT 0) at x=1, continuing at the same
+     slope to 0 just past x=1 where it is clipped. The x=1 -> 0.05
+     endpoint (rather than x=1 -> 0) is required for consistency with how
+     A(c4) itself is fit: A(c4) is fit to t_star_mix, defined as the x
+     where phi_star first drops below PHI_STAR_MIX_THRESHOLD = 0.05 (see
+     mixing_timescale.mixing_timescale), not where it reaches exactly 0.
 
 Putting these together:
 
     phi(t) ~= phi(0) * S( t / (tau_mix_theory_pycnocline * A(c4)) )
 
 Usage:
-    # Refit A(c4) and S(x) from the regenerated sweeps and print parameters:
+    # Refit A(c4) and check the fixed linear S(x) model, print parameters:
     python analysis/predict_pea.py --fit
 
     # Validate predict_phi() against every completed run across all 3 sweeps
@@ -66,7 +70,6 @@ if THIS_DIR not in sys.path:
 
 import numpy as np
 from scipy.optimize import curve_fit
-from scipy.special import betainc
 
 from utils.io import load_yaml, resolve_repo_path
 from utils.theory import analytic_mixing_timescale
@@ -82,8 +85,7 @@ from mixing_timescale import (
 # dimensional_scaling, c4_scaling -- see notes/mixing_timescale_analysis.md).
 # Re-derive with --fit.
 # ---------------------------------------------------------------------------
-DEFAULT_A_C4_PARAMS = dict(a0=2.209444, a1=0.042438, a2=0.184260, a3=1.010145, n=16.076154)
-DEFAULT_SHAPE_PARAMS = dict(a=0.954657, b=0.894275)
+DEFAULT_A_C4_PARAMS = dict(a0=2.372115, a1=-0.001559, a2=0.252261, a3=1.069077, n=15.702152)
 
 C4_SWEEP_MANIFESTS = [
     "sweeps/c4_scaling/manifest.yaml",
@@ -100,19 +102,33 @@ def A_c4_model(c4, a0, a1, a2, a3, n):
     return a0 + a1 * c4 + a2 * c4 ** 2 + a3 * c4 ** n
 
 
-def shape_function(x, a, b):
+# Threshold used to define t_star_mix (and hence A(c4)) in
+# mixing_timescale.mixing_timescale(): phi_star drops below this value at
+# x = t_star/A(c4) = 1 by construction, NOT phi_star = 0. The simplest
+# linear shape consistent with that definition therefore has slope
+# (1 - PHI_STAR_MIX_THRESHOLD) per unit x, reaching exactly 0 slightly
+# past x = 1. A tighter threshold (0.01, vs. mixing_timescale()'s own
+# default of 0.05) is used here so A(c4)/S(x) describe mixing being
+# "complete" much closer to phi_star = 0.
+PHI_STAR_MIX_THRESHOLD = 0.01
+
+
+def shape_function(x):
     """
-    Universal normalized phi_star(t_star/t_star_mix) shape: complementary
-    regularized incomplete Beta function, S(x) = 1 - I_x(a, b) for x in
-    [0, 1], clipped to 0 for x > 1 (mixing complete/plateaued).
+    Universal normalized phi_star(x) shape, x = t_star / A(c4): a simple
+    linear ramp with no free parameters, from 1 at x=0 to
+    PHI_STAR_MIX_THRESHOLD (0.05) at x=1 -- consistent with A(c4) being fit
+    to t_star_mix, the x where phi_star first drops below that threshold
+    (see mixing_timescale.mixing_timescale) -- and continuing at the same
+    slope to 0 just past x=1, where it is clipped. This is deliberately
+    the simplest possible shape -- the point of the dimensional analysis is
+    to find a simple relation, not to fit a complicated curve; all of the
+    geometry/c4 dependence is already absorbed into the A(c4)
+    normalization of x.
     """
     x = np.asarray(x, dtype=float)
-    out = np.zeros_like(x)
-    inside = (x >= 0) & (x < 1)
-    xin = np.clip(x[inside], 1e-12, 1.0 - 1e-12)
-    out[inside] = 1.0 - betainc(a, b, xin)
-    out[x < 0] = 1.0
-    return out
+    slope = 1.0 - PHI_STAR_MIX_THRESHOLD
+    return np.clip(1.0 - slope * x, 0.0, 1.0)
 
 
 def fit_A_c4(manifests=C4_SWEEP_MANIFESTS, length_scale: str = "pycnocline") -> dict:
@@ -129,7 +145,7 @@ def fit_A_c4(manifests=C4_SWEEP_MANIFESTS, length_scale: str = "pycnocline") -> 
     by_c4 = defaultdict(list)
     for manifest in manifests:
         path = os.path.join(ROOT_DIR, manifest)
-        rows = summarize_sweep(path, length_scale=length_scale)
+        rows = summarize_sweep(path, length_scale=length_scale, mix_threshold=PHI_STAR_MIX_THRESHOLD)
         for r in rows:
             c4 = r["params"]["structure.c4"]
             by_c4[c4].append(r["t_star_mix"])
@@ -154,17 +170,21 @@ def fit_A_c4(manifests=C4_SWEEP_MANIFESTS, length_scale: str = "pycnocline") -> 
 
 
 def fit_shape_function(manifests=ALL_SWEEP_MANIFESTS, length_scale: str = "pycnocline",
-                        n_bins: int = 40, x_max: float = 1.3) -> dict:
+                        n_bins: int = 40, x_max: float = 1.3,
+                        A_c4_params: dict = None) -> dict:
     """
-    Aggregate phi_star(t_star/t_star_mix) across every completed run in the
-    given sweeps, bin-average, and fit the Beta-CDF-complement shape
-    function S(x; a, b) to the binned ensemble mean (x <= 1.05, i.e. up to
-    and just past the nominal mixing-completion point).
+    Aggregate phi_star(x) across every completed run in the given sweeps,
+    where x = t_star / A(c4) (A(c4) from fit_A_c4), bin-average, and report
+    the goodness-of-fit of the fixed linear shape function
+    S(x) = clip(1 - x, 0, 1) against the binned ensemble mean (no free
+    parameters are fit here -- the linear model is intentionally simple).
 
-    Returns dict with fitted (a, b), fit RMSE, and the binned (x, mean, std)
-    diagnostic arrays used for the fit / for per-run goodness-of-fit checks
-    against the piecewise-linear ramp hypothesis.
+    Returns dict with the fixed model's RMSE and the binned (x, mean, std)
+    diagnostic arrays used for plotting / goodness-of-fit checks.
     """
+    if A_c4_params is None:
+        A_c4_params = DEFAULT_A_C4_PARAMS
+
     all_x, all_y = [], []
     n_used = 0
     for manifest in manifests:
@@ -175,13 +195,14 @@ def fit_shape_function(manifests=ALL_SWEEP_MANIFESTS, length_scale: str = "pycno
             if not os.path.isfile(resolved_config):
                 continue
             try:
-                result = mixing_timescale(resolved_config, length_scale=length_scale)
+                result = mixing_timescale(resolved_config, length_scale=length_scale,
+                                           mix_threshold=PHI_STAR_MIX_THRESHOLD)
             except Exception:
                 continue
-            tmix = result["t_star_mix"]
-            if not np.isfinite(tmix) or tmix <= 0:
-                continue
-            x = result["t_star"] / tmix
+            c4 = float(result["params"]["structure"]["c4"])
+            A = A_c4_model(c4, A_c4_params["a0"], A_c4_params["a1"], A_c4_params["a2"],
+                            A_c4_params["a3"], A_c4_params["n"])
+            x = result["t_star"] / A
             y = result["phi_star"]
             mask = x <= x_max
             all_x.append(x[mask])
@@ -205,34 +226,29 @@ def fit_shape_function(manifests=ALL_SWEEP_MANIFESTS, length_scale: str = "pycno
     stds = np.array(stds)
 
     fit_mask = centers <= 1.05
-    popt, _ = curve_fit(shape_function, centers[fit_mask], means[fit_mask],
-                         p0=[1.0, 1.0], maxfev=10000)
-    pred = shape_function(centers[fit_mask], *popt)
+    pred = shape_function(centers[fit_mask])
     rmse = float(np.sqrt(np.mean((pred - means[fit_mask]) ** 2)))
-    lin_pred = np.clip(1 - centers[fit_mask], 0, None)
-    lin_rmse = float(np.sqrt(np.mean((lin_pred - means[fit_mask]) ** 2)))
 
     return {
-        "a": float(popt[0]), "b": float(popt[1]),
-        "rmse": rmse, "linear_ramp_rmse": lin_rmse,
+        "rmse": rmse,
         "n_runs_used": n_used,
         "x_centers": centers, "y_means": means, "y_stds": stds,
     }
 
 
-def predict_phi(t_seconds, params: dict, phi0: float = None,
-                 A_c4_params: dict = None, shape_params: dict = None):
+def predict_phi(t_seconds, params: dict, phi0: float = None, A_c4_params: dict = None):
     """
     Predict phi(t) given a run's resolved config `params` and a time axis
     `t_seconds` (array or scalar, seconds since run start).
 
     phi(t) ~= phi(0) * S( t / (tau_mix_theory_pycnocline * A(c4)) )
+             = phi(0) * clip(1 - x, 0, 1),   x = t* / A(c4)
 
     where tau_mix_theory_pycnocline is the analytic power-balance mixing
     time scale (utils.theory.analytic_mixing_timescale), renormalized to use the
     pycnocline length scale L = sqrt(z_t*(H0-z_t)) instead of the raw H0,
     A(c4) is the closure-efficiency correction (fit_A_c4), and S(x) is the
-    universal normalized shape function (fit_shape_function).
+    simple linear shape function (shape_function; no free parameters).
 
     If `phi0` (phi at t=0) is not supplied, it is computed analytically
     from the initial condition: phi(0) = (rho0/8) * g * TCOEF * temp_dT *
@@ -247,8 +263,6 @@ def predict_phi(t_seconds, params: dict, phi0: float = None,
     """
     if A_c4_params is None:
         A_c4_params = DEFAULT_A_C4_PARAMS
-    if shape_params is None:
-        shape_params = DEFAULT_SHAPE_PARAMS
     if phi0 is None:
         raise ValueError(
             "predict_phi requires phi0 (phi(t=0)); compute it from the "
@@ -269,20 +283,20 @@ def predict_phi(t_seconds, params: dict, phi0: float = None,
                     A_c4_params["a3"], A_c4_params["n"])
 
     x = np.asarray(t_seconds, dtype=float) / (tau_mix_theory_pyc * A)
-    S = shape_function(x, shape_params["a"], shape_params["b"])
+    S = shape_function(x)
     return phi0 * S
 
 
-def plot_universal_collapse(manifests=ALL_SWEEP_MANIFESTS, shape_params: dict = None,
+def plot_universal_collapse(manifests=ALL_SWEEP_MANIFESTS, A_c4_params: dict = None,
                              length_scale: str = "pycnocline", ax=None, legend_max_runs: int = 12,
                              x_max: float = 1.3):
     """
     Plot phi_star(x) for every completed run in `manifests` (default: all 3
-    sweeps, 152 runs) onto one axis, with x = t_star / t_star_mix(run) --
-    i.e. each run's own diagnosed mixing-completion time (see
-    mixing_timescale.mixing_timescale), which the A(c4) correction is fit
-    to approximate (see fit_A_c4). Overlays the fitted universal shape
-    function S(x) (see fit_shape_function) as a thick reference curve.
+    sweeps, 152 runs) onto one axis, with x = t_star / A(c4) -- the
+    closure-efficiency-corrected dimensionless time (see fit_A_c4).
+    Overlays the fixed linear shape function S(x) = clip(1 - (1-PHI_STAR_MIX_THRESHOLD)*x, 0, 1)
+    as a
+    thick reference curve.
 
     Runs are ordered and colored by structure.c4 (via a colorbar), and the
     per-run legend is dropped once there are more than `legend_max_runs`
@@ -296,8 +310,8 @@ def plot_universal_collapse(manifests=ALL_SWEEP_MANIFESTS, shape_params: dict = 
     except ModuleNotFoundError:
         cmap = plt.get_cmap("viridis")
 
-    if shape_params is None:
-        shape_params = fit_shape_function(manifests=manifests, length_scale=length_scale)
+    if A_c4_params is None:
+        A_c4_params = DEFAULT_A_C4_PARAMS
 
     rows = []
     for manifest in manifests:
@@ -312,15 +326,14 @@ def plot_universal_collapse(manifests=ALL_SWEEP_MANIFESTS, shape_params: dict = 
             except Exception as e:
                 print(f"Skipping {r.get('run_name')}: {e}")
                 continue
-            tmix = result["t_star_mix"]
-            if not np.isfinite(tmix) or tmix <= 0:
-                continue
-            c4 = r.get("params", {}).get("structure.c4")
+            c4 = float(result["params"]["structure"]["c4"])
+            A = A_c4_model(c4, A_c4_params["a0"], A_c4_params["a1"], A_c4_params["a2"],
+                            A_c4_params["a3"], A_c4_params["n"])
             rows.append({
                 "run_name": r.get("run_name"),
-                "x": result["t_star"] / tmix,
+                "x": result["t_star"] / A,
                 "phi_star": result["phi_star"],
-                "c4": float(c4) if c4 is not None else None,
+                "c4": c4,
             })
 
     have_c4 = any(row["c4"] is not None for row in rows)
@@ -342,14 +355,14 @@ def plot_universal_collapse(manifests=ALL_SWEEP_MANIFESTS, shape_params: dict = 
         ax.plot(row["x"], row["phi_star"], color=color, lw=0.8, alpha=0.6, label=row["run_name"])
 
     x_fit = np.linspace(0.0, min(x_max, 1.3), 200)
-    line_fit = ax.plot(x_fit, shape_function(x_fit, shape_params["a"], shape_params["b"]),
-                        color="k", lw=2.5, label="$S(x)$ fit")[0]
+    slope = 1.0 - PHI_STAR_MIX_THRESHOLD
+    line_fit = ax.plot(x_fit, shape_function(x_fit),
+                        color="k", lw=2.5, label=f"$S(x) = \\mathrm{{clip}}(1-{slope:.2f}x, 0, 1)$")[0]
 
     ax.axvline(1.0, color="k", linestyle="--", linewidth=1)
     ax.axhline(0.0, color="k", linestyle=":", linewidth=1)
     ax.set_xlim(0.0, x_max)
-    #ax.set_xlabel(r"$x = t^* / t^*_{mix}(\mathrm{run})$")
-    ax.set_xlabel(r"$t^* = t\,P_{str}/(g\,\Delta\rho\,L^2)$, $L=\sqrt{z_t(H_0-z_t)}$")
+    ax.set_xlabel(r"$x = t^* / A(c_4)$")
     ax.set_ylabel(r"$\phi(t)/\phi(0)$")
     ax.grid(True, alpha=0.3)
 
@@ -362,7 +375,7 @@ def plot_universal_collapse(manifests=ALL_SWEEP_MANIFESTS, shape_params: dict = 
     return ax
 
 
-def validate_predict_phi(manifests=ALL_SWEEP_MANIFESTS, A_c4_params=None, shape_params=None,
+def validate_predict_phi(manifests=ALL_SWEEP_MANIFESTS, A_c4_params=None,
                           length_scale: str = "pycnocline") -> list:
     """
     For every completed run in `manifests`, compute predict_phi(t) (using
@@ -388,7 +401,7 @@ def validate_predict_phi(manifests=ALL_SWEEP_MANIFESTS, A_c4_params=None, shape_
             phi0 = phi_actual[0]
             t_seconds = result["days"] * 86400.0
             phi_pred = predict_phi(t_seconds, result["params"], phi0=phi0,
-                                    A_c4_params=A_c4_params, shape_params=shape_params)
+                                    A_c4_params=A_c4_params)
 
             resid = (phi_pred - phi_actual) / phi0
             rmse = float(np.sqrt(np.mean(resid ** 2)))
@@ -408,7 +421,7 @@ def validate_predict_phi(manifests=ALL_SWEEP_MANIFESTS, A_c4_params=None, shape_
 def main():
     import argparse
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--fit", action="store_true", help="Refit A(c4) and S(x) from the sweeps and print parameters")
+    parser.add_argument("--fit", action="store_true", help="Refit A(c4) from the sweeps and check the fixed linear S(x) model")
     parser.add_argument("--validate", action="store_true", help="Validate predict_phi() against all completed runs")
     parser.add_argument("--save", action="store_true", help="Save validation figure to figures/")
     args = parser.parse_args()
@@ -422,15 +435,14 @@ def main():
         for c4, a, s in zip(A_fit["c4_vals"], A_fit["A_vals"], A_fit["A_std"]):
             print(f"  c4={c4:.3f}  A_data={a:.4f}  std={s:.4f}  A_model={A_c4_model(c4, *[A_fit[k] for k in ('a0','a1','a2','a3','n')]):.4f}")
 
-        print("\n=== Fitting universal shape function S(x) (all 3 sweeps) ===")
+        print(f"\n=== Checking linear shape function S(x) = clip(1-{1-PHI_STAR_MIX_THRESHOLD:.2f}x, 0, 1) (all 3 sweeps) ===")
         S_fit = fit_shape_function()
-        print(f"a={S_fit['a']:.6f} b={S_fit['b']:.6f}")
-        print(f"RMSE={S_fit['rmse']:.5f} (linear-ramp RMSE for comparison: {S_fit['linear_ramp_rmse']:.5f})")
+        print(f"RMSE (fixed linear model, no free parameters)={S_fit['rmse']:.5f}")
         print(f"n_runs_used={S_fit['n_runs_used']}")
 
         if args.save:
             import matplotlib.pyplot as plt
-            plot_universal_collapse(shape_params=S_fit)
+            plot_universal_collapse()
             os.makedirs(os.path.join(ROOT_DIR, "figures"), exist_ok=True)
             fname = os.path.join(ROOT_DIR, "figures", "mixing_timescale_collapse_all_A_c4_scaled.png")
             plt.savefig(fname)

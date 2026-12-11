@@ -58,7 +58,7 @@ def pycnocline_length_scale(params: dict) -> float:
 
 
 def mixing_timescale(resolved_config_path: str, plateau_frac: float = 0.5,
-                      length_scale: str = "H0") -> dict:
+                      length_scale: str = "H0", mix_threshold: float = 0.05) -> dict:
     """
     Compute phi(t), Pstr(t), and the theoretical/diagnostic mixing time
     scales for a single completed run.
@@ -78,6 +78,10 @@ def mixing_timescale(resolved_config_path: str, plateau_frac: float = 0.5,
         geometric mean of the pycnocline's distances to the two
         boundaries, found empirically to collapse the sweep much better
         when grid.H0 is varied at fixed initial.temp_zt).
+    mix_threshold : float
+        phi_star level that defines "mixing complete" for t_star_mix (see
+        below). Default 0.05; analysis/predict_pea.py uses a tighter 0.01
+        threshold for its A(c4)/shape-function fit.
 
     Returns
     -------
@@ -117,29 +121,31 @@ def mixing_timescale(resolved_config_path: str, plateau_frac: float = 0.5,
     t_star = t_seconds * Pstr_diag / (G * delta_rho * L ** 2)
 
     # Empirical "mixing complete" dimensionless time: first t_star at which
-    # phi_star drops below 5% of its initial value. Unlike tau_mix_theory
-    # (which only encodes the power *input* scale g*delta_rho*H^2/Pstr),
-    # this captures how efficiently the GLS closure actually converts that
-    # power into eddy diffusivity -- found empirically to depend strongly on
-    # structure.c4 and grid.H0 (pycnocline position), but negligibly on
-    # structure.CD or initial.temp_dT (which only set the power/buoyancy
-    # scales already absorbed into t_star itself).
-    below = np.where(phi_star < 0.05)[0]
+    # phi_star drops below mix_threshold of its initial value. Unlike
+    # tau_mix_theory (which only encodes the power *input* scale
+    # g*delta_rho*H^2/Pstr), this captures how efficiently the GLS closure
+    # actually converts that power into eddy diffusivity -- found
+    # empirically to depend strongly on structure.c4 and grid.H0
+    # (pycnocline position), but negligibly on structure.CD or
+    # initial.temp_dT (which only set the power/buoyancy scales already
+    # absorbed into t_star itself).
+    below = np.where(phi_star < mix_threshold)[0]
     if len(below):
         i1 = below[0]
         if i1 > 0:
-            # Linear interpolation between the last sample >= 0.05 and the
-            # first sample < 0.05 for sub-output-step resolution -- with
-            # hourly history output (NHIS=90, DT=40s), the raw t_star grid
-            # spacing (~0.01 in t_star for the sweeps in this repo) can be
-            # too coarse to resolve small A(c4) differences at low c4 (see
+            # Linear interpolation between the last sample >= mix_threshold
+            # and the first sample < mix_threshold for sub-output-step
+            # resolution -- with hourly history output (NHIS=90, DT=40s),
+            # the raw t_star grid spacing (~0.01 in t_star for the sweeps
+            # in this repo) can be too coarse to resolve small A(c4)
+            # differences at low c4 (see
             # notes/mixing_timescale_analysis.md, c4 fine-sweep section),
             # where several adjacent c4 values would otherwise land on the
             # same discrete output timestep and appear identical.
             i0 = i1 - 1
             x0, x1 = phi_star[i0], phi_star[i1]
             t0, t1 = t_star[i0], t_star[i1]
-            frac = (0.05 - x0) / (x1 - x0) if x1 != x0 else 0.0
+            frac = (mix_threshold - x0) / (x1 - x0) if x1 != x0 else 0.0
             t_star_mix = float(t0 + frac * (t1 - t0))
         else:
             t_star_mix = float(t_star[i1])
@@ -160,7 +166,8 @@ def mixing_timescale(resolved_config_path: str, plateau_frac: float = 0.5,
     }
 
 
-def summarize_sweep(manifest_path: str, plateau_frac: float = 0.5, length_scale: str = "H0") -> list:
+def summarize_sweep(manifest_path: str, plateau_frac: float = 0.5, length_scale: str = "H0",
+                     mix_threshold: float = 0.05) -> list:
     """
     Compute mixing_timescale() for every completed run in a sweep manifest.
 
@@ -177,7 +184,8 @@ def summarize_sweep(manifest_path: str, plateau_frac: float = 0.5, length_scale:
         if not os.path.isfile(resolved_config):
             continue
         try:
-            result = mixing_timescale(resolved_config, plateau_frac=plateau_frac, length_scale=length_scale)
+            result = mixing_timescale(resolved_config, plateau_frac=plateau_frac,
+                                       length_scale=length_scale, mix_threshold=mix_threshold)
         except Exception as e:
             print(f"Skipping {r.get('run_name')}: {e}")
             continue
