@@ -1,38 +1,25 @@
 #!/usr/bin/env python3
+"""Prepare a cartesian parameter sweep from a sweep.yaml and write YAML/CSV manifests.
+
+Usage: python tools/prep_sweep.py sweeps/<id>/sweep.yaml
 """
-tools/prep_sweep.py
-
-Prepare a cartesian parameter sweep: one ROMS run per parameter combination.
-
-Reads a sweep YAML (authored in place at sweeps/<id>/sweep.yaml), generates
-a resolved config for each combination using deep_merge(base, overrides),
-delegates per-run setup to prep_experiment, and writes YAML + CSV manifests
-listing every prepared run alongside it.
-
-Usage:
-    python tools/prep_sweep.py sweeps/my_sweep/sweep.yaml
-"""
-
 import os
 import re
 import sys
 import yaml
-import csv
 import itertools
-from copy import deepcopy
 
-# Ensure project root is importable when running from tools/
 THIS_DIR = os.path.dirname(__file__)
 ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, ".."))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from utils.io import ensure_dir
+from utils.io import ensure_dir, load_yaml, save_yaml
 from prep_experiment import prepare_run_from_resolved, deep_merge
 
 
 def set_by_dotted_key(d: dict, dotted: str, value):
-    """Set a nested dict value using a dotted key path, creating missing dicts as needed."""
+    """Set a nested dict value using a dotted key path, creating intermediate dicts."""
     parts = dotted.split(".")
     cur = d
     for p in parts[:-1]:
@@ -43,7 +30,7 @@ def set_by_dotted_key(d: dict, dotted: str, value):
 
 
 def get_by_dotted_key(d: dict, dotted: str):
-    """Get a nested dictionary value by dotted path."""
+    """Get a nested dict value by dotted key path."""
     cur = d
     for p in dotted.split("."):
         cur = cur[p]
@@ -51,14 +38,14 @@ def get_by_dotted_key(d: dict, dotted: str):
 
 
 def cartesian_dict(param_dict: dict):
-    """Yield one dict per cartesian combination of the parameter lists."""
+    """Yield one dict per cartesian combination of parameter lists."""
     keys = list(param_dict.keys())
     for combo in itertools.product(*(param_dict[k] for k in keys)):
         yield dict(zip(keys, combo))
 
 
 def format_run_name(template: str, cfg: dict, params: dict, index: int) -> str:
-    """Fill {dotted.path} placeholders from cfg (or params), and {index}."""
+    """Fill {dotted.path} placeholders from cfg (fallback: params) and {index}."""
     def repl(m):
         key = m.group(1).strip()
         if key == "index":
@@ -67,19 +54,17 @@ def format_run_name(template: str, cfg: dict, params: dict, index: int) -> str:
             val = get_by_dotted_key(cfg, key)
         except Exception:
             val = params.get(key, "")
-        s = str(val)
-        return s.replace("/", "-").replace(" ", "")
+        return str(val).replace("/", "-").replace(" ", "")
     return re.sub(r"\{([^{}]+)\}", repl, template)
 
 
 def write_manifest_yaml(path: str, sweep_id: str, rows: list) -> None:
-    """Write YAML manifest for the sweep."""
-    with open(path, "w") as f:
-        yaml.safe_dump({"sweep_id": sweep_id, "runs": rows}, f, sort_keys=False)
+    """Write sweep manifest YAML."""
+    save_yaml(path, {"sweep_id": sweep_id, "runs": rows})
 
 
 def write_manifest_csv(path: str, rows: list) -> None:
-    """Write CSV manifest for quick analysis. Each row maps to one prepared run."""
+    """Write sweep manifest CSV (one row per prepared run)."""
     cols = ["hash_exact", "status", "run_name", "resolved_config", "params"]
     with open(path, "w") as f:
         f.write(",".join(cols) + "\n")
@@ -96,48 +81,27 @@ def write_manifest_csv(path: str, rows: list) -> None:
 
 
 def main():
-    """Load the sweep definition in place, iterate combinations, delegate
-    per-run prep, write manifests next to the sweep.yaml."""
     sweep_path = sys.argv[1] if len(sys.argv) > 1 else "sweeps/sweep.yaml"
-    with open(sweep_path, "r") as f:
-        sweep = yaml.safe_load(f)
-
-    sdef = sweep["sweep"]
+    sdef = load_yaml(sweep_path)["sweep"]
     sweep_id = sdef["id"]
-    base_config_path = sdef["base_config"]
-    apply_config_path = sdef.get("apply_config")
-    params = sdef["parameters"]
-    run_name_template = sdef["run_name_template"]
     sweep_out_dir = sdef["output_dir"]
-
     ensure_dir(sweep_out_dir)
 
-    with open(base_config_path, "r") as f:
-        base = yaml.safe_load(f) or {}
-
-    if apply_config_path:
-        with open(apply_config_path, "r") as f:
-            applied = yaml.safe_load(f) or {}
-        base = deep_merge(base, applied)
+    base = load_yaml(sdef["base_config"]) or {}
+    if sdef.get("apply_config"):
+        base = deep_merge(base, load_yaml(sdef["apply_config"]) or {})
 
     manifest_rows = []
-    index = 1
-    for combo in cartesian_dict(params):
-        # Build override for this combination and resolve config
+    for index, combo in enumerate(cartesian_dict(sdef["parameters"]), start=1):
         over = {}
         for k, v in combo.items():
             set_by_dotted_key(over, k, v)
         cfg = deep_merge(base, over)
 
-        # Construct run name and set into cfg
-        run_name = format_run_name(run_name_template, cfg, combo, index)
-        cfg.setdefault("run", {})
-        cfg["run"]["name"] = run_name
+        run_name = format_run_name(sdef["run_name_template"], cfg, combo, index)
+        cfg.setdefault("run", {})["name"] = run_name
 
-        # Delegate per-run preparation (hashing, dirs, grid/ini/bry, .in)
         result = prepare_run_from_resolved(cfg)
-
-        # Record manifest entry (use hash from setup_experiment)
         manifest_rows.append({
             "hash_exact": result["hash_exact"],
             "status": "prepared",
@@ -145,16 +109,10 @@ def main():
             "resolved_config": result["resolved_config"],
             "params": combo,
         })
-
         print(f"Prepared run {index}: {run_name}")
-        index += 1
 
-
-    # Write manifests
     write_manifest_yaml(os.path.join(sweep_out_dir, "manifest.yaml"), sweep_id, manifest_rows)
     write_manifest_csv(os.path.join(sweep_out_dir, "manifest.csv"), manifest_rows)
-
-
 
 
 if __name__ == "__main__":

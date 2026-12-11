@@ -1,50 +1,27 @@
-# python
-"""ROMS vertical/horizontal grid math: S-coordinate stretching, depths, and
-the xgcm Grid + metrics used by diagnostics."""
+"""ROMS vertical/horizontal grid math: S-coordinate stretching, depths, and xgcm metrics."""
 import numpy as np
 import xarray as xr
 import xgcm
 
 
 def compute_stretching(theta_s, theta_b, N):
-    """
-    Compute vertical stretching curves (s_rho, Cs_r) and (s_w, Cs_w)
-    for Vstretching=5 (Souza et al., 2015).
+    """Vertical stretching curves for Vstretching=5 (Souza et al., 2015).
 
-    Parameters
-    ----------
-    theta_s : float
-        Surface control parameter (0 <= theta_s <= 10 recommended)
-    theta_b : float
-        Bottom control parameter (0 <= theta_b <= 4 recommended)
-    N : int
-        Number of vertical rho levels (N >= 2)
-
-    Returns
-    -------
-    s_rho : ndarray (N,), normalized S-coordinates at rho-points
-    Cs_r : ndarray (N,), stretching curves at rho-points
-    s_w : ndarray (N+1,), normalized S-coordinates at w-points
-    Cs_w : ndarray (N+1,), stretching curves at w-points
+    Parameters: theta_s (float), theta_b (float), N (int, >= 2).
+    Returns: (s_rho, Cs_r, s_w, Cs_w) -- 1D ndarrays at rho- (N,) and w-points (N+1,).
     """
     if N < 2:
-        raise ValueError("N must be >= 2 for the quadratic Legendre sigma definition.")
+        raise ValueError("N must be >= 2 for Vstretching=5.")
 
     rN = float(N)
+    k_w = np.arange(0, N + 1, dtype=float)
+    k_r = np.arange(1, N + 1, dtype=float) - 0.5
 
-    # Indices
-    k_w = np.arange(0, N + 1, dtype=float)        # W-points: k = 0..N
-    k_r = np.arange(1, N + 1, dtype=float) - 0.5  # Rho-points: k-0.5, with k = 1..N
-
-    # Sigma at W-points
     s_w = -(k_w**2 - 2.0 * k_w * rN + k_w + rN**2 - rN) / (rN**2 - rN) \
           - 0.01 * (k_w**2 - k_w * rN) / (1.0 - rN)
-
-    # Sigma at Rho-points (note the 0.5 shift)
     s_rho = -(k_r**2 - 2.0 * k_r * rN + k_r + rN**2 - rN) / (rN**2 - rN) \
             - 0.01 * (k_r**2 - k_r * rN) / (1.0 - rN)
 
-    # Surface refinement C_sur
     if theta_s > 0.0:
         Csur_rho = (1.0 - np.cosh(theta_s * s_rho)) / (np.cosh(theta_s) - 1.0)
         Csur_w   = (1.0 - np.cosh(theta_s * s_w))   / (np.cosh(theta_s) - 1.0)
@@ -52,180 +29,109 @@ def compute_stretching(theta_s, theta_b, N):
         Csur_rho = -(s_rho ** 2)
         Csur_w   = -(s_w ** 2)
 
-    # Bottom refinement (second stretching)
     if theta_b > 0.0:
-        denom = 1.0 - np.exp(-theta_b)  # as in the provided description
+        denom = 1.0 - np.exp(-theta_b)
         Cs_r = (np.exp(theta_b * Csur_rho) - 1.0) / denom
         Cs_w = (np.exp(theta_b * Csur_w)   - 1.0) / denom
     else:
-        Cs_r = Csur_rho
-        Cs_w = Csur_w
+        Cs_r, Cs_w = Csur_rho, Csur_w
 
     return s_rho, Cs_r, s_w, Cs_w
 
 
 def _vtransform2_depths(h, hc, s, Cs):
-    """
-    Compute depths for Vtransform=2 with zeta=0:
-        z = h * (hc*s + h*Cs) / (hc + h)
-
-    Parameters
-    ----------
-    h : ndarray (eta_rho, xi_rho), positive downward [m]
-    hc : scalar
-    s : ndarray (K,), normalized S-coordinates (rho or w)
-    Cs : ndarray (K,), stretching function (rho or w)
-
-    Returns
-    -------
-    z : ndarray (K, eta_rho, xi_rho), negative (sea level = 0)
-        Index [0] is the bottom-most level, [K-1] the top-most.
-    """
+    """Vtransform=2 depths (zeta=0): z = h * (hc*s + h*Cs) / (hc + h), negative downward."""
     h3d = h[np.newaxis, :, :]
-    s3d = s[:, np.newaxis, np.newaxis]
-    Cs3d = Cs[:, np.newaxis, np.newaxis]
-    return h3d * (hc * s3d + h3d * Cs3d) / (hc + h3d)
+    return h3d * (hc * s[:, np.newaxis, np.newaxis] + h3d * Cs[:, np.newaxis, np.newaxis]) / (hc + h3d)
 
 
 def compute_depths(h, hc, theta_s, theta_b, N):
-    """
-    Compute depths at rho- and w-levels (z_r, z_w) for Vtransform=2, zeta=0.
+    """Depths (z_r, z_w) for Vtransform=2, zeta=0 (bottom index 0, surface index -1).
 
-    Parameters
-    ----------
-    h : ndarray (eta_rho, xi_rho), positive downward [m]
-    hc, theta_s, theta_b, N : scalar ROMS parameters
-
-    Returns
-    -------
-    z_r : ndarray (N, eta_rho, xi_rho)
-        Negative (sea level = 0). Index [0] is bottom-most (k=1 in Fortran),
-        index [N-1] is top-most (k=N in Fortran).
-    z_w : ndarray (N+1, eta_rho, xi_rho)
-        W-level depths with same ordering (bottom to surface).
+    Parameters: h (2D ndarray, positive down [m]), hc, theta_s, theta_b, N.
+    Returns: (z_r, z_w) -- 3D ndarrays (N/N+1, eta_rho, xi_rho), negative downward.
     """
     s_rho, Cs_r, s_w, Cs_w = compute_stretching(theta_s, theta_b, N)
-    z_r = _vtransform2_depths(h, hc, s_rho, Cs_r)
-    z_w = _vtransform2_depths(h, hc, s_w, Cs_w)
-    return z_r, z_w
+    return _vtransform2_depths(h, hc, s_rho, Cs_r), _vtransform2_depths(h, hc, s_w, Cs_w)
 
 
-# Thin wrapper for backward-compatibility
 def compute_z_r(h, hc, theta_s, theta_b, N):
-    z_r, _ = compute_depths(h, hc, theta_s, theta_b, N)
-    return z_r
+    """Rho-level depths z_r (see compute_depths)."""
+    return compute_depths(h, hc, theta_s, theta_b, N)[0]
+
 
 def compute_z_w(h, hc, theta_s, theta_b, N):
-    _, z_w = compute_depths(h, hc, theta_s, theta_b, N)
-    return z_w
+    """W-level depths z_w (see compute_depths)."""
+    return compute_depths(h, hc, theta_s, theta_b, N)[1]
 
 
 def prep_ds(ds, params):
-    """
-    Prepare dataset and xgcm Grid with correct vertical and horizontal metrics.
+    """Attach z_rho/z_w and staggered dx/dy/dz/dA/dV metrics, and build the xgcm Grid.
 
-    Adds:
-      - z_rho, z_w
-      - dx/dy at rho, u, v, psi
-      - dz at rho (layer thickness) and dual dz_w at w
-      - dA at rho, and dA_u/dA_v/dA_psi at staggered points
-      - 3D volume metrics dV, dV_u, dV_v, dV_w
-
-    Returns
-    -------
-    ds : xarray.Dataset
-    grid : xgcm.Grid
+    Parameters: ds (xarray.Dataset), params (dict).
+    Returns: (ds, grid) -- enriched Dataset and xgcm.Grid.
     """
-    # 1) Rename dims if necessary (only those present)
-    rename_map = {
-        'eta_u': 'eta_rho',
-        'xi_v': 'xi_rho',
-        'xi_psi': 'xi_u',
-        'eta_psi': 'eta_v',
-    }
+    rename_map = {"eta_u": "eta_rho", "xi_v": "xi_rho", "xi_psi": "xi_u", "eta_psi": "eta_v"}
     ds = ds.rename({k: v for k, v in rename_map.items() if k in ds.dims})
 
-    # 2) Axis mapping for xgcm
     coords = {
-        'X': {'center': 'xi_rho', 'inner': 'xi_u'},
-        'Y': {'center': 'eta_rho', 'inner': 'eta_v'},
-        'Z': {'center': 's_rho',  'outer': 's_w'},
+        "X": {"center": "xi_rho", "inner": "xi_u"},
+        "Y": {"center": "eta_rho", "inner": "eta_v"},
+        "Z": {"center": "s_rho", "outer": "s_w"},
     }
+    grid = xgcm.Grid(ds, coords=coords, autoparse_metadata=False, padding="periodic")
 
-    # 3) Provisional grid (no metrics yet)
-    grid = xgcm.Grid(ds, coords=coords, autoparse_metadata=False, padding='periodic')
-
-    # 4) Vertical coordinates
     z_r, z_w = compute_depths(
         ds.isel(ocean_time=0).h.squeeze().values,
-        params['vertical']['HC'],
-        params['vertical']['THETA_S'],
-        params['vertical']['THETA_B'],
-        params['grid']['N'],
+        params["vertical"]["HC"],
+        params["vertical"]["THETA_S"],
+        params["vertical"]["THETA_B"],
+        params["grid"]["N"],
     )
-
     ds = ds.assign_coords(
-        z_w=(('s_w', 'eta_rho', 'xi_rho'), z_w),
-        z_rho=(('s_rho', 'eta_rho', 'xi_rho'), z_r),
+        z_w=(("s_w", "eta_rho", "xi_rho"), z_w),
+        z_rho=(("s_rho", "eta_rho", "xi_rho"), z_r),
     )
 
-    # 5) Horizontal metrics at staggered points
-    ds['pm_v']   = grid.interp(ds.pm, 'Y')
-    ds['pn_u']   = grid.interp(ds.pn, 'X')
-    ds['pm_u']   = grid.interp(ds.pm, 'X')
-    ds['pn_v']   = grid.interp(ds.pn, 'Y')
-    ds['pm_psi'] = grid.interp(grid.interp(ds.pm, 'Y'), 'X')
-    ds['pn_psi'] = grid.interp(grid.interp(ds.pn, 'X'), 'Y')
+    # Horizontal metrics at staggered points
+    ds["pm_v"]   = grid.interp(ds.pm, "Y")
+    ds["pn_u"]   = grid.interp(ds.pn, "X")
+    ds["pm_u"]   = grid.interp(ds.pm, "X")
+    ds["pn_v"]   = grid.interp(ds.pn, "Y")
+    ds["pm_psi"] = grid.interp(grid.interp(ds.pm, "Y"), "X")
+    ds["pn_psi"] = grid.interp(grid.interp(ds.pn, "X"), "Y")
 
-    ds['dx']      = 1.0 / ds.pm
-    ds['dx_u']    = 1.0 / ds.pm_u
-    ds['dx_v']    = 1.0 / ds.pm_v
-    ds['dx_psi']  = 1.0 / ds.pm_psi
+    ds["dx"], ds["dx_u"], ds["dx_v"], ds["dx_psi"] = 1.0 / ds.pm, 1.0 / ds.pm_u, 1.0 / ds.pm_v, 1.0 / ds.pm_psi
+    ds["dy"], ds["dy_u"], ds["dy_v"], ds["dy_psi"] = 1.0 / ds.pn, 1.0 / ds.pn_u, 1.0 / ds.pn_v, 1.0 / ds.pn_psi
 
-    ds['dy']      = 1.0 / ds.pn
-    ds['dy_u']    = 1.0 / ds.pn_u
-    ds['dy_v']    = 1.0 / ds.pn_v
-    ds['dy_psi']  = 1.0 / ds.pn_psi
+    # Vertical metrics: layer thickness at rho, dual thickness at w (half-weights at bed/surface)
+    ds["dz"] = abs(grid.diff(ds.z_w, "Z"))
+    dz_w = grid.interp(ds["dz"], "Z", padding="extend")
+    w_s = xr.DataArray(np.ones(dz_w.sizes["s_w"]), dims=["s_w"])
+    w_s[0], w_s[-1] = 0.5, 0.5
+    ds["dz_w"] = dz_w * w_s
 
-    # 6) Vertical metrics
-    # 6a) rho-layer thickness (positive)
-    dz_rho = grid.diff(ds.z_w, 'Z')  # (s_rho, eta_rho, xi_rho)
-    dz_rho = abs(dz_rho)
-    ds['dz'] = dz_rho
+    ds["dz_u"]   = grid.interp(ds["dz"], "X")
+    ds["dz_v"]   = grid.interp(ds["dz"], "Y")
+    ds["dz_w_u"] = grid.interp(ds["dz_w"], "X")
+    ds["dz_w_v"] = grid.interp(ds["dz_w"], "Y")
 
-    # 6b) dual thickness at w (positive): average dz to w and half endpoints
-    dz_w = grid.interp(ds['dz'], 'Z', padding='extend')  # (s_w, eta_rho, xi_rho)
-    w_s = xr.DataArray(np.ones(dz_w.sizes['s_w']), dims=['s_w'])
-    w_s[0]  = 0.5
-    w_s[-1] = 0.5
-    dz_w = dz_w * w_s
-    ds['dz_w'] = dz_w
+    # 2D areas and 3D volumes
+    ds["dA"]     = ds["dx"]     * ds["dy"]
+    ds["dA_u"]   = ds["dx_u"]   * ds["dy_u"]
+    ds["dA_v"]   = ds["dx_v"]   * ds["dy_v"]
+    ds["dA_psi"] = ds["dx_psi"] * ds["dy_psi"]
 
-    # u/v variants
-    ds['dz_u']   = grid.interp(ds['dz'],   'X')
-    ds['dz_v']   = grid.interp(ds['dz'],   'Y')
-    ds['dz_w_u'] = grid.interp(ds['dz_w'], 'X')
-    ds['dz_w_v'] = grid.interp(ds['dz_w'], 'Y')
+    ds["dV"]   = ds["dA"]   * ds["dz"]
+    ds["dV_u"] = ds["dA_u"] * ds["dz_u"]
+    ds["dV_v"] = ds["dA_v"] * ds["dz_v"]
+    ds["dV_w"] = ds["dA"]   * ds["dz_w"]
 
-    # 7) 2D areas at all staggered points
-    ds['dA']     = ds['dx']     * ds['dy']
-    ds['dA_u']   = ds['dx_u']   * ds['dy_u']
-    ds['dA_v']   = ds['dx_v']   * ds['dy_v']
-    ds['dA_psi'] = ds['dx_psi'] * ds['dy_psi']
-
-    # 8) Optional: 3D volumes (helpful for explicit weighting)
-    ds['dV']   = ds['dA']   * ds['dz']
-    ds['dV_u'] = ds['dA_u'] * ds['dz_u']
-    ds['dV_v'] = ds['dA_v'] * ds['dz_v']
-    ds['dV_w'] = ds['dA']   * ds['dz_w']  # area at rho, thickness at w
-
-    # 9) Metrics dictionary (include u/v/psi areas to avoid interpolation)
     metrics = {
-        ('X',): ['dx', 'dx_u', 'dx_v', 'dx_psi'],
-        ('Y',): ['dy', 'dy_u', 'dy_v', 'dy_psi'],
-        ('Z',): ['dz', 'dz_u', 'dz_v', 'dz_w', 'dz_w_u', 'dz_w_v'],
-        ('X', 'Y'): ['dA', 'dA_u', 'dA_v', 'dA_psi'],
+        ("X",): ["dx", "dx_u", "dx_v", "dx_psi"],
+        ("Y",): ["dy", "dy_u", "dy_v", "dy_psi"],
+        ("Z",): ["dz", "dz_u", "dz_v", "dz_w", "dz_w_u", "dz_w_v"],
+        ("X", "Y"): ["dA", "dA_u", "dA_v", "dA_psi"],
     }
-
-    grid = xgcm.Grid(ds, coords=coords, metrics=metrics, padding='periodic', autoparse_metadata=False)
+    grid = xgcm.Grid(ds, coords=coords, metrics=metrics, padding="periodic", autoparse_metadata=False)
     return ds, grid

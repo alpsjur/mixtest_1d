@@ -1,7 +1,5 @@
-# python
-"""Pre-run analytic/closed-form estimators: predicted quasi-steady speed,
-structure-drag power extraction, and the resulting mixing time scale,
-following Carpenter et al. (2016) and Rennau, Schimmels & Burchard (2012)."""
+"""Pre-run analytic estimators for steady speed, structure-drag power extraction,
+and mixing timescale (Carpenter et al. 2016; Rennau, Schimmels & Burchard 2012)."""
 import numpy as np
 
 from utils.constants import G, RHO0, R0, TCOEF
@@ -11,46 +9,11 @@ from utils.io import repo_root_from_cfg
 
 
 def analytic_mixing_timescale(cfg: dict) -> dict:
-    """
-    Analytic (pre-run) estimate of the mixing time scale tau_mix, following
-    Carpenter et al. (2016).
+    """Pre-run mixing timescale tau_mix = g * delta_rho * H^2 / P_str [s] for a
+    full-depth structure under steady 1D body-force / quadratic-drag balance.
 
-    Assumes the body-force-driven flow reaches a quasi-steady balance with
-    structure drag (and UV_BODYFORCE linear damping when mode == "uniform"):
-
-      - mode == "uniform" (current default):
-          BFRC_CD * (U0 - u_inf) = 0.5 * CD * str_a * u_inf^2
-      - mode == "force":
-          F_U - BFRC_CD * u_inf = 0.5 * CD * str_a * u_inf^2
-
-    This requires V0 == 0 (or F_V == 0) and str_a active over the
-    full depth (structure.depth_zero_below >= grid.H0), since
-    P_str = rho0 * H * P_d assumes P_d is depth-uniform.
-
-    tau_mix = g * delta_rho * H^2 / P_str
-            = g * delta_rho * H / (rho0 * P_d)
-
-    Use this to size NTIMES for a run *before* it has been executed (e.g. in
-    a sensitivity sweep where each parameter combination implies a different
-    tau_mix). To check whether the actual model run mixes on this predicted
-    time scale, compare against the diagnostic P_str from compute_Pstr()
-    and the phi(t) curve from compute_phi() after the fact.
-
-    Parameters
-    ----------
-    cfg : dict
-        Resolved (or about-to-be-resolved) run config, with at least
-        structure.{CD,str_a,depth_zero_below}, bodyforce.{mode,U0,V0,BFRC_CD}
-        (or F_U/F_V in force mode), grid.H0, initial.temp_dT.
-
-    Returns
-    -------
-    dict with keys:
-        u_inf         quasi-steady speed [m/s]
-        Pd            structure-drag production [m2/s3]
-        Pstr          depth-integrated power extraction [W/m2]
-        delta_rho     top-to-bottom density difference [kg/m3]
-        tau_mix       predicted mixing time scale [s]
+    Parameters: cfg (dict) -- resolved run config.
+    Returns: dict with keys u_inf [m/s], Pd [m2/s3], Pstr [W/m2], delta_rho [kg/m3], tau_mix [s].
     """
     CD = float(cfg["structure"]["CD"])
     str_a = float(cfg["structure"]["str_a"])
@@ -59,64 +22,36 @@ def analytic_mixing_timescale(cfg: dict) -> dict:
     bf = cfg["bodyforce"]
     temp_dT = float(cfg["initial"]["temp_dT"])
 
+    # Guard against silent physics mismatches with the full-depth 1D assumptions.
     if depth_zero_below < H0:
-        raise ValueError(
-            "analytic_mixing_timescale assumes str_a is uniform over the "
-            "full water column (structure.depth_zero_below >= grid.H0)."
-        )
-    if str_a <= 0.0 or CD <= 0.0:
-        raise ValueError("analytic_mixing_timescale requires str_a > 0 and CD > 0.")
-
+        raise ValueError("analytic_mixing_timescale requires full-depth str_a (depth_zero_below >= H0).")
     c4 = cfg.get("structure", {}).get("c4")
     c1 = cfg.get("GLS", {}).get("C1")
     if c4 is not None and c1 is not None and float(c4) > float(c1):
-        raise ValueError(
-            f"structure.c4 ({c4}) > GLS.C1 ({c1}). In Carpenter et al., c4 > C1 "
-            "corresponds to reduced structure-induced mixing efficiency "
-            "(c4 = C1 is the neutral point). In this implementation that regime "
-            "is also outside the validated/numerically robust range, so "
-            "analytic_mixing_timescale() rejects it."
-        )
+        raise ValueError(f"structure.c4 ({c4}) > GLS.C1 ({c1}) is outside the validated regime.")
 
     a = 0.5 * CD * str_a
     mode = bf.get("mode")
     if mode == "uniform":
         U0 = float(bf["U0"])
-        V0 = float(bf.get("V0", 0.0))
         BFRC_CD = float(bf["BFRC_CD"])
-        if abs(V0) > 0.0:
-            raise ValueError(
-                "analytic_mixing_timescale assumes V0 == 0 (simple 1D force/"
-                "drag balance). For V0 != 0, estimate tau_mix from a model "
-                "run instead (compute_Pstr + compute_phi)."
-            )
-        if BFRC_CD <= 0.0 or U0 <= 0.0:
-            raise ValueError("analytic_mixing_timescale requires BFRC_CD > 0 and U0 > 0 in uniform mode.")
+        if abs(float(bf.get("V0", 0.0))) > 0.0:
+            raise ValueError("analytic_mixing_timescale assumes V0 == 0.")
+        # Positive root of BFRC_CD * (U0 - u) = a * u^2 (written to avoid cancellation).
         u_inf = (2.0 * BFRC_CD * U0) / (BFRC_CD + np.sqrt(BFRC_CD ** 2 + 4.0 * a * BFRC_CD * U0))
     elif mode == "force":
         F_U = float(bf.get("F_U", 0.0))
-        F_V = float(bf.get("F_V", 0.0))
         BFRC_CD = float(bf.get("BFRC_CD", 0.0))
-        if abs(F_V) > 0.0:
-            raise ValueError(
-                "analytic_mixing_timescale assumes F_V == 0 (simple 1D force/"
-                "drag balance). For F_V != 0, estimate tau_mix from a model "
-                "run instead (compute_Pstr + compute_phi)."
-            )
-        if F_U <= 0.0:
-            raise ValueError("analytic_mixing_timescale requires F_U > 0 in force mode.")
+        if abs(float(bf.get("F_V", 0.0))) > 0.0:
+            raise ValueError("analytic_mixing_timescale assumes F_V == 0.")
+        # Positive root of F_U - BFRC_CD * u = a * u^2.
         u_inf = (2.0 * F_U) / (BFRC_CD + np.sqrt(BFRC_CD ** 2 + 4.0 * a * F_U))
     else:
-        raise ValueError(
-            f"analytic_mixing_timescale does not support bodyforce.mode={mode!r}."
-        )
-    Pd = 0.5 * CD * str_a * u_inf ** 3
+        raise ValueError(f"Unsupported bodyforce.mode={mode!r}.")
+
+    Pd = a * u_inf ** 3
     Pstr = RHO0 * H0 * Pd
     delta_rho = R0 * TCOEF * temp_dT
-
-    if delta_rho <= 0.0:
-        raise ValueError("analytic_mixing_timescale requires initial.temp_dT > 0.")
-
     tau_mix = G * delta_rho * H0 ** 2 / Pstr
 
     return {
@@ -129,57 +64,33 @@ def analytic_mixing_timescale(cfg: dict) -> dict:
 
 
 def partial_depth_power_estimate(cfg: dict) -> dict:
-    """
-    Pre-run discrete layer-by-layer estimate of structure power extraction and
-    dimensional mixing timescales for partial-depth (floating) structures and
-    uniform or depth-varying (profile) body-force currents.
+    """Layer-by-layer steady inviscid estimate of structure power extraction and
+    mixing timescales for partial-depth structures and uniform/profile currents.
 
-    Uses the exact ROMS vertical grid (compute_depths) and discrete str_a
-    mask (-z_r <= depth_zero_below), solving the local steady 1D balance
-    between UV_BODYFORCE and quadratic structure drag in each layer (neglecting
-    vertical viscous momentum redistribution across the draft base):
-
-        BFRC_CD * (s_target(z) - s_inf(z)) = 0.5 * CD * str_a(z) * s_inf(z)^2
-
-    Returns
-    -------
-    dict with keys:
-        z_r             1D array of rho-point depths (negative downward) [m]
-        dz              1D array of layer thicknesses [m]
-        str_a_z         1D array of discrete str_a(z) [m-1]
-        draft_eff       discrete effective structure thickness [m]
-        s_target        1D target speed profile [m/s]
-        s_inf           1D steady inviscid speed profile [m/s]
-        Pd_z            1D structure TKE production profile [m2/s3]
-        Pstr            depth-integrated power extraction [W/m2]
-        delta_rho       top-to-bottom density jump R0*TCOEF*temp_dT [kg/m3]
-        L_pyc           pycnocline length scale sqrt(zt*(H0-zt)) [m]
-        phi0_twolayer   ideal sharp two-layer initial PEA [J/m2]
-        tau_mix_H0      g * delta_rho * H0^2 / Pstr [s] (inf if Pstr == 0)
-        tau_mix_pyc     g * delta_rho * L_pyc^2 / Pstr [s] (inf if Pstr == 0)
+    Parameters: cfg (dict) -- resolved run config.
+    Returns: dict with z_r, dz, str_a_z, draft_eff, s_target, s_inf, Pd_z, Pstr,
+             delta_rho, L_pyc, phi0_twolayer, tau_mix_H0, tau_mix_pyc.
     """
     H0 = float(cfg["grid"]["H0"])
     N = int(cfg["grid"]["N"])
-    HC = float(cfg["vertical"]["HC"])
-    THETA_S = float(cfg["vertical"]["THETA_S"])
-    THETA_B = float(cfg["vertical"]["THETA_B"])
-
-    z_r_3d, z_w_3d = compute_depths(np.array([[H0]]), HC, THETA_S, THETA_B, N)
+    v = cfg["vertical"]
+    z_r_3d, z_w_3d = compute_depths(np.array([[H0]]), float(v["HC"]), float(v["THETA_S"]), float(v["THETA_B"]), N)
     z_r = z_r_3d[:, 0, 0]
-    z_w = z_w_3d[:, 0, 0]
-    dz = np.diff(z_w)
+    dz = np.diff(z_w_3d[:, 0, 0])
 
     CD = float(cfg["structure"]["CD"])
     str_a_val = float(cfg["structure"]["str_a"])
     depth_zero_below = float(cfg["structure"].get("depth_zero_below", 1.0e9))
-    str_a_z = np.where((-z_r) <= depth_zero_below, str_a_val, 0.0)
-    draft_eff = float(dz[(-z_r) <= depth_zero_below].sum()) if str_a_val > 0 else 0.0
+    in_struct = (-z_r) <= depth_zero_below
+    str_a_z = np.where(in_struct, str_a_val, 0.0)
+    draft_eff = float(dz[in_struct].sum()) if str_a_val > 0 else 0.0
 
     bf = cfg["bodyforce"]
     mode = bf.get("mode", "uniform")
     BFRC_CD = float(bf.get("BFRC_CD", 0.0))
     a_z = 0.5 * CD * str_a_z
 
+    # Local balance per layer (neglecting vertical viscous momentum transfer across draft base).
     if mode in ("uniform", "profile"):
         z_col = z_r[:, np.newaxis, np.newaxis]
         u_t, v_t = resolve_velocity_profile(bf, z_col, z_col, repo_root=repo_root_from_cfg(cfg))
@@ -198,14 +109,13 @@ def partial_depth_power_estimate(cfg: dict) -> dict:
         s_target = np.full_like(z_r, F_mag / BFRC_CD if BFRC_CD > 0 else np.nan)
         s_inf = (2.0 * F_mag) / (BFRC_CD + np.sqrt(BFRC_CD ** 2 + 4.0 * a_z * F_mag))
     else:
-        raise ValueError(f"Unsupported bodyforce.mode={mode!r} in partial_depth_power_estimate.")
+        raise ValueError(f"Unsupported bodyforce.mode={mode!r}.")
 
     Pd_z = a_z * (s_inf ** 3)
     Pstr = float(RHO0 * np.sum(Pd_z * dz))
 
-    temp_dT = float(cfg["initial"]["temp_dT"])
+    delta_rho = R0 * TCOEF * float(cfg["initial"]["temp_dT"])
     zt = float(cfg["initial"]["temp_zt"])
-    delta_rho = R0 * TCOEF * temp_dT
     L_pyc = float(np.sqrt(max(0.0, zt * (H0 - zt))))
     phi0_twolayer = 0.5 * G * delta_rho * (L_pyc ** 2)
 
