@@ -1,3 +1,0 @@
-hash_exact,status,run_name,resolved_config,params
-f0527fa19f3e,done,shear_spar,/home/ansju8054/mixtest_1d/runs/shear_spar/resolved_config.yaml,"draft: 90.0; forcing: shear_profile; str_a: 0.016666666666666666; structure_type: spar; uniform_baseline_run: current_spar_u0p15"
-c5f1bc94797c,done,shear_semisub,/home/ansju8054/mixtest_1d/runs/shear_semisub/resolved_config.yaml,"draft: 20.0; forcing: shear_profile; str_a: 0.075; structure_type: semisub; uniform_baseline_run: current_semisub_u0p15"

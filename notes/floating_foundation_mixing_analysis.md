@@ -52,7 +52,7 @@ The following figure illustrates two parts of the problem:
 
 `H0 = 200`, `Δρ = 1.05`, `U0 = 0.2`, `z_t` = 20 and 50 m, `str_a` scale x0.14 (farm-average equivalent, 214 d), x1 (30 d), x10 (3 d), x100 (0.5 d), each with `wakeref` controls at 30 d and 214 d.
 
-![pilot](../figures/archive/floating_pilot_stra_collapse.png)
+![pilot](../figures/floating_pilot_stra_collapse.png)
 
 RMSE of `phi*_corr(t*)` against the 1-turbine curve (`sweeps/floating_pilot_stra/summary_metrics.csv`):
 
@@ -86,7 +86,6 @@ Definitions below match the implementation in `analysis/floating_foundation_anal
 
 **Why `phi_star_corr`, not `phi_star_raw`?** Background diffusivity and (for the sheared Sweep 2 profiles) ambient shear mixing can by themselves erode a non-trivial fraction of PEA over 15-30 days (Sweep 0: 0.5-1.1 % from `AKT_BAK` alone over 214 d; Sweep 2 section 6.2 point 4: 0.03-100 % from ambient shear alone, depending on `r`/`Δρ`/`z_t`). `phi_star_raw` mixes this background effect in with the structure's effect, so cross-run comparisons (e.g. collapsing different `str_a` scalings onto one curve, section 3) only work cleanly on `phi_star_corr`. The cost: `phi_star_corr` assumes the two effects are additive (structure-induced loss and background loss just subtract), which is not itself tested and can break down when the `wakeref` is nearly fully mixed already (section 6.2 point 4) -- in that regime `delta_pea_str` saturates towards `phi0 - phi(t)` regardless of the structure, so `phi_star_corr` loses discriminating power. Report both when this caveat matters.
 
-**Units: why is PEA in J m⁻³, not J m⁻²?** `compute_phi` (and `phi`/`phi0`/`delta_pea_str` above) returns J m⁻² (energy per unit horizontal area, Carpenter et al.'s original convention: an integral over depth, not a mean). The whole-column `ΔPEA_200` figures/CSV columns divide `delta_pea_str` by `H0` to get J m⁻³ (equivalent to the slab definition below, applied over the whole column). `ΔPEA_50`/`ΔPEA_150`/`pea50`/`pea150` are *not* simply `delta_pea_str` divided by 50/150 m -- they come from a separate function (`_compute_pea_slab_series`, the exact 1D counterpart of the Norkyst `pea` definition, see `structure-mixing-norkyst-analysis`'s `metrics` skill) that integrates density only over the shallower slab `[zmin, 0]` and divides by that slab's own thickness, `PEA = (1/H_slab) * integral_{zmin}^{0} g*(rho_mean - rho)*z dz`. Either way the division is by a *fixed* depth per run, which rescales the number by a constant and does not change `phi_star_raw`/`phi_star_corr` (normalized by `phi0`, not divided by depth) -- but it does matter when comparing *absolute* J m⁻³ numbers across runs/integration depths or against Norkyst `pea50`/`pea150` products, since e.g. `ΔPEA_200` and `ΔPEA_50` for the same run are not directly comparable (see section 5.2's metric-reversal discussion).
 
 ## 5. Sweep 1: uniform flow (108 runs)
 
@@ -101,7 +100,7 @@ Definitions below match the implementation in `analysis/floating_foundation_anal
 
 (From `sweeps/floating_uniform/summary_metrics.csv`; check the file for all values.)
 
-![15-day erosion](../figures/archive/floating_uniform_15d_pea_regimes.png)
+![15-day erosion](../figures/floating_uniform_15d_pea_regimes.png)
 
 ### 5.1 Main findings
 
@@ -111,7 +110,7 @@ Definitions below match the implementation in `analysis/floating_foundation_anal
 4. **The semisub stalls when `z_t` > draft.** Overall 32 of the 72 structure runs never reach 10 % loss in 30 d; these are mostly semisub runs with `z_t` >= ~25-35 m and `Δρ` >= 1 (see first panel of the `t10` figure). Erosion is slowed because the structure-produced TKE is confined to the upper 26 m, and strong `N^2` at the interface blocks downward diffusion (see mechanism figure, where TKE for the semisub falls to the floor value 1e-8 below ~45 m).
 5. **The spar spends most of its drag below the pycnocline.** At `z_t` = 20 m, ~84 % of the spar's drag layer (by thickness) is below the pycnocline. Hypothesis (not tested): its mixing efficiency per unit power is still higher than the semisub's at `z_t` > 25 m because the deep TKE can erode the interface from below, whereas the semisub's TKE is cut off at its draft.
 
-![vertical mechanism](../figures/archive/floating_profiles_vertical_mechanism.png)
+![vertical mechanism](../figures/floating_profiles_vertical_mechanism.png)
 
 ### 5.2 Metric reversal: what you measure matters
 
@@ -125,13 +124,13 @@ Whole-column PEA (`PEA_200`) favours the spar. **Upper-ocean PEA (`PEA_50`, same
 
 (`ΔPEA_200` from `dPEA_15d_Jm3`, `ΔPEA_50` from `dPEA50_15d_Jm3`; both in `summary_metrics.csv`.)
 
-![metric reversal](../figures/archive/floating_pea50_vs_pea200_metric_reversal.png)
+![metric reversal](../figures/floating_pea50_vs_pea200_metric_reversal.png)
 
 Interpretation: PEA depends on the integration depth. Mixing that happens entirely in the top 26 m (semisub) removes PEA relative to a 50 m reference very effectively but barely changes the 200 m column. The spar's deep mixing mostly moves buoyancy over a much larger column. For comparison with the Norkyst `pea50`/`pea150` products, `PEA_50` is the natural metric; for the full water column or for ecosystem effects, it is not obvious which is more relevant. I recommend reporting both. Also note that `PEA_50` is partly self-referential: when `z_t` is at 50 m, the 0-50 m slab sits entirely above the pycnocline and the spar/semisub values converge, and for `z_t` = 80 m `PEA_50` is ~0 by construction (the figure shows zero; `loss50` percentages for those rows are meaningless and are noisy in the CSV).
 
 ### 5.3 Scaling
 
-![t10 and efficiency](../figures/archive/floating_uniform_t10_and_efficiency.png)
+![t10 and efficiency](../figures/floating_uniform_t10_and_efficiency.png)
 
 - Define `Γ = (d(Δφ_str)/dt) / P_str`, the PEA gained per unit power extracted, over days 0.5-2.5 (before saturation; runs with >25 % loss by day 3 excluded). With `d_eff` the discrete draft, **both structures lie on one curve in `z_t/d_eff`**:
 
@@ -153,7 +152,7 @@ Profile: `u(z) = u_deep + (u_surf - u_deep) exp(-z/h_s)`, solved on the discrete
 
 Matched depth-mean speed implies that **power extracted by the semisub increases 2.7x (r = 1.4) and 6.9x (r = 2.0)**, versus 1.3x and 2.3x for the spar. At r = 1.4 the two structures extract the same power (0.0130 vs 0.0136); at r = 2.0 the semisub extracts more.
 
-![shear comparison](../figures/archive/floating_shear_comparison.png)
+![shear comparison](../figures/floating_shear_comparison.png)
 
 ### 6.1 Results (`Δρ` = 1.05, day 15; ratios semisub/spar)
 
@@ -178,7 +177,7 @@ Matched depth-mean speed implies that **power extracted by the semisub increases
 5. **The sign of the `PEA_50` and SST comparison changes with shear.** For r = 1.0 the semisub is better than the spar for `PEA_50` and SST at `z_t` <= 25 m; for r = 2.0 it is neutral or slightly worse at `z_t` = 12 m (0.7-0.9), ; my guess (untested) is that the spar's drag also covers the upper 26 m, so the semisub's edge comes only from its 2.5x higher `str_a` there, and the added shear power in that layer does not change this ratio.
 6. **Sensitivity to decay scale** (right panel of the second figure): changing `h_s` from 20 to 50 m (at fixed r and mean speed) changes the 15-d `ΔPEA_200` by 8 % (`z_t` = 12), 17 % (25), 22 % (40) for the spar, and by 8 %, 5 %, 14 % for the semisub. The ordering spar > semisub in whole-column PEA is unchanged. Direction of the `h_s` effect differs: for the spar `ΔPEA_200` increases with `h_s`; for the semisub at `z_t` = 12 m it decreases (16.0 / 15.2 / 14.8 J m^-3 for `h_s` = 20 / 35 / 50 m).
 
-![shear efficiency and h_s](../figures/archive/floating_shear_efficiency_and_hs.png)
+![shear efficiency and h_s](../figures/floating_shear_efficiency_and_hs.png)
 
 ## 7. Answers to the original questions and recommendations
 
