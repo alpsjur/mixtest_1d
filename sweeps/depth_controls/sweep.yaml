@@ -1,0 +1,26 @@
+sweep:
+  id: thermocline thickness control across depths (16 runs)
+  base_config: configs/baseline.yaml
+  apply_config: configs/variants/dimensional_analysis.yaml
+
+  pairs:
+    - {H0: 40.0, temp_zt: 20.0}
+    - {H0: 75.0, temp_zt: 37.5}
+    - {H0: 150.0, temp_zt: 75.0}
+    - {H0: 300.0, temp_zt: 150.0}
+
+  parameters:
+    initial.temp_ht: [5.0, 20.0]
+    structure.c4: [0.45, 0.95]
+
+  fixed:
+    structure.str_a: 7.5e-3
+    structure.CD: 0.63
+    initial.temp_dT: 10.0
+    bodyforce.U0: 0.2
+
+  sync_initial_U0: true
+  run_name_template: "depht_H{grid.H0}_ht{initial.temp_ht}_c4{structure.c4}"
+  output_dir: "sweeps/depth_controls"
+  ntimes_margin: 3.0
+  target_frames: 240

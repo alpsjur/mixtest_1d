@@ -1,0 +1,33 @@
+sweep:
+  id: depth and c4 scaling sweep at fixed zt/H0 (60 runs)
+  base_config: configs/baseline.yaml
+  apply_config: configs/variants/dimensional_analysis.yaml
+
+  pairs:
+    - {H0: 40.0, temp_zt: 12.0}
+    - {H0: 40.0, temp_zt: 20.0}
+    - {H0: 75.0, temp_zt: 22.5}
+    - {H0: 75.0, temp_zt: 37.5}
+    - {H0: 100.0, temp_zt: 30.0}
+    - {H0: 100.0, temp_zt: 50.0}
+    - {H0: 150.0, temp_zt: 45.0}
+    - {H0: 150.0, temp_zt: 75.0}
+    - {H0: 200.0, temp_zt: 60.0}
+    - {H0: 200.0, temp_zt: 100.0}
+    - {H0: 300.0, temp_zt: 90.0}
+    - {H0: 300.0, temp_zt: 150.0}
+
+  parameters:
+    structure.c4: [0.25, 0.45, 0.80, 0.95, 0.99]
+
+  fixed:
+    structure.str_a: 7.5e-3
+    structure.CD: 0.63
+    initial.temp_dT: 10.0
+    bodyforce.U0: 0.2
+
+  sync_initial_U0: true
+  run_name_template: "dep_H{grid.H0}_zt{initial.temp_zt}_c4{structure.c4}"
+  output_dir: "sweeps/depth_c4_scaling"
+  ntimes_margin: 3.0
+  target_frames: 240
