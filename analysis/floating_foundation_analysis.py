@@ -156,11 +156,6 @@ def _write_csv(path: str, rows: list) -> None:
 def analyze_pilot(manifest_path: str = "sweeps/floating_pilot_stra/manifest.yaml") -> list:
     """Analyze Sweep 0 (partial-depth str_a scaling pilot) and save summary CSV + collapse figure."""
     data_by_name, meta_by_name, _ = _load_done_runs(manifest_path)
-
-    wakeref_map = {
-        (float(meta["initial.temp_zt"]), meta["scale_label"]): data_by_name[name]
-        for name, meta in meta_by_name.items() if meta["foundation"] == "wakeref"
-    }
     A_045 = float(A_c4_model(0.45, **DEFAULT_A_C4_PARAMS))
 
     summary_rows = []
@@ -176,25 +171,17 @@ def analyze_pilot(manifest_path: str = "sweeps/floating_pilot_stra/manifest.yaml
                 "run_name": name, "foundation": fnd, "scale_label": sc_label, "scale_factor": 0.0,
                 "temp_zt_m": zt, "duration_days": round(float(d["days"][-1]), 3),
                 "Pstr_theory_Wm2": 0.0, "Pstr_diag_Wm2": 0.0, "du_draft_step_ms": 0.0,
-                "raw_loss_end_pct": round(100.0 * raw_loss, 4), "corr_loss_end_pct": 0.0,
-                "t_star_pyc_end": 0.0, "rho_rel_err": d["rho_rel_err"],
+                "loss_end_pct": round(100.0 * raw_loss, 4),
+                "t_star_end": 0.0, "rho_rel_err": d["rho_rel_err"],
             })
             continue
 
-        # Subtract background (AKT_BAK) drift using the longest matching wakeref run.
-        w_ref = wakeref_map.get((zt, "214d")) or wakeref_map.get((zt, "30d"))
-        dphi_str = np.interp(d["days"], w_ref["days"], w_ref["phi"]) - d["phi"]
-        phi_star_raw = d["phi"] / d["phi0"]
-        phi_star_corr = 1.0 - dphi_str / d["phi0"]
-
+        phi_star = d["phi"] / d["phi0"]
         t_sec = d["days"] * 86400.0
-        denom_pyc = G * d["delta_rho"] * (d["L_pyc"] ** 2)
-        t_star_pyc = t_sec * d["Pstr_diag"] / denom_pyc
-        t_star_local = t_sec * (d["Pstr_diag"] * d["H0"] / d["draft_eff"]) / denom_pyc
+        t_star = t_sec * d["Pstr_diag"] / d["phi0"]
 
         curves[(zt, fnd)][sc_label] = {
-            "days": d["days"], "t_star_pyc": t_star_pyc, "t_star_local": t_star_local,
-            "phi_star_raw": phi_star_raw, "phi_star_corr": phi_star_corr,
+            "days": d["days"], "t_star": t_star, "phi_star": phi_star,
             "factor": float(meta["scale_factor"]), "du_step": d["du_draft_step"],
         }
         summary_rows.append({
@@ -203,26 +190,22 @@ def analyze_pilot(manifest_path: str = "sweeps/floating_pilot_stra/manifest.yaml
             "duration_days": round(float(d["days"][-1]), 3),
             "Pstr_theory_Wm2": d["Pstr_theory"], "Pstr_diag_Wm2": d["Pstr_diag"],
             "du_draft_step_ms": round(d["du_draft_step"], 6),
-            "raw_loss_end_pct": round(100.0 * (1.0 - phi_star_raw[-1]), 4),
-            "corr_loss_end_pct": round(100.0 * (1.0 - phi_star_corr[-1]), 4),
-            "t_star_pyc_end": round(float(t_star_pyc[-1]), 4), "rho_rel_err": d["rho_rel_err"],
+            "loss_end_pct": round(100.0 * (1.0 - phi_star[-1]), 4),
+            "t_star_end": round(float(t_star[-1]), 4), "rho_rel_err": d["rho_rel_err"],
         })
 
-    # Pairwise RMSE against 1-turbine reference on overlapping t*_pyc grid.
+    # Pairwise RMSE against 1-turbine reference on overlapping t* grid.
     for r in summary_rows:
         if r["foundation"] == "wakeref":
-            r["rmse_vs_1turb_corr"] = r["rmse_vs_1turb_raw"] = 0.0
+            r["rmse_vs_1turb"] = 0.0
             continue
         ref_c = curves[(r["temp_zt_m"], r["foundation"])].get("1turb")
         cur_c = curves[(r["temp_zt_m"], r["foundation"])].get(r["scale_label"])
         if ref_c and cur_c:
-            ts = np.linspace(0.0, min(ref_c["t_star_pyc"][-1], cur_c["t_star_pyc"][-1]), 200)
-            r["rmse_vs_1turb_corr"] = round(float(np.sqrt(np.mean(
-                (np.interp(ts, cur_c["t_star_pyc"], cur_c["phi_star_corr"])
-                 - np.interp(ts, ref_c["t_star_pyc"], ref_c["phi_star_corr"])) ** 2))), 5)
-            r["rmse_vs_1turb_raw"] = round(float(np.sqrt(np.mean(
-                (np.interp(ts, cur_c["t_star_pyc"], cur_c["phi_star_raw"])
-                 - np.interp(ts, ref_c["t_star_pyc"], ref_c["phi_star_raw"])) ** 2))), 5)
+            ts = np.linspace(0.0, min(ref_c["t_star"][-1], cur_c["t_star"][-1]), 200)
+            r["rmse_vs_1turb"] = round(float(np.sqrt(np.mean(
+                (np.interp(ts, cur_c["t_star"], cur_c["phi_star"])
+                 - np.interp(ts, ref_c["t_star"], ref_c["phi_star"])) ** 2))), 5)
 
     out_csv = os.path.join(ROOT_DIR, "sweeps/floating_pilot_stra/summary_metrics.csv")
     _write_csv(out_csv, summary_rows)
@@ -244,11 +227,8 @@ def analyze_pilot(manifest_path: str = "sweeps/floating_pilot_stra/manifest.yaml
                 if sc_key not in cdict:
                     continue
                 c = cdict[sc_key]
-                ax.plot(c["t_star_pyc"], c["phi_star_corr"], color=col, ls=ls, lw=lw, label=lbl)
-                if sc_key == "farm_avg":
-                    ax.plot(c["t_star_pyc"], c["phi_star_raw"], color=col, ls=":", lw=1.1, alpha=0.55,
-                            label="Farm-avg raw (incl. AKT_BAK)")
-                tmax_plot = max(tmax_plot, float(c["t_star_pyc"][-1]))
+                ax.plot(c["t_star"], c["phi_star"], color=col, ls=ls, lw=lw, label=lbl)
+                tmax_plot = max(tmax_plot, float(c["t_star"][-1]))
 
             if tmax_plot > 0:
                 ts_grid = np.linspace(0.0, tmax_plot, 250)
@@ -261,8 +241,8 @@ def analyze_pilot(manifest_path: str = "sweeps/floating_pilot_stra/manifest.yaml
             regime = r"$z_t < d$, direct" if zt < draft_val else r"$z_t > d$, sub-draft"
             fnd_short = FOUNDATION_LABELS[fnd].split(" (")[0]
             ax.set_title(rf"{fnd_short} ($d={draft_val}$ m), $z_t={zt:.0f}$ m ({regime})", fontsize=10, fontweight="bold")
-            ax.set(xlabel=r"$t^*_{\mathrm{pyc}} = t\,P_{\mathrm{str,diag}} / (g\,\Delta\rho\,L_{\mathrm{pyc}}^2)$",
-                   ylabel=r"$\phi^*_{\mathrm{corr}}(t) = 1 - \Delta\phi_{\mathrm{str}}/\phi_0$")
+            ax.set(xlabel=r"$t^* = t\,P_{\mathrm{str}} / \phi(0)$",
+                   ylabel=r"$\phi^*(t) = \phi(t)/\phi(0)$")
             ax.grid(True, alpha=0.28)
             if row_i == 0 and col_j == 0:
                 ax.legend(fontsize=8.0, loc="lower left")
@@ -304,20 +284,16 @@ def analyze_uniform(manifest_path: str = "sweeps/floating_uniform/manifest.yaml"
         dpea50_15d = _interp_at_day(d["days"], dpea50_str, 15.0)
         loss50_15d_pct = 100.0 * dpea50_15d / pea50_0 if pea50_0 > 1.0 else np.nan
         t10_days = _crossing_time(d["days"], frac_loss, threshold=0.10)
-        denom_pyc = G * d["delta_rho"] * (d["L_pyc"] ** 2)
 
         if d["Pstr_diag"] > 0:
-            t_star_pyc = (d["days"] * 86400.0) * d["Pstr_diag"] / denom_pyc
-            Pstr_equiv = d["Pstr_diag"] * (H0 / d["draft_eff"])
-            t_star_local = (d["days"] * 86400.0) * Pstr_equiv / denom_pyc
-            t10_star_pyc = (t10_days * 86400.0) * d["Pstr_diag"] / denom_pyc if np.isfinite(t10_days) else np.nan
-            t10_star_local = (t10_days * 86400.0) * Pstr_equiv / denom_pyc if np.isfinite(t10_days) else np.nan
+            t_star = (d["days"] * 86400.0) * d["Pstr_diag"] / d["phi0"]
+            t10_star = (t10_days * 86400.0) * d["Pstr_diag"] / d["phi0"] if np.isfinite(t10_days) else np.nan
             gamma_eff_early = ((_interp_at_day(d["days"], dphi_str, 2.5) - _interp_at_day(d["days"], dphi_str, 0.5))
                                / (2.0 * 86400.0)) / d["Pstr_diag"]
             gamma_eff_15d = (_interp_at_day(d["days"], dphi_str, 15.0) / (15.0 * 86400.0)) / d["Pstr_diag"]
         else:
-            t_star_pyc = t_star_local = np.zeros_like(d["days"])
-            t10_star_pyc = t10_star_local = np.nan
+            t_star = np.zeros_like(d["days"])
+            t10_star = np.nan
             gamma_eff_early = gamma_eff_15d = 0.0
 
         row = {
@@ -339,16 +315,15 @@ def analyze_uniform(manifest_path: str = "sweeps/floating_uniform/manifest.yaml"
             "loss_15d_pct": round(100.0 * _interp_at_day(d["days"], frac_loss, 15.0), 3),
             "loss_30d_pct": round(100.0 * _interp_at_day(d["days"], frac_loss, 30.0), 3),
             "t10_days": round(t10_days, 3) if np.isfinite(t10_days) else np.nan,
-            "t10_star_pyc": round(t10_star_pyc, 4) if np.isfinite(t10_star_pyc) else np.nan,
-            "t10_star_local": round(t10_star_local, 4) if np.isfinite(t10_star_local) else np.nan,
+            "t10_star": round(t10_star, 4) if np.isfinite(t10_star) else np.nan,
             "gamma_eff_early": round(gamma_eff_early, 4), "gamma_eff_15d": round(gamma_eff_15d, 4),
             "wakeref_loss_30d_pct": round(100.0 * (w["phi0"] - w["phi"][-1]) / w["phi0"], 4),
             "rho_rel_err": d["rho_rel_err"],
         }
         summary_rows.append(row)
         ts_store[(fnd, zt, dT, u0)] = {
-            **row, "days": d["days"], "phi_star_corr": 1.0 - frac_loss,
-            "t_star_pyc": t_star_pyc, "t_star_local": t_star_local, "resolved_config": cfg_map[name],
+            **row, "days": d["days"], "phi_star": d["phi"] / d["phi0"],
+            "t_star": t_star, "resolved_config": cfg_map[name],
         }
 
     summary_rows.sort(key=lambda r: (r["foundation"], r["U0_ms"], r["temp_dT_C"], r["temp_zt_m"]))
@@ -435,9 +410,10 @@ def analyze_uniform(manifest_path: str = "sweeps/floating_uniform/manifest.yaml"
     gamma_hill = lambda x, g0, x0, p: g0 / (1.0 + (x / x0) ** p)
     popt_g, _ = curve_fit(gamma_hill, np.array(fit_x_g), np.array(fit_y_g), p0=[0.30, 1.3, 2.2])
     r2_g = 1.0 - np.sum((np.array(fit_y_g) - gamma_hill(np.array(fit_x_g), *popt_g)) ** 2) / np.sum((np.array(fit_y_g) - np.mean(fit_y_g)) ** 2)
+    print(f"Gamma fit: g0={popt_g[0]:.4f}, x0={popt_g[1]:.4f}, p={popt_g[2]:.4f}, R^2={r2_g:.4f}")
     xg = np.geomspace(0.08, 3.4, 200)
     ax1.plot(xg, gamma_hill(xg, *popt_g), color="black", lw=1.8,
-             label=rf"Fit ($R^2={r2_g:.3f}$): $\Gamma_0={popt_g[0]:.2f}, \xi_0={popt_g[1]:.2f}$")
+             label=rf"Fit ($R^2={r2_g:.3f}$): $\Gamma_0={popt_g[0]:.2f}, \xi_0={popt_g[1]:.2f}, p={popt_g[2]:.2f}$")
     ax1.axvline(1.0, color="gray", ls="--", lw=1.0, label=r"$z_t / d_{\mathrm{eff}} = 1$")
     ax1.set(xscale="log", xlabel=r"Normalized pycnocline depth $z_t / d_{\mathrm{eff}}$",
             ylabel=r"Initial efficiency $\Gamma_{\mathrm{eff}} = (-\Delta\phi_{\mathrm{str}}/\Delta t)/P_{\mathrm{str}}$")
@@ -453,27 +429,28 @@ def analyze_uniform(manifest_path: str = "sweeps/floating_uniform/manifest.yaml"
             for dT in dT_vals:
                 for u0 in u0_vals:
                     rec = ts_store[(fnd, zt, dT, u0)]
-                    if np.isfinite(rec["t10_star_pyc"]):
+                    if np.isfinite(rec["t10_star"]):
                         xs_f.append(rec["zt_over_draft"])
-                        ys_f.append(rec["t10_star_pyc"])
+                        ys_f.append(rec["t10_star"])
         fit_x_t.extend(xs_f)
         fit_y_t.extend(ys_f)
         ax2.scatter(xs_f, ys_f, color=FOUNDATION_COLORS[fnd], marker="o" if fnd == "spar" else "s",
                     s=38, alpha=0.82, label=FOUNDATION_LABELS[fnd])
 
     t10_law = lambda x, t0, x0, q: t0 * (1.0 + (x / x0) ** q)
-    popt_t, _ = curve_fit(t10_law, np.array(fit_x_t), np.array(fit_y_t), p0=[0.17, 0.95, 1.8])
+    popt_t, _ = curve_fit(t10_law, np.array(fit_x_t), np.array(fit_y_t), p0=[0.34, 0.95, 1.8])
     r2_t = 1.0 - np.sum((np.array(fit_y_t) - t10_law(np.array(fit_x_t), *popt_t)) ** 2) / np.sum((np.array(fit_y_t) - np.mean(fit_y_t)) ** 2)
+    x_grid_s = np.linspace(0.0, 1.0, 2000)
+    t10_univ = float(np.interp(0.90, shape_function(x_grid_s)[::-1], x_grid_s[::-1])) * A_045
+    print(f"t*_10 fit (N={len(fit_x_t)}): t0={popt_t[0]:.4f}, x0={popt_t[1]:.4f}, q={popt_t[2]:.4f}, R^2={r2_t:.4f} (full-depth t*_10={t10_univ:.4f})")
     xt = np.geomspace(0.08, 2.2, 200)
     ax2.plot(xt, t10_law(xt, *popt_t), color="black", lw=1.9,
              label=rf"Master fit ($R^2={r2_t:.3f}$): $t^*_0={popt_t[0]:.3f}[1+(z_t/({popt_t[1]:.2f}d))^{{{popt_t[2]:.2f}}}]$")
-    x_grid_s = np.linspace(0.0, 1.0, 2000)
-    t10_univ = float(np.interp(0.90, shape_function(x_grid_s)[::-1], x_grid_s[::-1])) * A_045
     ax2.axhline(t10_univ, color="#7b3294", ls=":", lw=1.4, label=rf"Full-depth $S(t^*/A)$ ($t^*_{{10\%}}={t10_univ:.3f}$)")
     ax2.axvline(1.0, color="gray", ls="--", lw=1.0)
     ax2.set(xscale="log", xlabel=r"Normalized pycnocline depth $z_t / d_{\mathrm{eff}}$",
-            ylabel=r"Dimensionless 10%-loss time $t^*_{10\%,\mathrm{pyc}}$")
-    ax2.set_title(r"(c) Universal $t^*_{10\%,\mathrm{pyc}}$ Collapse ($N=40$)", fontsize=10.5, fontweight="bold")
+            ylabel=r"Dimensionless 10%-loss time $t^*_{10\%} = t_{10\%}\,P_{\mathrm{str}}/\phi(0)$")
+    ax2.set_title(rf"(c) Universal $t^*_{{10\%}}$ Collapse ($N={len(fit_x_t)}$)", fontsize=10.5, fontweight="bold")
     ax2.grid(True, which="both", alpha=0.28)
     ax2.legend(fontsize=7.3, loc="upper left")
 

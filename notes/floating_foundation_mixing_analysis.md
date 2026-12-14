@@ -54,37 +54,34 @@ The following figure illustrates two parts of the problem:
 
 ![pilot](../figures/floating_pilot_stra_collapse.png)
 
-RMSE of `phi*_corr(t*)` against the 1-turbine curve (`sweeps/floating_pilot_stra/summary_metrics.csv`):
+RMSE of `phi*(t*)` (`φ* = φ/φ(0)`, `t* = t · P_str / φ(0)`) against the 1-turbine curve (`sweeps/floating_pilot_stra/summary_metrics.csv`):
 
 | | x0.14 | x10 | x100 |
 |---|---|---|---|
-| Spar, `z_t` = 20 | 0.0013 | 0.0078 | 0.038 |
-| Spar, `z_t` = 50 | 0.0006 | 0.0019 | 0.011 |
-| Semisub, `z_t` = 20 | 0.0013 | 0.0003 | 0.0018 |
-| Semisub, `z_t` = 50 | 0.0006 | 0.0002 | 0.0009 |
+| Spar, `z_t` = 20 | 0.0064 | 0.0085 | 0.039 |
+| Spar, `z_t` = 50 | 0.0032 | 0.0022 | 0.011 |
+| Semisub, `z_t` = 20 | 0.0041 | 0.0009 | 0.0024 |
+| Semisub, `z_t` = 50 | 0.0032 | 0.0006 | 0.0012 |
 
 **Scaling `str_a`**:
-- **Farm-average and 1-turbine `str_a` collapse essentially perfectly** once `wakeref` is subtracted. Without subtraction, the 214-d run drifts: background diffusion removes 1.08 % (z_t = 20) / 0.52 % (z_t = 50) of PEA by itself.
-- x10 is fine. **x100 starts to deviate for the spar** (RMSE 0.038 at `z_t` = 20): the velocity jump across the draft base reaches 3.0-3.6e-3 m/s (vs 6e-5 m/s for 1-turbine). The semisub is much less affected (why?).
+- **Farm-average and 1-turbine `str_a` collapse closely** (`RMSE ≤ 0.0064`). The small offset in the 214-day farm-average (`0.14×`) curve is due to background diffusivity (`AKT_BAK`), which removes `1.08%` (`z_t = 20`) / `0.52%` (`z_t = 50`) of PEA over 214 d, compared with only `0.15%` / `0.07%` over 30 d for 1-turbine runs.
+- x10 is fine. **x100 starts to deviate for the spar** (RMSE 0.039 at `z_t` = 20): the velocity jump across the draft base reaches 3.0-3.6e-3 m/s (vs 6e-5 m/s for 1-turbine). The semisub is much less affected (why?).
 - Consequence: all main sweeps use realistic 1-turbine `str_a`. Results for farm-average `str_a` follow by scaling time with `str_a * t` (valid in the regime tested, 0.14x; not tested for the sheared profiles).
 
 **Comparison with full-depth analysis**:
 - In the figure, the full-depth universal curve (`predict_pea.py`, purple) is *slower* than the spar (which erodes faster per unit `t*`) and *faster* than the semisub, most strongly for the semisub with `z_t` > draft. The full-depth law does not transfer to partial-depth structures, as expected.
 
 **Other observations**:
-- The kink in the semisub with a draft deeper than the pycnocline is interesting. Does the kink appear when the pycnocline is mixed down to draft depth? So that this marks a transition from direct to sub-draft mixing? It would be interesting to compare the two slopes with the other runs.
+- The kink in the semisub with a draft deeper than the pycnocline (`z_t = 20 m`) is interesting (see also the full Sweep 1 overview in Section 5.3). Does the kink appear when the pycnocline is pushed deeper than the draft, marking a transition from direct to sub-draft mixing?
 
-## 4. Theory: `phi_star`, structure-induced PEA, and units
+## 4. Theory: `phi_star`, dimensionless time `t*`, and structure-induced PEA
 
-Definitions below match the implementation in `analysis/floating_foundation_analysis.py` exactly (`extract_run_timeseries`, `analyze_pilot`/`analyze_uniform`/`analyze_shear`); this section exists so the quantities used throughout Sweeps 0-2 (and in `summary_metrics.csv`) don't have to be reverse-engineered from the code.
+Definitions below match `analysis/floating_foundation_analysis.py` and `analysis/floating_stratification_overview.py`:
 
-- **`phi(t)`**: the potential energy anomaly (PEA) of one run, from `utils.diagnostics.compute_phi` (Carpenter et al. 2016, Eq. 7), units J m⁻². `phi0 = phi(0)`.
-- **`wakeref`**: for every structure run (spar/semisub at some `str_a`), there is a matched `str_a = 0` control run with an identical background (same `z_t`, `Δρ`, current, closure). `phi_wakeref(t)` is that control's PEA time series.
-- **`delta_pea_str(t)` (code: `dphi_str`)**: `delta_pea_str(t) = phi_wakeref(t) - phi(t)`, units J m⁻². This is the PEA erosion attributable *only* to the structure, isolated by subtracting off whatever the `wakeref` run already lost on its own (background diffusivity `AKT_BAK`, and in Sweep 2 the ambient shear of the target current profile). The `ΔPEA_200`/`ΔPEA_50`/`dPEA_*d_Jm3` columns in `summary_metrics.csv` and the sweep figures are `delta_pea_str` divided by a depth (see the units note below) at a fixed day.
-- **`phi_star_raw(t)` (code: `phi_star_raw`)**: `phi_star_raw(t) = phi(t) / phi0`, the normalized stratification remaining in the structure run *by itself*. This still contains whatever the `wakeref` would have lost on its own -- it does not isolate the structure's effect.
-- **`phi_star_corr(t)` (code: `phi_star_corr`)**: `phi_star_corr(t) = 1 - delta_pea_str(t) / phi0`. Substituting `delta_pea_str = phi_wakeref - phi` gives the equivalent form `phi_star_corr(t) = phi_star_raw(t) + (1 - phi_wakeref(t)/phi0)`: the raw curve, with the `wakeref`'s own fractional loss added back. `phi_star_corr = 1` means the structure run lost *exactly* as much PEA as its `wakeref` control (i.e. the structure itself contributed zero extra mixing); `phi_star_corr` decreasing below 1 is the structure's own, isolated, contribution.
-
-**Why `phi_star_corr`, not `phi_star_raw`?** Background diffusivity and (for the sheared Sweep 2 profiles) ambient shear mixing can by themselves erode a non-trivial fraction of PEA over 15-30 days (Sweep 0: 0.5-1.1 % from `AKT_BAK` alone over 214 d; Sweep 2 section 6.2 point 4: 0.03-100 % from ambient shear alone, depending on `r`/`Δρ`/`z_t`). `phi_star_raw` mixes this background effect in with the structure's effect, so cross-run comparisons (e.g. collapsing different `str_a` scalings onto one curve, section 3) only work cleanly on `phi_star_corr`. The cost: `phi_star_corr` assumes the two effects are additive (structure-induced loss and background loss just subtract), which is not itself tested and can break down when the `wakeref` is nearly fully mixed already (section 6.2 point 4) -- in that regime `delta_pea_str` saturates towards `phi0 - phi(t)` regardless of the structure, so `phi_star_corr` loses discriminating power. Report both when this caveat matters.
+- **`phi(t)`**: potential energy anomaly (PEA) of one run from `utils.diagnostics.compute_phi` (Carpenter et al. 2016, Eq. 7), units J m⁻². `phi0 = phi(0)`.
+- **`phi_star(t)`**: `φ*(t) = φ(t) / φ(0)`, the dimensionless stratification remaining. Used directly for all dimensionless collapse plots (`floating_pilot_stra_collapse.png` and `floating_uniform_stratification_both.png`).
+- **`t*` and `τ_mix`**: following `notes/mixing_timescale_analysis.md`, `τ_mix = φ(0) / P_str` and `t* = t · P_str / φ(0)`, with full-depth universal curve `S(t* / A(c4))` (`A(0.45) = 5.034`).
+- **`wakeref` and `delta_pea_str(t)` (code: `dphi_str`)**: for every structure run there is a matched `str_a = 0` control (`wakeref`) with identical background; `delta_pea_str(t) = phi_wakeref(t) - phi(t)` [J m⁻²]. Dividing by column or slab depth gives the structure-induced anomalies `ΔPEA_200`, `ΔPEA_50`, and `ΔSST`. In 30-day uniform flow (Sweep 1), `wakeref` loses `< 0.2%` of PEA from `AKT_BAK`, so `φ*(t)` needs no background correction; in sheared flow (Sweep 2), ambient shear in `wakeref` can erode `1–100%` of PEA on its own, making `wakeref` subtraction essential for isolating structure-induced anomalies (noting the additivity caveat in Section 6.2 when `wakeref` is nearly mixed).
 
 
 ## 5. Sweep 1: uniform flow (108 runs)
@@ -128,16 +125,24 @@ Whole-column PEA (`PEA_200`) favours the spar. **Upper-ocean PEA (`PEA_50`, same
 
 Interpretation: PEA depends on the integration depth. Mixing that happens entirely in the top 26 m (semisub) removes PEA relative to a 50 m reference very effectively but barely changes the 200 m column. The spar's deep mixing mostly moves buoyancy over a much larger column. For comparison with the Norkyst `pea50`/`pea150` products, `PEA_50` is the natural metric; for the full water column or for ecosystem effects, it is not obvious which is more relevant. I recommend reporting both. Also note that `PEA_50` is partly self-referential: when `z_t` is at 50 m, the 0-50 m slab sits entirely above the pycnocline and the spar/semisub values converge, and for `z_t` = 80 m `PEA_50` is ~0 by construction (the figure shows zero; `loss50` percentages for those rows are meaningless and are noisy in the CSV).
 
-### 5.3 Scaling
+### 5.3 Scaling and stratification overview
+
+![stratification overview](../figures/floating_uniform_stratification_both.png)
+*(generated by `python analysis/floating_stratification_overview.py sweeps/floating_uniform/manifest.yaml --mode both --color-by zt_over_draft --save`)*
+
+Plotting all 72 structured uniform-flow runs in both dimensional (`φ(t)` vs. days) and nondimensional (`φ*(t)` vs. `t* / A(c4)`, with `t* = t · P_str / φ(0)`) form highlights how the two foundations behave fundamentally differently:
+
+- **Spar (`d_eff = 125 m`, all runs have `z_t / d_eff < 1`)**: all 36 runs collapse onto a tight, nearly linear bundle that erodes **faster** than the full-depth universal curve `S(x)` (reaching full mixing around `t* / A(c4) ≈ 0.70–0.85`). Because the spar's drag is concentrated in the upper 125 m rather than distributed through the deep well-mixed layer below, more of its extracted power `P_str` goes directly into eroding the pycnocline.
+- **Semisub (`d_eff = 26.2 m`)**: runs with `z_t > d_eff` lie well above the full-depth curve from `t = 0` (slow sub-draft mixing). Runs starting with `z_t < d_eff` initially erode at or slightly faster than the full-depth slope, then show a distinct **bend/kink** where the curve flattens sharply and crosses above the full-depth line. *Open hypothesis to test next*: whether this kink occurs precisely when the eroding pycnocline is pushed deeper than the semisub draft (`d_eff = 26.2 m`), marking a regime shift from direct to sub-draft mixing.
 
 ![t10 and efficiency](../figures/floating_uniform_t10_and_efficiency.png)
 
-- Define `Γ = (d(Δφ_str)/dt) / P_str`, the PEA gained per unit power extracted, over days 0.5-2.5 (before saturation; runs with >25 % loss by day 3 excluded). With `d_eff` the discrete draft, **both structures lie on one curve in `z_t/d_eff`**:
+- Define `Γ = (d(Δφ_str)/dt) / P_str`, the PEA eroded per unit power extracted, over days 0.5–2.5 (before saturation; runs with >25 % loss by day 3 excluded). With `d_eff` the discrete draft, **both structures lie on one curve in `z_t/d_eff`**:
 
-  `Γ(z_t/d) ≈ 0.29 / (1 + ((z_t/d)/1.44)^p)` (`R² = 0.963`; I did not store `p` in this note, read it from the figure legend or re-run the fit in `analyze_uniform`).
+  `Γ(z_t/d) ≈ 0.291 / (1 + ((z_t/d)/1.44)^2.27)` (`R² = 0.963`).
 
-  `Γ` is ~0.29 for `z_t/d` << 1 (spar-like regime) and falls steeply beyond `z_t/d` ~ 1. I have not compared this `Γ` to the full-depth value from `mixing_timescale_analysis.md`.
-- The dimensionless 10 % time `t*_10 = t_10 * P_str / (g Δρ L_pyc²)` follows `0.161 [1 + (z_t/(0.92 d))^1.76]` (`R² = 0.970`, N = 40 runs that reached 10 %). The plateau 0.16 is lower than the full-depth value (0.226 from `shape_function` at S = 0.9), meaning early erosion is *faster* in t* than the universal full-depth curve. This is not a contradiction: the full-depth curve is a fit to the whole 0-95 % decay, not the first 10 %.
+  `Γ` plateaus at `~0.29` for `z_t/d ≪ 1` (spar-like regime) — noticeably higher than the full-depth bulk efficiency `Γ_full ≈ 0.207` (`1/A(0.45) ≈ 0.199`) from `notes/mixing_timescale_analysis.md` — and falls steeply beyond `z_t/d ~ 1`.
+- The dimensionless 10 % time `t*_10 = t_10 · P_str / φ(0)` follows `0.323 [1 + (z_t/(0.92 d))^1.76]` (`R² = 0.969`, `N = 40` runs that reached 10 %). The plateau `0.323` is lower than the full-depth value (`t*_10 = 0.509` from `S(t*/A)` at `φ* = 0.90`), directly reflecting `0.10 / Γ_0 ≈ 0.34` vs. `0.10 / Γ_full ≈ 0.50`.
 - **Caveat on fit quality:** the fits mix two structures with only 4-6 distinct `z_t/d` values each, and the efficiency fit has large scatter for the semisub at `z_t/d` < 1 (error bars in the figure, from the 3 `Δρ` x 2 `U0` combinations). The functional form (Hill-type) is chosen for convenience, not derived. Do not extrapolate beyond `z_t/d` ~ 3 or to other closures.
 
 ## 6. Sweep 2: surface-intensified shear at fixed depth-mean speed (126 runs)
@@ -210,6 +215,7 @@ python tools/run_sweep.py sweeps/floating_pilot_stra/manifest.yaml --jobs 6
 python tools/run_sweep.py sweeps/floating_uniform/manifest.yaml    --jobs 6
 python tools/run_sweep.py sweeps/floating_shear/manifest.yaml      --jobs 6
 python analysis/floating_foundation_analysis.py --all   # CSVs in sweeps/*/summary_metrics.csv, figures/floating_*.png
+python analysis/floating_stratification_overview.py sweeps/floating_uniform/manifest.yaml --mode both --color-by zt_over_draft --save
 ```
 
 Total: 254 runs (20 + 108 + 126), all `returncode = 0`.

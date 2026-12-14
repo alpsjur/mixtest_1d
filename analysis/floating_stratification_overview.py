@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Overview plot of stratification vs. time across all structured runs in a sweep,
-supporting dimensional phi(t) and nondimensional phi*(t*_pyc / A(c4)) views.
+supporting dimensional phi(t) and nondimensional phi*(t* / A(c4)) views,
+where t* = t * P_str / phi(0).
 
 Wakeref runs (str_a = 0 / Pstr_diag <= 0) are excluded.
 
@@ -26,7 +27,6 @@ for p in (ROOT_DIR, THIS_DIR):
 from utils.io import open_roms_dataset, load_yaml, ensure_dir, resolve_repo_path
 from utils.diagnostics import compute_time_vector, compute_phi, compute_Pstr
 from utils.theory import partial_depth_power_estimate
-from utils.constants import G
 from predict_pea import A_c4_model, shape_function, DEFAULT_A_C4_PARAMS, PHI_STAR_MIX_THRESHOLD
 
 FIG_DIR = os.path.join(ROOT_DIR, "figures")
@@ -86,17 +86,12 @@ def load_sweep_runs(manifest_path: str, plateau_frac: float = 0.8) -> list:
             continue
 
         est = partial_depth_power_estimate(params)
-        delta_rho = est["delta_rho"]
-        L_pyc = est["L_pyc"]
         draft_eff = est["draft_eff"]
-        denom_pyc = G * delta_rho * (L_pyc ** 2)
-        if denom_pyc <= 0.0:
-            continue
 
         c4 = float(params["structure"]["c4"])
         A_c4 = float(A_c4_model(c4, **DEFAULT_A_C4_PARAMS))
-        t_star_pyc = (days * 86400.0) * Pstr_diag / denom_pyc
-        t_star_scaled = t_star_pyc / A_c4
+        t_star = (days * 86400.0) * Pstr_diag / phi[0]
+        t_star_scaled = t_star / A_c4
 
         zt = float(params["initial"]["temp_zt"])
         dT = float(params["initial"]["temp_dT"])
@@ -113,7 +108,7 @@ def load_sweep_runs(manifest_path: str, plateau_frac: float = 0.8) -> list:
             "zt_over_draft": zt / draft_eff if draft_eff > 0.0 else np.nan,
             "c4": c4,
             "A_c4": A_c4,
-            "t_star_pyc": t_star_pyc,
+            "t_star": t_star,
             "t_star_scaled": t_star_scaled,
         })
 
@@ -230,7 +225,7 @@ def plot_sweep_stratification(
                 ax.set(
                     xlim=(0.0, nd_xmax),
                     ylim=(-0.03, 1.05),
-                    xlabel=r"$t^*_{\mathrm{pyc}} / A(c_4)$",
+                    xlabel=r"$t^* / A(c_4)$,  $t^* = t\,P_{\mathrm{str}}/\phi(0)$",
                     ylabel=r"$\phi^*(t) = \phi(t) / \phi(0)$",
                 )
                 ax.set_title(f"{row_label} — Nondimensional", fontsize=10.5, fontweight="bold")
