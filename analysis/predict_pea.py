@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Empirical predictive model for potential energy anomaly:
-    phi(t) ~= phi(0) * S(t / (tau_mix_theory_pyc * A(c4)))
+    phi(t) ~= phi(0) * S(t / (tau_mix * A(c4))),     tau_mix = phi(0) / P_str.
 
 Usage:
     python analysis/predict_pea.py --fit [--save]
@@ -21,22 +21,24 @@ for p in (ROOT_DIR, THIS_DIR):
 
 from utils.io import load_yaml, resolve_repo_path
 from utils.theory import analytic_mixing_timescale
-from utils.constants import G
-from mixing_timescale import mixing_timescale, summarize_sweep, pycnocline_length_scale, _get_cmap
+from mixing_timescale import mixing_timescale, summarize_sweep, _get_cmap
 
-# Fit to sweeps/c4_scaling (re-derive with --fit).
-DEFAULT_A_C4_PARAMS = dict(a0=2.372115, a1=-0.001559, a2=0.252261, a3=1.069077, n=15.702152)
+# Fit to sweeps/c4_scaling under exact initial-PEA scaling t* = t * P_str / phi(0) (re-derive with --fit).
+DEFAULT_A_C4_PARAMS = dict(a0=4.930539, a1=-0.005465, a2=0.525001, a3=2.223041, n=15.688375)
 PHI_STAR_MIX_THRESHOLD = 0.01
 
 ALL_SWEEP_MANIFESTS = [
     "sweeps/pilot_str_a/manifest.yaml",
     "sweeps/dimensional_scaling/manifest.yaml",
     "sweeps/c4_scaling/manifest.yaml",
+    "sweeps/depth_c4_scaling/manifest.yaml",
+    "sweeps/depth_controls/manifest.yaml",
+    "sweeps/depth_res_check/manifest.yaml",
 ]
 
 
 def A_c4_model(c4, a0, a1, a2, a3, n):
-    """Empirical closure-efficiency correction A(c4) = a0 + a1*c4 + a2*c4^2 + a3*c4^n."""
+    """Empirical inverse mixing-efficiency function A(c4) = a0 + a1*c4 + a2*c4^2 + a3*c4^n."""
     return a0 + a1 * c4 + a2 * c4 ** 2 + a3 * c4 ** n
 
 
@@ -46,15 +48,14 @@ def shape_function(x):
     return np.clip(1.0 - (1.0 - PHI_STAR_MIX_THRESHOLD) * x, 0.0, 1.0)
 
 
-def fit_A_c4(manifest="sweeps/c4_scaling/manifest.yaml", length_scale: str = "pycnocline") -> dict:
+def fit_A_c4(manifest="sweeps/c4_scaling/manifest.yaml") -> dict:
     """Fit A(c4) to t*_mix(c4) averaged over H0/zt.
 
-    Parameters: manifest (str), length_scale (str).
+    Parameters: manifest (str).
     Returns: dict with fitted (a0, a1, a2, a3, n), rmse, rel_rmse, c4_vals, A_vals, A_std.
     """
     by_c4 = defaultdict(list)
-    rows = summarize_sweep(os.path.join(ROOT_DIR, manifest), length_scale=length_scale,
-                           mix_threshold=PHI_STAR_MIX_THRESHOLD)
+    rows = summarize_sweep(os.path.join(ROOT_DIR, manifest), mix_threshold=PHI_STAR_MIX_THRESHOLD)
     for r in rows:
         by_c4[r["params"]["structure.c4"]].append(r["t_star_mix"])
 
@@ -62,7 +63,7 @@ def fit_A_c4(manifest="sweeps/c4_scaling/manifest.yaml", length_scale: str = "py
     A_vals = np.array([np.mean(by_c4[c4]) for c4 in c4_vals])
     A_std = np.array([np.std(by_c4[c4]) for c4 in c4_vals])
 
-    popt, _ = curve_fit(A_c4_model, c4_vals, A_vals, p0=[2.1, 0.2, 0.3, 1.0, 8.0], maxfev=20000)
+    popt, _ = curve_fit(A_c4_model, c4_vals, A_vals, p0=[4.9, 0.0, 0.5, 2.2, 15.0], maxfev=20000)
     rmse = float(np.sqrt(np.mean((A_c4_model(c4_vals, *popt) - A_vals) ** 2)))
 
     return {
@@ -72,31 +73,33 @@ def fit_A_c4(manifest="sweeps/c4_scaling/manifest.yaml", length_scale: str = "py
     }
 
 
-def _completed_runs(manifests, length_scale="pycnocline"):
+def _completed_runs(manifests):
     """Yield (run_name, mixing_timescale dict) for all completed runs across manifests."""
     for manifest in manifests:
-        for r in load_yaml(os.path.join(ROOT_DIR, manifest)).get("runs", []):
+        mpath = os.path.join(ROOT_DIR, manifest)
+        if not os.path.isfile(mpath):
+            continue
+        for r in load_yaml(mpath).get("runs", []):
             resolved_config = resolve_repo_path(r["resolved_config"], ROOT_DIR)
             if not os.path.isfile(resolved_config):
                 continue
             try:
-                yield r.get("run_name"), mixing_timescale(resolved_config, length_scale=length_scale)
+                yield r.get("run_name"), mixing_timescale(resolved_config)
             except Exception as e:
                 print(f"Skipping {r.get('run_name')}: {e}")
 
 
 def predict_phi(t_seconds, params: dict, phi0: float, A_c4_params: dict = None):
-    """Predict phi(t) = phi0 * S(t / (tau_mix_theory_pyc * A(c4))).
+    """Predict phi(t) = phi0 * S(t / ((phi0 / P_str) * A(c4))).
 
     Parameters: t_seconds (array-like), params (dict), phi0 (float), A_c4_params (dict, optional).
     Returns: predicted phi(t) ndarray [J m-2].
     """
     A_c4_params = A_c4_params or DEFAULT_A_C4_PARAMS
     theory = analytic_mixing_timescale(params)
-    L = pycnocline_length_scale(params)
-    tau_mix_pyc = G * theory["delta_rho"] * L ** 2 / theory["Pstr"]
+    tau_mix = phi0 / theory["Pstr"]
     A = A_c4_model(float(params["structure"]["c4"]), **A_c4_params)
-    x = np.asarray(t_seconds, dtype=float) / (tau_mix_pyc * A)
+    x = np.asarray(t_seconds, dtype=float) / (tau_mix * A)
     return phi0 * shape_function(x)
 
 
@@ -122,7 +125,7 @@ def plot_universal_collapse(manifests=ALL_SWEEP_MANIFESTS, A_c4_params: dict = N
 
     for i, row in enumerate(rows):
         color = cmap(norm(row["c4"])) if norm else cmap(i / max(len(rows) - 1, 1))
-        ax.plot(row["x"], row["phi_star"], color=color, lw=0.8, alpha=0.6, label=row["run_name"])
+        ax.plot(row["x"], row["phi_star"], color=color, lw=0.8, alpha=0.5, label=row["run_name"])
 
     x_fit = np.linspace(0.0, x_max, 200)
     slope = 1.0 - PHI_STAR_MIX_THRESHOLD
@@ -135,6 +138,10 @@ def plot_universal_collapse(manifests=ALL_SWEEP_MANIFESTS, A_c4_params: dict = N
     ax.annotate(f"{len(rows)} runs", xy=(0.95, 0.95), xycoords="axes fraction", ha="right", va="top", fontsize=8)
     if len(rows) <= legend_max_runs:
         ax.legend(fontsize=7, loc="best")
+    elif norm is not None:
+        sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
+        sm.set_array([])
+        ax.figure.colorbar(sm, ax=ax, pad=0.02).set_label(r"$c_4$")
     return ax
 
 
@@ -180,7 +187,7 @@ def main():
             plot_universal_collapse()
             os.makedirs(os.path.join(ROOT_DIR, "figures"), exist_ok=True)
             fname = os.path.join(ROOT_DIR, "figures", "mixing_timescale_collapse_all_A_c4_scaled.png")
-            plt.savefig(fname)
+            plt.savefig(fname, dpi=150)
             print(f"Saved universal collapse figure to {fname}")
         return
 
@@ -193,7 +200,10 @@ def main():
         print(f"R^2: mean={r2s.mean():.4f} median={np.median(r2s):.4f} min={r2s.min():.4f}")
         print("\nWorst 5 runs by relative RMSE:")
         for r in sorted(rows, key=lambda r: -r["rmse_rel"])[:5]:
-            print(f"  {r['run_name']}: rmse={r['rmse_rel']:.4f} r2={r['r2']:.4f} params={r['params']}")
+            p = r["params"]
+            print(f"  {r['run_name']}: rmse={r['rmse_rel']:.4f} r2={r['r2']:.4f} "
+                  f"(H0={p['grid']['H0']}, zt={p['initial']['temp_zt']}, c4={p['structure']['c4']}, "
+                  f"dT={p['initial']['temp_dT']}, U0={p['bodyforce']['U0']})")
 
         if args.save:
             import matplotlib.pyplot as plt
@@ -203,7 +213,7 @@ def main():
                    title=f"predict_phi validation across {len(rows)} runs")
             os.makedirs(os.path.join(ROOT_DIR, "figures"), exist_ok=True)
             fname = os.path.join(ROOT_DIR, "figures", "predict_pea_validation_rmse_hist.png")
-            plt.savefig(fname)
+            plt.savefig(fname, dpi=150)
             print(f"\nSaved validation histogram to {fname}")
         return
 

@@ -3,12 +3,12 @@
 Analyses using the `bodyforce.mode: uniform` / `profile` setup and realistic
 `str_a` anchors are indexed below.
 
-- **`mixing_timescale_analysis.md`** — independent rebuild of the Carpenter et
-  al. (2016) dimensional-scaling analysis under `bodyforce.mode: uniform`:
-  2-run pilot comparing realistic (`7.5e-5 m⁻¹`) vs. `100×` scaled (`7.5e-3 m⁻¹`)
-  1-turbine semisubmersible `str_a`, 128-run unified sweep across `(H0, temp_zt)`,
-  `CD`, `temp_dT`, `U0`, and `c4 ∈ {0.45, 0.95}`, and 22-run fine `c4` sweep
-  over `[0.10, 1.00]`.
+- **`mixing_timescale_analysis.md`** — dimensional-scaling analysis of full-depth
+  `STRUCTURE_MIXING` timescales under `bodyforce.mode: uniform` using exact
+  initial-PEA scaling `t* = t · P_str / φ(0)` (`234` runs total): 2-run realistic
+  vs. `100×` scaled `str_a` pilot, 128-run parameter-space sweep, 22-run fine `c4`
+  sweep over `[0.10, 1.00]`, 60-run depth sweep (`H0 = 40–300 m`), and 22 control
+  runs (`temp_ht` and vertical resolution `N`).
 - **`floating_foundation_mixing_analysis.md`** — spar (130 m draft) vs. semisub
   (25 m draft) with realistic Norkyst `str_a`, `H0 = 200 m`, fixed 30-day runs:
   `str_a` scaling pilot (20 runs), uniform-flow sweep over `z_t`, `Δρ`, `U0`
