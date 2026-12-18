@@ -210,6 +210,8 @@ def build_uniform_factorial(sdef: dict, base: dict) -> list:
     rows = []
     combos = list(cartesian_dict(sdef["parameters"]))
     for s_name, s_spec in sdef["structures"].items():
+        if s_name == "wakeref":
+            continue
         str_a, draft = float(s_spec["str_a"]), float(s_spec["depth_zero_below"])
         for p in combos:
             zt, dT, u0 = float(p["initial.temp_zt"]), float(p["initial.temp_dT"]), float(p["bodyforce.U0"])
