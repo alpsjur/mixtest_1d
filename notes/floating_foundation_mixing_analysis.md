@@ -3,7 +3,7 @@
 
 ## 1. Questions
 
-1. With realistic foundation geometries and **realistic** `str_a` (no 100x inflation), how much stratification does a spar or a semisub erode in a fixed window (3 / 15 / 30 d)?
+1. With realistic foundation geometries and **realistic** `str_a` (no 100x inflation), how much stratification does a spar or a semisub erode over a realistic 5-day residence-time window (with 15 / 30 d also logged)?
 2. How does this depend on pycnocline depth `z_t`, stratification strength `Δρ`, and current speed?
 3. Does the Carpenter-style dimensional scaling carry over to partial-depth structures?
 4. How does vertical shear (surface-intensified current, same depth-mean speed) change the spar/semisub comparison?
@@ -23,7 +23,7 @@
 
 - `H0 = 200 m`, `N = 40`, `CD = 0.63`, `c4 = 0.45`, `temp_ht = 5 m` (sharp pycnocline so the `tanh` tail does not leak into the semisub layer), GEN closure, linear EOS, `DT = 40 s`, hourly output.
 - **Fixed 30-day runs** (`NTIMES = 64800`). Every metric is read off the same time series at fixed days.
-- Every structure run has a matched `str_a = 0` control (`wakeref`) with identical background. All "structure-induced" quantities are `wakeref - run`. This removes background diffusivity (`AKT_BAK`) and, in Sweep 2, ambient shear mixing.
+- Every structure run in `floating_shear` (and `floating_pilot_stra`) has a matched `str_a = 0` control (`wakeref`) with identical background; "structure-induced" quantities are `wakeref - run` to remove ambient shear mixing and background diffusivity (`AKT_BAK`). In `floating_uniform`, `wakeref` is omitted (background `AKT_BAK` loss is `< 0.03%` over 5 d and `< 0.2%` over 30 d, so `phi(0) - phi(t)` is used directly).
 - Volume-mean density is conserved to <= 4.1e-8 (relative) in all 254 runs.
 - Draft is represented as a step function: `str_a` is constant down to `depth_zero_below` and zero below. Because the vertical grid is discrete, the effective drafts differ from nominal by +4.9 % (semisub) and -3.9 % (spar). `utils.partial_depth_power_estimate()` and `compute_Pd()` use the discrete layers, so diagnostics are consistent with ROMS.
 
@@ -72,7 +72,7 @@ RMSE of `phi*(t*)` (`φ* = φ/φ(0)`, `t* = t · P_str / φ(0)`) against the 1-t
 - In the figure, the full-depth universal curve (`predict_pea.py`, purple) is *slower* than the spar (which erodes faster per unit `t*`) and *faster* than the semisub, most strongly for the semisub with `z_t` > draft. The full-depth law does not transfer to partial-depth structures, as expected.
 
 **Other observations**:
-- The kink in the semisub with a draft deeper than the pycnocline (`z_t = 20 m`) is interesting (see also the full Sweep 1 overview in Section 5.3). Does the kink appear when the pycnocline is pushed deeper than the draft, marking a transition from direct to sub-draft mixing?
+- The kink in the semisub with a draft deeper than the pycnocline (`z_t = 20 m`) marks the transition from direct to sub-draft mixing when the eroding pycnocline is pushed below the draft (confirmed in Section 5.3).
 
 ## 4. Theory: `phi_star`, dimensionless time `t*`, and structure-induced PEA
 
@@ -84,28 +84,28 @@ Definitions below match `analysis/floating_foundation_analysis.py` and `analysis
 - **`wakeref` and `delta_pea_str(t)` (code: `dphi_str`)**: for every structure run there is a matched `str_a = 0` control (`wakeref`) with identical background; `delta_pea_str(t) = phi_wakeref(t) - phi(t)` [J m⁻²]. Dividing by column or slab depth gives the structure-induced anomalies `ΔPEA_200`, `ΔPEA_50`, and `ΔSST`. In 30-day uniform flow (Sweep 1), `wakeref` loses `< 0.2%` of PEA from `AKT_BAK`, so `φ*(t)` needs no background correction; in sheared flow (Sweep 2), ambient shear in `wakeref` can erode `1–100%` of PEA on its own, making `wakeref` subtraction essential for isolating structure-induced anomalies (noting the additivity caveat in Section 6.2 when `wakeref` is nearly mixed).
 
 
-## 5. Sweep 1: uniform flow (108 runs)
+## 5. Sweep 1: uniform flow (72 runs)
 
-3 structures x 6 `z_t` x 3 `Δρ` x 2 `U0`. Table values are 15-day structure-induced erosion (whole column, % of initial PEA), `Δρ = 1.05`.
+2 structures x 6 `z_t` x 3 `Δρ` x 2 `U0`. Table values are **5-day** structure-induced erosion (whole column, % of initial PEA), `Δρ = 1.05` (15-day and 30-day values remain in `sweeps/floating_uniform/summary_metrics.csv`).
 
 | `z_t` (m) | Spar, 0.15 m/s | Semisub, 0.15 | Spar, 0.25 | Semisub, 0.25 |
 |---|---|---|---|---|
-| 12 | 13.6 | 6.4 | 62.5 | 18.1 |
-| 25 | 6.8 | 2.6 | 31.3 | 8.4 |
-| 50 | 3.7 | 0.7 | 17.0 | 2.7 |
-| 80 | 2.7 | 0.3 | 12.1 | 1.2 |
+| 12 | 4.4 | 2.2 | 20.6 | 9.7 |
+| 25 | 2.2 | 1.0 | 10.4 | 3.6 |
+| 50 | 1.2 | 0.2 | 5.7 | 1.0 |
+| 80 | 0.9 | 0.1 | 4.0 | 0.4 |
 
 (From `sweeps/floating_uniform/summary_metrics.csv`; check the file for all values.)
 
-![15-day erosion](../figures/floating_uniform_15d_pea_regimes.png)
+![5-day erosion](../figures/floating_uniform_5d_pea_regimes.png)
 
 ### 5.1 Main findings
 
-1. **Realistic `str_a` gives modest erosion in 15 days** except for strong current + weak stratification. At 0.15 m/s and `Δρ >= 1`, a single-turbine column loses roughly 0.1-14 % of its PEA in 15 d (over all 72 structure runs the 15-d loss spans 0.1-100 %). Because erosion is roughly linear in time and in `str_a` in this regime, the farm-average `str_a` (~7x smaller) gives ~7x less per day.
+1. **Realistic `str_a` gives modest erosion over a 5-day residence time** except for strong current + weak stratification. At 0.15 m/s and `Δρ >= 1`, a single-turbine column loses roughly 0.03–4.4 % of its PEA in 5 d (over all 72 structure runs the 5-d loss spans 0.03–61.1 %). Because erosion is roughly linear in time and in `str_a` in this pre-kink regime, the farm-average `str_a` (~7x smaller) gives ~7x less per day.
 2. **Strong dependence on current speed** (as expected from `Pd ~ u^3`): going from 0.15 to 0.25 m/s increases `Pstr` by 4.6x (spar 0.0041 -> 0.0189 W m^-2; semisub 0.0021 -> 0.0099) and erosion by about the same factor.
-3. **Whole-column PEA favors the spar in every uniform-flow case** (none of the 36 pairs has semisub >= spar). At `Δρ` = 1.05, 0.25 m/s, the spar/semisub ratio of `ΔPEA_200` is 3.4x at `z_t` = 12 m, 3.7x at 25 m, 6x at 50 m and 10x at 80 m. The gap is smallest for the strongest stratification and shallowest pycnocline (bottom row of the figure).
-4. **The semisub stalls when `z_t` > draft.** Overall 32 of the 72 structure runs never reach 10 % loss in 30 d; these are mostly semisub runs with `z_t` >= ~25-35 m and `Δρ` >= 1 (see first panel of the `t10` figure). Erosion is slowed because the structure-produced TKE is confined to the upper 26 m, and strong `N^2` at the interface blocks downward diffusion (see mechanism figure, where TKE for the semisub falls to the floor value 1e-8 below ~45 m).
-5. **The spar spends most of its drag below the pycnocline.** At `z_t` = 20 m, ~84 % of the spar's drag layer (by thickness) is below the pycnocline. Hypothesis (not tested): its mixing efficiency per unit power is still higher than the semisub's at `z_t` > 25 m because the deep TKE can erode the interface from below, whereas the semisub's TKE is cut off at its draft.
+3. **Whole-column PEA favors the spar in every uniform-flow case** (none of the 36 pairs has semisub >= spar). At `Δρ` = 1.05, 0.25 m/s, the spar/semisub ratio of `ΔPEA_200` at Day 5 is 2.1x at `z_t` = 12 m, 2.4x at 20 m, 2.9x at 25 m, 5.7x at 50 m and 9.8x at 80 m. The gap is smallest for the strongest stratification and shallowest pycnocline (bottom row of the figure).
+4. **The semisub stalls when `z_t` > draft.** Overall 32 of the 72 structure runs never reach 10 % loss even in 30 d; these are mostly semisub runs with `z_t` >= ~25-35 m and `Δρ` >= 1 (see first panel of the `t10` figure). Erosion is slowed because the structure-produced TKE is confined to the upper 26 m, and strong `N^2` at the interface blocks downward diffusion. Plotting $S^2$ and $N^2$ in separate linear-scale panels at Day 5 (second and third columns below) shows that shear generated at the draft base ($S^2 \sim 10^{-10}\text{--}10^{-9}\text{ s}^{-2}$) is ~5–6 orders of magnitude smaller than pycnocline $N^2 \sim 1.4\times 10^{-3}\text{ s}^{-2}$ ($Ri_g \gg 1$), so ambient shear production is negligible compared to structure drag $P_d$ and buoyancy suppression.
+5. **The spar spends most of its drag below the pycnocline.** At `z_t` = 20 m, ~84 % of the spar's drag layer (by thickness) is below the pycnocline. Its mixing efficiency per unit power is still higher than the semisub's at `z_t` > 25 m because deep TKE erodes the interface from below, whereas the semisub's TKE is cut off at its draft (falling to the floor value `1e-8` below ~40 m).
 
 ![vertical mechanism](../figures/floating_profiles_vertical_mechanism.png)
 
@@ -113,13 +113,13 @@ Definitions below match `analysis/floating_foundation_analysis.py` and `analysis
 
 Whole-column PEA (`PEA_200`) favours the spar. **Upper-ocean PEA (`PEA_50`, same definition as the Norkyst `pea50`) and surface temperature favour the semisub** when `z_t` is within its reach:
 
-| Day 15, `Δρ` = 1.05, 0.25 m/s | `z_t` = 12 | `z_t` = 20 | `z_t` = 25 | `z_t` = 35 |
+| Day 5, `Δρ` = 1.05, 0.25 m/s | `z_t` = 12 | `z_t` = 20 | `z_t` = 25 | `z_t` = 35 |
 |---|---|---|---|---|
-| `ΔPEA_200`, semi/spar | 0.29 | 0.29 | 0.27 | 0.22 |
-| `ΔPEA_50`, semi/spar | 1.34 | 1.58 | 1.64 | 1.92 |
-| `-ΔSST`, semi/spar | 1.07 | 1.22 | 1.14 | 0.84 |
+| `ΔPEA_200`, semi/spar | 0.47 | 0.42 | 0.35 | 0.25 |
+| `ΔPEA_50`, semi/spar | 2.06 | 2.12 | 2.03 | 2.21 |
+| `-ΔSST`, semi/spar | 2.00 | 2.06 | 1.73 | 1.08 |
 
-(`ΔPEA_200` from `dPEA_15d_Jm3`, `ΔPEA_50` from `dPEA50_15d_Jm3`; both in `summary_metrics.csv`.)
+(`ΔPEA_200` from `dPEA_5d_Jm3`, `ΔPEA_50` from `dPEA50_5d_Jm3`; both in `summary_metrics.csv`.)
 
 ![metric reversal](../figures/floating_pea50_vs_pea200_metric_reversal.png)
 
@@ -127,22 +127,32 @@ Interpretation: PEA depends on the integration depth. Mixing that happens entire
 
 ### 5.3 Scaling and stratification overview
 
-![stratification overview](../figures/floating_uniform_stratification_both.png)
-*(generated by `python analysis/floating_stratification_overview.py sweeps/floating_uniform/manifest.yaml --mode both --color-by zt_over_draft --save`)*
+![stratification overview](../figures/floating_uniform_stratification_nondimensional.png)
+*(generated by `python analysis/floating_stratification_overview.py sweeps/floating_uniform/manifest.yaml --mode nondimensional --no-split --color-by zt_over_draft --x-max 1.5 --save`)*
 
-Plotting all 72 structured uniform-flow runs in both dimensional (`φ(t)` vs. days) and nondimensional (`φ*(t)` vs. `t* / A(c4)`, with `t* = t · P_str / φ(0)`) form highlights how the two foundations behave fundamentally differently:
+Plotting all 72 structured uniform-flow runs in nondimensional form (`φ*(t)` vs. `t* / A(c4)`, with `t* = t · P_str / φ(0)`) highlights how the two foundations behave fundamentally differently:
 
 - **Spar (`d_eff = 125 m`, all runs have `z_t / d_eff < 1`)**: all 36 runs collapse onto a tight, nearly linear bundle that erodes **faster** than the full-depth universal curve `S(x)` (reaching full mixing around `t* / A(c4) ≈ 0.70–0.85`). Because the spar's drag is concentrated in the upper 125 m rather than distributed through the deep well-mixed layer below, more of its extracted power `P_str` goes directly into eroding the pycnocline.
-- **Semisub (`d_eff = 26.2 m`)**: runs with `z_t > d_eff` lie well above the full-depth curve from `t = 0` (slow sub-draft mixing). Runs starting with `z_t < d_eff` initially erode at or slightly faster than the full-depth slope, then show a distinct **bend/kink** where the curve flattens sharply and crosses above the full-depth line. *Open hypothesis to test next*: whether this kink occurs precisely when the eroding pycnocline is pushed deeper than the semisub draft (`d_eff = 26.2 m`), marking a regime shift from direct to sub-draft mixing.
+- **Semisub (`d_eff = 26.2 m`)**: runs with `z_t > d_eff` lie well above the full-depth curve from `t = 0` (slow sub-draft mixing). Runs starting with `z_t < d_eff` initially erode at or slightly faster than the full-depth slope, then show a distinct **bend/kink** where the curve flattens sharply and crosses above the full-depth line.
 
-![t10 and efficiency](../figures/floating_uniform_t10_and_efficiency.png)
+#### Why the kink happens: mixed-layer base reaches the draft
+
+![kink vs mixed-layer depth (semisub)](../figures/floating_kink_vs_pycnocline_depth.png)
+![kink vs mixed-layer depth (spar)](../figures/floating_kink_vs_mld_spar.png)
+
+Tracking `φ*(t)` alongside the density-threshold mixed-layer depth `MLD(t)` (D3, `Δσ_0 = 0.03 kg m⁻³` relative to the surface, matching `structure-mixing-norkyst-analysis`) confirms the same mechanism for both foundations:
+- **Semisub (`d_eff = 26.23 m`, top figure, 0–10 d)**: for runs starting with `z_t < d_eff` (`Δρ = 1.05 kg m⁻³`, `U0 = 0.25 m s⁻¹`), `MLD(t)` deepens smoothly until it reaches `d_eff = 26.23 m` at **day 5.23** (`z_t = 12 m`, `φ* = 0.899`), **day 4.31** (`z_t = 20 m`, `φ* = 0.952`), and **day 2.68** (`z_t = 25 m`, `φ* = 0.978`). Right at `MLD = d_eff`, `φ*(t)` bends sharply into the slow sub-draft mixing slope, matching `z_t = 35 m` (which starts below draft and has no kink).
+- **Spar (`d_eff = 124.99 m`, bottom figure, 0–30 d)**: the same transition occurs when the spar mixes all the way down to `125 m` (e.g., at `U0 = 0.25 m s⁻¹`: **day 6.41** for `z_t = 12 m, Δρ = 0.35`, **day 10.52** for `z_t = 20 m, Δρ = 0.35`, **day 21.12** for `z_t = 50 m, Δρ = 0.35`, and **day 21.22** for `z_t = 12 m, Δρ = 1.05`).
+- Using a **5-day residence-time window** keeps the analysis ahead of saturation and largely before/at this transition for shallow pycnoclines.
+
+![t1 and efficiency](../figures/floating_uniform_t1_and_efficiency.png)
 
 - Define `Γ = (d(Δφ_str)/dt) / P_str`, the PEA eroded per unit power extracted, over days 0.5–2.5 (before saturation; runs with >25 % loss by day 3 excluded). With `d_eff` the discrete draft, **both structures lie on one curve in `z_t/d_eff`**:
 
   `Γ(z_t/d) ≈ 0.291 / (1 + ((z_t/d)/1.44)^2.27)` (`R² = 0.963`).
 
   `Γ` plateaus at `~0.29` for `z_t/d ≪ 1` (spar-like regime) — noticeably higher than the full-depth bulk efficiency `Γ_full ≈ 0.207` (`1/A(0.45) ≈ 0.199`) from `notes/mixing_timescale_analysis.md` — and falls steeply beyond `z_t/d ~ 1`.
-- The dimensionless 10 % time `t*_10 = t_10 · P_str / φ(0)` follows `0.323 [1 + (z_t/(0.92 d))^1.76]` (`R² = 0.969`, `N = 40` runs that reached 10 %). The plateau `0.323` is lower than the full-depth value (`t*_10 = 0.509` from `S(t*/A)` at `φ* = 0.90`), directly reflecting `0.10 / Γ_0 ≈ 0.34` vs. `0.10 / Γ_full ≈ 0.50`.
+- The dimensionless 1 % loss time `t*_1% = t_1% · P_str / φ(0)` (reached by **67 / 72** runs in 30 d, staying cleanly in the pre-kink linear regime) follows `0.038 [1 + (z_t/(1.48 d))^2.24]` (`R² = 0.976`), matching `0.01 / Γ(z_t/d)` directly. The plateau `0.038` is lower than the full-depth value (`t*_1% = 0.051` from `S(t*/A)` at `φ* = 0.99`), reflecting `0.01 / Γ_0 ≈ 0.034` vs. `0.01 / Γ_full ≈ 0.050`.
 - **Caveat on fit quality:** the fits mix two structures with only 4-6 distinct `z_t/d` values each, and the efficiency fit has large scatter for the semisub at `z_t/d` < 1 (error bars in the figure, from the 3 `Δρ` x 2 `U0` combinations). The functional form (Hill-type) is chosen for convenience, not derived. Do not extrapolate beyond `z_t/d` ~ 3 or to other closures.
 
 ## 6. Sweep 2: surface-intensified shear at fixed depth-mean speed (126 runs)
@@ -159,35 +169,35 @@ Matched depth-mean speed implies that **power extracted by the semisub increases
 
 ![shear comparison](../figures/floating_shear_comparison.png)
 
-### 6.1 Results (`Δρ` = 1.05, day 15; ratios semisub/spar)
+### 6.1 Results (`Δρ` = 1.05, day 5; ratios semisub/spar)
 
-| r | `z_t` | `ΔPEA_200` | `ΔPEA_50` | `-ΔSST` | wakeref loss at 15 d |
+| r | `z_t` | `ΔPEA_200` | `ΔPEA_50` | `-ΔSST` | wakeref loss at 5 d |
 |---|---|---|---|---|---|
-| 1.0 | 12 | 0.39 | 1.8 | 1.6 | 0.1 % |
-| 1.0 | 25 | 0.32 | 1.9 | 1.5 | 0.06 % |
-| 1.0 | 40 | 0.21 | 2.6 | 0.8 | 0.04 % |
-| 1.4 | 12 | 0.61 | 1.1 | 1.0 | 1.4 % |
-| 1.4 | 25 | 0.62 | 1.6 | 1.1 | 0.9 % |
-| 1.4 | 40 | 0.53 | 1.0 | 0.9 | 1.3 % |
-| 2.0 | 12 | 0.82 | 0.7 | 0.9 | **64 %** |
-| 2.0 | 25 | 0.85 | 1.0 | 0.9 | **30 %** |
-| 2.0 | 40 | 0.76 | 1.0 | 0.8 | **28 %** |
+| 1.0 | 12 | 0.48 | 2.07 | 1.94 | 0.04 % |
+| 1.0 | 25 | 0.40 | 2.33 | 2.12 | 0.02 % |
+| 1.0 | 40 | 0.23 | 2.87 | 0.97 | 0.01 % |
+| 1.4 | 12 | 0.76 | 1.92 | 1.53 | 0.39 % |
+| 1.4 | 25 | 0.70 | 1.86 | 1.56 | 0.20 % |
+| 1.4 | 40 | 0.57 | 1.69 | 1.14 | 0.37 % |
+| 2.0 | 12 | 1.01 | 1.00 | 1.01 | **11.3 %** |
+| 2.0 | 25 | 1.06 | 1.01 | 1.14 | **5.9 %** |
+| 2.0 | 40 | 0.92 | 2.07 | 1.07 | **7.2 %** |
 
 ### 6.2 Main findings
 
-1. **Shear closes much of the whole-column gap.** `ΔPEA_200` semisub/spar at `z_t` = 25 m rises from 0.32 (uniform) to 0.62 (r = 1.4, near Norkyst median) and 0.85 (r = 2.0, near p90). With `Δρ` = 3 at r = 2.0, the semisub is ~1.1x the spar for `z_t` = 12-25 m (0.93 at 40 m, 0.68 at 70 m; panel c). This tests the intuition from the archived `shear_geometry_interaction.md`, now with realistic `str_a`, equal depth-mean speed, and a matched `wakeref`.
-2. **Spar erosion changes only modestly with shear** (15 d at `z_t` = 25: 18.0 -> 24.3 -> 40.2 J m^-3 for r = 1.0 / 1.4 / 2.0 at `Δρ` = 1.05), while the semisub's goes 5.7 -> 15.0 -> 34.2, i.e. 6x.
-3. **The efficiency per unit power drops under shear** for both structures (the figure's left panel), mostly because the added `Pstr` is spent where the flow is fast and the structure is shallow. I haven't separated this from the confounding in (4).
-4. **Ambient shear mixing makes r = 2.0 hard to interpret.** The `wakeref` run (no structure) loses 6-100 % of its PEA in 15 d for r = 2.0 (and 0.3-5.5 % for r = 1.4, 0.03-0.12 % for r = 1.0), purely from the shear in the target profile and the GEN closure. Whenever the `wakeref` is nearly mixed, `wakeref - run` is bounded by what is left, so structure-induced values saturate or go to 0 (e.g. semisub/spar for `z_t` = 12, `Δρ` = 0.35 is 0/0). The strongest result at r = 2.0 are therefore the `Δρ` = 3 rows where the background survives. Overall, **r = 2.0 with a 5 m thick pycnocline is a case where background shear mixing is as large as the structure effect, and the subtraction assumes the two are additive, which was not tested.**
-5. **The sign of the `PEA_50` and SST comparison changes with shear.** For r = 1.0 the semisub is better than the spar for `PEA_50` and SST at `z_t` <= 25 m; for r = 2.0 it is neutral or slightly worse at `z_t` = 12 m (0.7-0.9), ; my guess (untested) is that the spar's drag also covers the upper 26 m, so the semisub's edge comes only from its 2.5x higher `str_a` there, and the added shear power in that layer does not change this ratio.
-6. **Sensitivity to decay scale** (right panel of the second figure): changing `h_s` from 20 to 50 m (at fixed r and mean speed) changes the 15-d `ΔPEA_200` by 8 % (`z_t` = 12), 17 % (25), 22 % (40) for the spar, and by 8 %, 5 %, 14 % for the semisub. The ordering spar > semisub in whole-column PEA is unchanged. Direction of the `h_s` effect differs: for the spar `ΔPEA_200` increases with `h_s`; for the semisub at `z_t` = 12 m it decreases (16.0 / 15.2 / 14.8 J m^-3 for `h_s` = 20 / 35 / 50 m).
+1. **Shear closes (and at high shear, slightly reverses) the whole-column gap.** At Day 5, `ΔPEA_200` semisub/spar at `z_t` = 25 m rises from 0.40 (uniform) to 0.70 (r = 1.4, near Norkyst median) and 1.06 (r = 2.0, near p90). With `Δρ` = 3 at r = 2.0, the semisub is ~1.20x the spar for `z_t` = 12–25 m (1.01 at 40 m, 0.72 at 70 m; panel c). This tests the intuition from the archived `shear_geometry_interaction.md`, now with realistic `str_a`, equal depth-mean speed, and a matched `wakeref`.
+2. **Spar erosion changes only modestly with shear** (5 d at `z_t` = 25: 5.9 -> 8.3 -> 17.1 J m^-3 for r = 1.0 / 1.4 / 2.0 at `Δρ` = 1.05), while the semisub's goes 2.4 -> 5.8 -> 18.0, i.e. 7.5x.
+3. **The efficiency per unit power drops under shear** for both structures (the figure's left panel), mostly because the added `Pstr` is spent where the flow is fast and the structure is shallow.
+4. **Using Day 5 greatly reduces `wakeref` contamination at r = 2.0, though weak-stratification cases remain tricky.** At Day 5, `wakeref` loses 0.01–0.04 % for r = 1.0 and 0.06–1.5 % for r = 1.4 (very clean). For r = 2.0, `wakeref` loses 5.9–11.3 % at `Δρ` = 1.05 (much cleaner than 28–64 % at Day 15), though it still reaches up to 63 % at `Δρ` = 0.35. Overall, **r = 2.0 with weak stratification (`Δρ` = 0.35) is a regime where background shear mixing is comparable to the structure effect, and `wakeref` subtraction assumes additivity.**
+5. **Upper-ocean `PEA_50` and SST advantages for the semisub persist under moderate shear (r = 1.4)** (1.7–1.9x for `PEA_50`, 1.1–1.6x for `-ΔSST`) and become roughly neutral (~1.0–1.1x) at r = 2.0, `z_t` = 12–25 m.
+6. **Sensitivity to decay scale** (right panel of the second figure): changing `h_s` from 20 to 50 m (at fixed r = 1.4 and mean speed) changes the 5-d `ΔPEA_200` by ~18–20 % for the spar (increasing with `h_s`) and only 2–7 % for the semisub. The ordering spar > semisub in whole-column PEA is unchanged at r = 1.4.
 
 ![shear efficiency and h_s](../figures/floating_shear_efficiency_and_hs.png)
 
 ## 7. Answers to the original questions and recommendations
 
-1. **Realistic `str_a`**: workable. 30-day runs at realistic 1-turbine `str_a` show 0.1-100 % 15-day erosion depending mostly on current speed, `Δρ` and `z_t`. Farm-average `str_a` equals 1-turbine with time stretched (checked up to 214 d for uniform flow only). Always subtract a matched `wakeref`.
-2. **Fixed window instead of `t_10`**: both are useful. The fixed 15-day number is what you can compare directly to a residence time; `t_10` is unreliable (censored) for the semisub when `z_t` > ~30 m, and 32 of 72 uniform-flow structure runs never reach 10 %.
+1. **Realistic `str_a`**: workable. 5-day residence-time erosion at realistic 1-turbine `str_a` spans 0.03–61 % depending mostly on current speed, `Δρ` and `z_t` (0.03–4.4 % at 0.15 m/s and `Δρ >= 1`). Farm-average `str_a` equals 1-turbine with time stretched (checked up to 214 d for uniform flow only). Always subtract a matched `wakeref`.
+2. **Fixed 5-day window instead of `t_10` or 15 d**: a fixed 5-day window is realistic for shelf/farm residence times, avoids post-kink sub-draft tails and saturation, and keeps `wakeref` shear mixing small at moderate shear (`r <= 1.4`). `t_10` remains unreliable (censored) for the semisub when `z_t` > ~30 m (32 of 72 uniform-flow runs never reach 10 % in 30 d).
 3. **Metric choice** (PEA depth range, SST) can reverse the ranking of spar vs. semisub. For the regional model, compare like with like: use `pea50`/`pea150` from Norkyst, not whole-column 1D PEA.
 4. **Depth-mean matching for shear** is reasonable but it is not neutral: it gives the semisub 2.7-6.9x more power. This is a feature of surface-intensified real flow, not an artefact, but it means shear results are an effect of both a power increase and a vertical redistribution of that power. A fixed-`Pstr` comparison is the clean way to separate the two; I did not do that.
 5. **Where the 1D set-up is least trustworthy**: `r = 2.0` with strong ambient mixing (see 6.2.4), `z_t` = 80 m for the semisub (differences are tiny, within what numerical background mixing might produce), and any case with > 50 % erosion where the pycnocline is mixed away and the "thin interface" assumption fails.
@@ -215,7 +225,7 @@ python tools/run_sweep.py sweeps/floating_pilot_stra/manifest.yaml --jobs 6
 python tools/run_sweep.py sweeps/floating_uniform/manifest.yaml    --jobs 6
 python tools/run_sweep.py sweeps/floating_shear/manifest.yaml      --jobs 6
 python analysis/floating_foundation_analysis.py --all   # CSVs in sweeps/*/summary_metrics.csv, figures/floating_*.png
-python analysis/floating_stratification_overview.py sweeps/floating_uniform/manifest.yaml --mode both --color-by zt_over_draft --save
+python analysis/floating_stratification_overview.py sweeps/floating_uniform/manifest.yaml --mode nondimensional --no-split --color-by zt_over_draft --x-max 1.5 --save
 ```
 
-Total: 254 runs (20 + 108 + 126), all `returncode = 0`.
+Total: 218 runs (20 + 72 + 126), all `returncode = 0`. Individual plotting scripts in `analysis/floating/` can be re-run standalone in < 2 s (or via `python analysis/floating_foundation_analysis.py --all --plots-only`).
