@@ -31,6 +31,7 @@ from predict_pea import A_c4_model, shape_function, DEFAULT_A_C4_PARAMS, PHI_STA
 
 FIG_DIR = os.path.join(ROOT_DIR, "figures")
 FOUNDATION_COLORS = {"spar": "#1b6ca8", "semisub": "#d95f02"}
+FOUNDATION_LS = {"spar": "-", "semisub": "--"}
 FOUNDATION_ORDER = {"spar": 0, "semisub": 1}
 
 COLOR_LABELS = {
@@ -207,10 +208,16 @@ def plot_sweep_stratification(
                 if color_by == "foundation" and rec["foundation"] not in seen_labels:
                     lbl = rec["foundation"].capitalize()
                     seen_labels.add(rec["foundation"])
+                ls = FOUNDATION_LS.get(rec["foundation"], "-") if not split_foundations else "-"
                 if col_mode == "dimensional":
-                    ax.plot(rec["days"], rec["phi"], color=col, lw=1.1, alpha=0.8, label=lbl)
+                    ax.plot(rec["days"], rec["phi"], color=col, ls=ls, lw=1.1, alpha=0.8, label=lbl)
                 else:
-                    ax.plot(rec["t_star_scaled"], rec["phi_star"], color=col, lw=1.1, alpha=0.8, label=lbl)
+                    ax.plot(rec["t_star_scaled"], rec["phi_star"], color=col, ls=ls, lw=1.1, alpha=0.8, label=lbl)
+
+            if not split_foundations and color_by != "foundation" and col_mode == cols[-1] and row_i == 0:
+                for fnd_key in foundations:
+                    ax.plot([], [], color="#333333", ls=FOUNDATION_LS.get(fnd_key, "-"), lw=1.6,
+                            label=f"{fnd_key.capitalize()} ({'solid' if FOUNDATION_LS.get(fnd_key, '-') == '-' else 'dashed'})")
 
             if col_mode == "dimensional":
                 ax.set(xlabel="Time (days)", ylabel=r"Stratification $\phi(t)$ (J m$^{-2}$)")
